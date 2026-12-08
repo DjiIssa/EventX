@@ -7,7 +7,7 @@ import { BoutonCarte, TAILLE_BOUTON_CARTE } from "@/components/decouvrir/BoutonC
 import { CARTE_DISPONIBLE, CarteDecouverte } from "@/components/decouvrir/CarteDecouverte";
 import { ListeDecouverte } from "@/components/decouvrir/ListeDecouverte";
 import { FeuilleLocalisation } from "@/components/evenements/FeuilleLocalisation";
-import { HAUTEUR_BARRE_ONGLETS } from "@/components/navigation/BoutonsOnglets";
+import { espaceBarreOnglets } from "@/components/navigation/espaceOnglets";
 import { BarreEtat } from "@/components/ui/BarreEtat";
 import { LARGEUR_MAX_CONTENU, TYPOGRAPHIE } from "@/constants/theme";
 import { useEvenementsDeLaLocalisation } from "@/hooks/useEvenements";
@@ -43,7 +43,7 @@ export default function EcranDecouvrir() {
 
   // Repères verticaux : sous la barre du haut, au-dessus de la barre d'onglets
   const haut = marges.top + 8;
-  const basCommandes = marges.bottom + 12 + HAUTEUR_BARRE_ONGLETS + 14;
+  const basCommandes = espaceBarreOnglets(marges.bottom, 12) + 14;
   const enCarte = mode === "carte" && CARTE_DISPONIBLE;
 
   return (

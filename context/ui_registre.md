@@ -13,7 +13,7 @@ Abréviations : **RM** = respecte « réduire les animations » (`useReducedMoti
 | `BoutonPrincipal` | Action principale (pilule dégradée `DEGRADE_ACCENT`, hauteur 52) | `libelle`, `onPress`, `desactive?` | Repos · pressé (opacité 0,85) · désactivé (0,45) | Th ; `accessibilityRole="button"` |
 | `BoutonSecondaire` | Action secondaire, contour violet | `libelle`, `onPress`, `desactive?` | idem | Th |
 | `BoutonVerre` | Pilule translucide sur vidéo ou photo sombre, même taille que le principal | `libelle`, `onPress`, `accessibilityHint?` | Repos · pressé | TS (couleurs fixes) |
-| `BoutonRetour` | Bouton carré « ← » | `onPress?` (défaut : écran précédent ou accueil), `surImage?` | Normal · sur image (fond translucide) | Th |
+| `BoutonRetour` | Bouton « ← » : rond en Liquid Glass sur iOS 26 (2026-12-08), carré ailleurs | `onPress?` (défaut : écran précédent ou accueil), `surImage?` | Normal · sur image (fond translucide) · verre (iOS 26, sauf « Réduire la transparence ») | Th |
 | `ChampTexte` | Champ avec étiquette en majuscules, aide, contenus gauche et droite | `TextInputProps` + `ref?`, `etiquette?`, `aide?`, `gauche?`, `droite?` | Repos · focus (contour `bordureChampActif`) | Th |
 | `FeuilleBas` | Feuille montante : poignée, titre, croix, contenu défilant, pied fixe | `visible`, `titre`, `onFermer`, `children`, `pied?`, `animerHauteur?` (2026-12-07 : la hauteur suit le contenu, `LinearTransition` 260 ms, feuille rognée ; feuille d'achat seulement) | Fermeture : croix, voile, retour Android, glissé depuis la poignée | `SlideInDown` 320 ms ; `Gesture.Pan` |
 | `EtatChargement` | Squelettes à la forme de la page | aucune | | Th |
@@ -127,6 +127,23 @@ Style de la pilule flottante : absolue, hauteur 64, rayon 32, ombre `0 10 30 omb
 | `BoutonCarte` | Bouton rond de 48 px posé sur la carte (fond `fondBarre`, liseré, ombre), icône seule avec libellé d'accessibilité | Pas de flou (saccades Android) ; vibration de sélection |
 | `styleCarteSombre.ts` | Style Google Maps sombre aux teintes d'EventX, commerces et transports masqués | Android seulement |
 
+### 5 ter. Création d'événement (`components/creation/`, 2026-12-08)
+
+Référence : `context/design/CreaEvent.mp4` (Luma), adaptée. Route : `app/creer-evenement.tsx` (`presentation: "modal"`, `?id=` pour modifier). Données : `services/creationEvenements.ts` (**simulé**, en mémoire), `hooks/useMesEvenements.ts`, règles pures dans `@eventx/shared/utils/creation`.
+
+| Composant | Rôle | Variantes, interactions |
+|---|---|---|
+| `BoutonCreerEvenement` | Bouton flottant en bas à droite de l'Accueil, au-dessus de la barre d'onglets : pastille `DEGRADE_ACCENT` « + Créer un événement », repliée en rond de 56 au défilement vers le bas, dépliée en remontant ou en haut (`replie` piloté par `useAnimatedScrollHandler` de l'Accueil) | Largeur du texte mesurée une fois (police agrandie) ; invité → `/connexion?retour=/creer-evenement` |
+| `FormulaireEvenement` | Le formulaire d'un seul tenant : couverture, nom, dates, lieu (+ carte si position connue), description, « Billetterie » (Prix : Gratuit, information sans chevron), « Options » (catégorie, visibilité, capacité) | `champsEnErreur` : contour rouge après un premier ✓ |
+| `AfficheCreation` | Affiche générée (titre sur 3 lignes) ou photo de la galerie (`expo-image-picker`, carré) ; boutons photo et retirer | La photo reste une URI locale (simulation) |
+| `BlocDates` + `SelecteurMoment` (`.android`, `.web`) | Début et fin (jour + heure) reliés par un pointillé. iOS : `DateTimePicker` compact d'`@expo/ui` ; Android : pastille qui ouvre la fenêtre Material ; web : champs `date` / `time` du navigateur (`@expo/ui` ne rend rien sur le web). Heures « murales » d'Abidjan (`momentLocal.ts`) | Changer le début déplace la fin (même durée) |
+| `LigneOption` | Ligne pictogramme · libellé · valeur · chevron ; sans `onPress` = information | `sousTexte?`, `enErreur?`, `enAttente?` |
+| `FeuilleLieu` | Lieux connus d'EventX (recherche sans accents) ou « Autre lieu » saisi (nom, quartier, ville ; sans position → pas de carte) | Sur `FeuilleBas` |
+| `FeuilleVisibilite`, `FeuilleCapacite`, `FeuilleCategorie` | Public / Privé expliqués (règle de modération) ; limite de places (interrupteur + nombre, 1 à 100 000) ; catégorie en `RoueChoix` | « Confirmer » ; repartent de la valeur du formulaire à chaque ouverture |
+| `SuccesCreation` | Coche verte qui rebondit dans une gerbe de 12 points, résumé, statut (en attente de vérification / privé / en ligne), « Voir la page de l'événement », « Inviter » | RM (Reanimated saute les animations) |
+| `SectionVosEvenements` | Haut de l'Accueil : événements créés, `LigneEvenement` avec étiquette « Organisateur » et signal de statut ; absente s'il n'y en a aucun | |
+| `BarreOrganisateur` | Bas de la page d'un événement pour son créateur : statut, « Inviter » (`lib/partage.ts`), « Modifier » | Remplace `BarreAchatEvenement` ; un événement créé vu par un autre n'a pas de barre (inscription : serveur) |
+
 ## 6. Achat, billets, contrôle, recherche
 
 | Domaine | Composants |
@@ -143,7 +160,7 @@ Style de la pilule flottante : absolue, hauteur 64, rayon 32, ombre `0 10 30 omb
 | `FournisseurTheme` | Préférence Système / Clair / Sombre, relue et enregistrée ; impose aussi ce choix aux éléments natifs (`Appearance.setColorScheme`, sauf sur le web, ajouté le 2026-11-15, à garder ou retirer [à décider]) |
 | `ThemeSombreForce` | Force la palette sombre pour ses enfants (bienvenue, auth) |
 | `ChoixTheme` | Sélecteur de Profil > Apparence |
-| `FournisseurSession`, `CarteCompte` | Session invité / connecté ; carte du Profil |
+| `FournisseurSession`, `CarteCompte`, `SectionCompte` | Session invité / connecté ; carte du Profil ; section « Compte » de Profil (déconnexion avec confirmation, 2026-12-08) |
 | `FournisseurPreferencesAcheteur` | Localisation (pays et ville ou « Tout », mémorisée ; reprend l'ancienne ville), jour choisi (non mémorisé), favoris |
 
 ## 8. Composants à créer ou à revoir (non faits)

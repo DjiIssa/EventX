@@ -71,7 +71,14 @@ function Navigation() {
         headerShown: false,
         contentStyle: { backgroundColor: COULEURS.fondSombre2 },
       }}
-    />
+    >
+      {/* Création d'événement (2026-12-08) : fenêtre au-dessus de l'écran
+          (feuille sur iOS, glissée depuis le bas sur Android) */}
+      <Stack.Screen
+        name="creer-evenement"
+        options={{ presentation: "modal", animation: "slide_from_bottom" }}
+      />
+    </Stack>
   );
 }
 

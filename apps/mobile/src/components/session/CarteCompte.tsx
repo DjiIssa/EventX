@@ -1,6 +1,5 @@
 import { router } from "expo-router";
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { Icone } from "@/components/ui/Icone";
@@ -12,13 +11,13 @@ import { masquerNumero } from "@eventx/shared/utils/telephone";
 /**
  * Compte dans l'onglet Profil. Invité : une invitation discrète, jamais un
  * mur (tout le reste du Profil reste utilisable). Connecté : nom, numéro
- * masqué, email, et déconnexion.
+ * masqué, email. La déconnexion est dans la section « Compte » de Profil
+ * (SectionCompte, 2026-12-08).
  */
 export function CarteCompte() {
   const COULEURS = useCouleurs();
   const styles = useStyles();
   const session = useSession();
-  const [sortieEnCours, setSortieEnCours] = useState(false);
 
   if (session.statut === "verification") return null;
 
@@ -45,13 +44,6 @@ export function CarteCompte() {
   }
 
   const profil = session.profil;
-
-  async function seDeconnecter() {
-    if (sortieEnCours) return;
-    setSortieEnCours(true);
-    await session.fermerSession();
-    setSortieEnCours(false);
-  }
 
   return (
     <View style={styles.carte}>
@@ -80,17 +72,6 @@ export function CarteCompte() {
           onPress={() => router.push("/finaliser-compte")}
         />
       )}
-
-      <Pressable
-        onPress={seDeconnecter}
-        disabled={sortieEnCours}
-        accessibilityRole="button"
-        accessibilityState={{ disabled: sortieEnCours }}
-        hitSlop={8}
-        style={styles.deconnexion}
-      >
-        <Text style={styles.lien}>{sortieEnCours ? "Déconnexion…" : "Se déconnecter"}</Text>
-      </Pressable>
     </View>
   );
 }
@@ -137,15 +118,5 @@ const useStyles = creerStyles((COULEURS) => ({
     fontFamily: TYPOGRAPHIE.technique,
     fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
-  },
-  deconnexion: {
-    minHeight: 44,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  lien: {
-    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: TAILLES_POLICE.corps,
-    color: COULEURS.erreur,
   },
 }));

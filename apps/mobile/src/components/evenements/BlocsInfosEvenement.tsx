@@ -25,7 +25,13 @@ export function BlocsInfosEvenement({ evenement }: { evenement: Evenement }) {
         <LigneCle
           icone="calendrier"
           principal={formaterDateLongue(evenement.dateDebut)}
-          secondaire={`Portes ${formaterHeure(evenement.ouverturePortes)} · Début ${formaterHeure(evenement.dateDebut)}`}
+          // Événement créé dans l'app : pas d'heure d'ouverture des portes,
+          // mais une heure de fin (2026-12-08)
+          secondaire={
+            evenement.creation
+              ? `De ${formaterHeure(evenement.dateDebut)} à ${formaterHeure(evenement.creation.dateFin)}`
+              : `Portes ${formaterHeure(evenement.ouverturePortes)} · Début ${formaterHeure(evenement.dateDebut)}`
+          }
         />
         <LigneCle
           icone="repere"

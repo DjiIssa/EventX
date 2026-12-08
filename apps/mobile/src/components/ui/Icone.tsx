@@ -41,6 +41,12 @@ const ICONES = {
   sport: require("@/assets/images/icones/sport.svg"),
   humour: require("@/assets/images/icones/humour.svg"),
   theatre: require("@/assets/images/icones/theatre.svg"),
+  // Création d'événement (2026-12-08)
+  plus: require("@/assets/images/icones/plus.svg"),
+  photo: require("@/assets/images/icones/photo.svg"),
+  texte: require("@/assets/images/icones/texte.svg"),
+  globe: require("@/assets/images/icones/globe.svg"),
+  personnes: require("@/assets/images/icones/personnes.svg"),
 } as const;
 
 export type NomIcone = keyof typeof ICONES;

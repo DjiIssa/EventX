@@ -29,8 +29,8 @@ Parcours visé :
   | Revente | Revend des billets d'un grand événement dont il n'est pas la billetterie | Achat dans l'app ; remise et validité du billet à décider (D1 de l'audit Web V1) |
   | Référencement | Ne vend rien | Fiche et point sur la carte de Découvrir, bouton vers les vrais distributeurs |
 
-- « Vos événements » (accueil) = les événements **créés** par l'utilisateur, comme sur Luma. Un bouton « + » de création est prévu plus tard.
-- Cela élargit deux choses : la vision de l'audit Web V1 (revente par l'équipe seulement) et les rôles (création par tout utilisateur ou par un `ORGANISATEUR`) [à décider avec l'équipe et le backend].
+- « Vos événements » (accueil) = les événements **créés** par l'utilisateur, comme sur Luma. Création faite le 2026-12-08 (bouton flottant de l'Accueil, **simulée** côté mobile, gratuite seulement en V1) ; tout compte peut créer, un événement public attend la vérification d'un admin, un privé est en ligne par lien (décisions de l'utilisateur).
+- Cela élargit la vision de l'audit Web V1 (revente par l'équipe seulement). Rôles : **tout compte** peut créer (utilisateur, 2026-12-08) ; l'API de création et la modération restent à faire côté backend.
 
 Rôles prévus côté serveur : `CLIENT`, `ORGANISATEUR`, `CONTROLEUR`, `ADMIN` [doc]. Seul `CLIENT` est créé publiquement. Aucun écran de rôle n'existe.
 
@@ -83,7 +83,7 @@ Résumé. Le détail est dans [progress_tracker.md](progress_tracker.md).
 
 **Interface générale** [vérifié] : écran d'ouverture `IntroEventX` ; barre d'onglets en verre sur Android et le web, barre native (Liquid Glass) sur iOS ; thème clair et sombre.
 
-**Absent** : API de billetterie, paiement réel, rôles, notifications, site Web, modes revente et référencement, création d'événements, globe sur Android (D16).
+**Absent** : API de billetterie, paiement réel, rôles, notifications, site Web, modes revente et référencement, API de création d'événements (la création mobile est simulée), billets payants créés par un utilisateur, globe sur Android (D16).
 
 ## 6. Contraintes non négociables
 

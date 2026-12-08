@@ -16,7 +16,7 @@ import {
   SelecteurPeriode,
   type PeriodeBillets,
 } from "@/components/billets/SelecteurPeriode";
-import { HAUTEUR_BARRE_ONGLETS } from "@/components/navigation/BoutonsOnglets";
+import { espaceBarreOnglets } from "@/components/navigation/espaceOnglets";
 import { BarreEtat } from "@/components/ui/BarreEtat";
 import { EtatChargement, EtatErreur } from "@/components/ui/EtatRequete";
 import { FondAnime } from "@/components/ui/FondAnime";
@@ -54,8 +54,7 @@ export default function EcranBillets() {
         contentContainerStyle={[
           styles.contenu,
           {
-            paddingBottom:
-              HAUTEUR_BARRE_ONGLETS + marges.bottom + ESPACEMENTS.xl,
+            paddingBottom: espaceBarreOnglets(marges.bottom) + ESPACEMENTS.xl,
           },
         ]}
         showsVerticalScrollIndicator={false}

@@ -1,6 +1,6 @@
 # Architecture technique
 
-> Vérifié contre le code le **2026-11-15** (commit `443e504`), puis mis à jour le **2026-11-22** pour le nouvel écran d'ouverture et les barres d'onglets de la phase 3, et le **2026-11-23** pour l'accueil, l'onglet Découvrir et Profil sorti des onglets (commités dans `7cebc18`, branche `CarteEventX`), puis le **2026-12-05** pour la carte de Découvrir : globe, plongée d'arrivée, regroupements selon le zoom, nouveaux marqueurs (non commités), et le **2026-12-08** pour la réorganisation en monorepo (section 1, non commitée). Légende : voir [project_overview.md](project_overview.md).
+> Vérifié contre le code le **2026-11-15** (commit `443e504`), puis mis à jour le **2026-11-22** pour le nouvel écran d'ouverture et les barres d'onglets de la phase 3, et le **2026-11-23** pour l'accueil, l'onglet Découvrir et Profil sorti des onglets (commités dans `7cebc18`, branche `CarteEventX`), puis le **2026-12-05** pour la carte de Découvrir : globe, plongée d'arrivée, regroupements selon le zoom, nouveaux marqueurs (non commités), et le **2026-12-08** pour la réorganisation en monorepo (section 1, non commitée) et la création d'événement (simulée, non commitée). Légende : voir [project_overview.md](project_overview.md).
 
 ## 1. Vue d'ensemble
 
@@ -283,7 +283,11 @@ Proposée par `docs/audit-web-v1.pdf` §6 [doc] :
 |---|---|
 | Auth par numéro + code WhatsApp, création de compte implicite | Produit, 2026-10-23 [doc] |
 | Écrans d'auth dans la pile racine (pas de pile imbriquée) | [vérifié] |
-| Barre d'onglets headless en verre + bulle animée maison (Android, web) | [vérifié] |
+| Barre d'onglets headless en verre + bulle animée maison (web seulement depuis le 2026-12-08) | [vérifié] |
+| Barre native `NativeTabs` (Material 3) sur Android, recherche en 4e onglet ; `espaceBarreOnglets()` renvoie 0 sur Android | Utilisateur, 2026-12-08 [vérifié par compilation, non testé sur téléphone] |
+| Boutons retour en Liquid Glass sur iOS 26 (`expo-glass-effect`), repli si « Réduire la transparence » | Utilisateur, 2026-12-08 [non testé sur iPhone] |
+| Compte de test : vrai compte dans la base locale du backend, jamais de code de contournement ni de fausse session | Utilisateur, 2026-12-08 [vérifié] |
+| Création d'événement : tout compte ; public « en attente » jusqu'à la vérification d'un admin, privé en ligne par lien ; gratuit seulement en V1 ; bouton flottant sur l'Accueil (pas dans l'en-tête) ; simulée en mémoire tant que le backend n'existe pas | Utilisateur, 2026-12-08 [vérifié dans le navigateur, non testé sur téléphone] |
 | Barre native `NativeTabs` sur iOS, thème imposé par `colorScheme` | Utilisateur, 2026-11-15 [vérifié] |
 | Pas de flou sur Android (saccades) | Utilisateur, 2026-11-15 [vérifié] |
 | Libellés d'onglets retirés sur toutes les plateformes | Utilisateur, 2026-11-15 [vérifié] |

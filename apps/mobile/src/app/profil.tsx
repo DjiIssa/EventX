@@ -7,6 +7,7 @@ import {
 
 import { CarteEvenementLigne } from "@/components/evenements/CarteEvenementLigne";
 import { CarteCompte } from "@/components/session/CarteCompte";
+import { SectionCompte } from "@/components/session/SectionCompte";
 import { BoutonRetour } from "@/components/ui/BoutonRetour";
 import { ChoixTheme } from "@/components/theme/ChoixTheme";
 import { BarreEtat } from "@/components/ui/BarreEtat";
@@ -22,8 +23,8 @@ import { useEvenementsFavoris } from "@/hooks/useEvenements";
 import { creerStyles } from "@/hooks/useTheme";
 
 /**
- * Profil : compte (invité ou connecté), favoris et apparence (choix du
- * thème). Les reçus sont hors du sprint actuel.
+ * Profil : compte (invité ou connecté), favoris, apparence (choix du
+ * thème) et, connecté, la section Compte (déconnexion). Les reçus sont hors du sprint actuel.
  */
 export default function EcranProfil() {
   const styles = useStyles();
@@ -80,6 +81,9 @@ export default function EcranProfil() {
           </Text>
           <ChoixTheme />
         </View>
+
+        {/* Réglages du compte (connecté seulement) : déconnexion */}
+        <SectionCompte />
 
         <View style={styles.bientot}>
           <LogoEventX hauteur={36} />
