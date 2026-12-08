@@ -1,0 +1,82 @@
+import { useFonts } from "expo-font";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { useState } from "react";
+import { StyleSheet } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+
+import { IntroEventX } from "@/components/ouverture/IntroEventX";
+import { FournisseurPreferencesAcheteur } from "@/components/preferences/FournisseurPreferencesAcheteur";
+import { FournisseurSession } from "@/components/session/FournisseurSession";
+import { FournisseurTheme } from "@/components/theme/FournisseurTheme";
+import { POLICES_A_CHARGER } from "@/constants/polices";
+import { ContexteOuvertureTerminee } from "@/hooks/useOuvertureTerminee";
+import { usePremierLancement } from "@/hooks/usePremierLancement";
+import { useCouleurs } from "@/hooks/useTheme";
+
+// La splash native (fond uni, voir app.json) reste affichée jusqu'à ce que
+// l'écran d'ouverture animé soit monté : c'est lui qui la retire. Un échec ici
+// laisse seulement la splash se masquer d'elle-même.
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
+export default function RootLayout() {
+  const [policesChargees, erreurPolices] = useFonts(POLICES_A_CHARGER);
+
+  // Monté une seule fois par lancement : l'état survit aux changements de
+  // route et au retour au premier plan, l'intro ne se rejoue donc pas.
+  const [ouvertureVisible, setOuvertureVisible] = useState(true);
+
+  // Premier lancement : ouvre l'écran de bienvenue à la place de l'accueil.
+  // L'intro attend cette décision pour s'ouvrir directement sur le bon écran.
+  const premierLancementDecide = usePremierLancement();
+
+  // La splash native reste affichée tant que les polices ne sont pas prêtes.
+  // En cas d'échec de chargement, l'app démarre quand même (police système).
+  if (!policesChargees && !erreurPolices) return null;
+
+  return (
+    <FournisseurTheme>
+      {/* État invité / connecté, lu une fois au démarrage (voir useSession) */}
+      <FournisseurSession>
+        <FournisseurPreferencesAcheteur>
+          {/* Racine des gestes (balayages de la pile « À la une », etc.) :
+              obligatoire pour react-native-gesture-handler */}
+          <GestureHandlerRootView style={styles.racine}>
+            <ContexteOuvertureTerminee.Provider value={!ouvertureVisible}>
+              <Navigation />
+            </ContexteOuvertureTerminee.Provider>
+            {ouvertureVisible && (
+              <IntroEventX
+                pret={premierLancementDecide}
+                onTerminee={() => setOuvertureVisible(false)}
+              />
+            )}
+          </GestureHandlerRootView>
+        </FournisseurPreferencesAcheteur>
+      </FournisseurSession>
+    </FournisseurTheme>
+  );
+}
+
+// Tous les écrans dessinent leur propre en-tête, comme sur les maquettes.
+// Composant à part : il doit être sous FournisseurTheme pour lire le thème.
+// Les écrans d'authentification ((auth)/…) sont dans cette pile, sans pile
+// imbriquée : terminerAuthentification (lib/retour.ts) peut ainsi tous les
+// retirer d'un coup après la connexion.
+function Navigation() {
+  const COULEURS = useCouleurs();
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: COULEURS.fondSombre2 },
+      }}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  racine: {
+    flex: 1,
+  },
+});

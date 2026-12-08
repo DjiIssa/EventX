@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 68">
+  <!-- Monogramme EventX redessiné d'après la maquette : à remplacer par le fichier officiel dès qu'il existe -->
+  <defs>
+    <linearGradient id="bande" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#9B5CF6"/>
+      <stop offset="1" stop-color="#C76BFF"/>
+    </linearGradient>
+  </defs>
+  <polygon points="33,11.2 43,2.8 65.5,29.6 55.5,38" fill="#6D5CE8"/>
+  <path d="M0 0H38V12H16V28H32V40H16V56H40V68H0Z" fill="#EEEBF7"/>
+  <polygon points="76.1,42.3 87.05,55.3 77.1,63.7 66.15,50.7" fill="#6D5CE8"/>
+  <polygon points="25,68 42,68 89.6,11.4 79.6,3" fill="#08060C" stroke="#08060C" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="25,68 42,68 89.6,11.4 79.6,3" fill="url(#bande)"/>
+</svg>

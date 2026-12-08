@@ -1,0 +1,29 @@
+node_modules
+.next
+.env.local
+.env*.local
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env.bak/
+venv.bak/
+
+# Environment Variables
+.env
+.env.local
+.env.*
+
+# Expo/React Native
+.expo/
+*.tsbuildinfo
+expo-env.d.ts
+
+# OS Files
+.DS_Store
+Thumbs.db

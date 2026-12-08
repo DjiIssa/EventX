@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Installer en copies, jamais en liens physiques vers le stock global de pnpm :
+# ces liens étaient partagés avec des projets placés dans OneDrive, et Metro
+# échouait (EINVAL readlink). Voir apps/mobile/AGENTS.md §10.
+packageImportMethod: copy
+
+allowBuilds:
+  unrs-resolver: true

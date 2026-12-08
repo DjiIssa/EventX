@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Eventx - Maquette Onboarding & 2FA</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .hidden { display: none !important; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f3f4f6; }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    .slide-in-right { animation: slideInRight 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideInRight { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen">
+  
+  <div class="mb-4 text-center">
+    <h1 class="text-xl font-bold">Maquette Interactive EventX</h1>
+    <p class="text-sm text-gray-500 mb-2">Flux 100% Complet (Inscription, SMS, Login 2FA Email, Mdp Oublié)</p>
+    <button onclick="window.location.reload()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold py-1 px-3 rounded-full transition-colors">
+      🔄 Recommencer la maquette
+    </button>
+  </div>
+
+  <div class="relative w-[340px] h-[700px] bg-white rounded-[40px] shadow-2xl border-[8px] border-black overflow-hidden flex flex-col fade-in">
+    <!-- HEADER APP -->
+    <div class="flex justify-between items-center px-6 pt-5 pb-2">
+      <div class="text-[15px] font-bold">9:41</div>
+      <div class="flex space-x-2">
+        <div class="w-4 h-3 bg-black rounded-sm"></div>
+        <div class="w-3 h-3 bg-black rounded-full"></div>
+        <div class="w-5 h-3 bg-black rounded-sm"></div>
+      </div>
+    </div>
+
+    <!-- BOITE D'ERREUR GLOBALE -->
+    <div id="auth-error-box" class="hidden mx-4 mt-2 bg-red-50 border-l-4 border-red-500 p-3 rounded-r-lg shadow-sm">
+      <p class="text-xs font-bold text-red-700"></p>
+    </div>
+
+        <!-- ZONE ONBOARDING (ACCUEIL) -->
+    <div id="onboarding-screen" class="flex-1 flex flex-col slide-in-right">
+      <div class="pt-8 px-6 text-center">
+        <span class="text-3xl font-extrabold text-black tracking-tight">Event</span><span class="text-3xl font-extrabold text-[#8B5CF6] tracking-tight">x</span>
+      </div>
+      <div id="illustration" class="flex-1 flex justify-center items-center text-[100px] transition-all">🎟️</div>
+      <div class="h-32 text-center px-4">
+        <h2 id="title" class="text-2xl font-extrabold text-black mb-3 transition-all">L'événement idéal vous attend !</h2>
+        <p id="description" class="text-[13px] text-gray-500 leading-relaxed transition-all">Découvrez les meilleurs concerts, festivals et soirées autour de vous.</p>
+      </div>
+      <div class="mt-4 mb-6 flex flex-col items-center w-full px-6">
+        <div id="onboarding-dots" class="flex space-x-2 mb-8">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#8B5CF6] transition-colors"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-gray-200 transition-colors"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-gray-200 transition-colors"></div>
+        </div>
+        
+        <button id="btn-next-slide" onclick="nextSlide()" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-violet-200 transition-transform transform hover:scale-[1.02]">
+          Suivant
+        </button>
+
+        <div id="auth-buttons" class="hidden w-full space-y-3">
+          <button onclick="showMainScreen('auth-screen'); switchAuthView('view-register')" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-violet-200 transition-transform transform hover:scale-[1.02]">
+            Créer un compte
+          </button>
+          <button onclick="showMainScreen('auth-screen'); switchAuthView('view-login')" class="w-full bg-violet-50 text-[#8B5CF6] font-bold py-3.5 rounded-2xl transition-transform transform hover:scale-[1.02]">
+            Se Connecter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZONE AUTHENTIFICATION (LOGIN / REGISTER / OTP) -->
+    <div id="auth-screen" class="hidden flex-1 flex flex-col pt-4 overflow-y-auto">
+      
+      <!-- VUE CONNEXION -->
+      <div id="view-login" class="hidden px-6 slide-in-right">
+        <button onclick="showMainScreen('onboarding-screen')" class="mb-4 text-gray-400 hover:text-black">← Retour</button>
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Bon retour 👋</h2>
+        <p class="text-[13px] text-gray-500 mb-6">Connectez-vous pour retrouver vos billets.</p>
+
+        <div class="space-y-3 mb-6">
+          <input id="login_email" type="email" placeholder="Adresse Email" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+          <input id="login_password" type="password" placeholder="Mot de passe" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+        </div>
+
+        <div class="text-right mb-6">
+          <button onclick="switchAuthView('view-forgot-password')" class="text-xs font-bold text-[#8B5CF6] hover:underline">Mot de passe oublié ?</button>
+        </div>
+
+        <button onclick="handleLogin()" id="btn-login" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Se Connecter</button>
+        
+        <div class="text-center text-xs">
+          <span class="text-gray-500">Nouveau sur Eventx ? </span>
+          <button onclick="switchAuthView('view-register')" class="font-bold text-[#8B5CF6] hover:underline">S'inscrire</button>
+        </div>
+      </div>
+
+      <!-- VUE INSCRIPTION (ÉTAPE 1 : INFOS) -->
+      <div id="view-register" class="hidden px-6 slide-in-right">
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Rejoignez Eventx 🎟️</h2>
+        <p class="text-[13px] text-gray-500 mb-5">Créez un compte pour acheter vos billets.</p>
+
+        <div class="space-y-3 mb-6">
+          <input id="reg_nom" type="text" placeholder="Nom Complet" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+          <input id="reg_email" type="email" placeholder="Adresse Email" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+          <input id="reg_pass" type="password" placeholder="Mot de passe (12 car. min)" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+          <input id="reg_pass_conf" type="password" placeholder="Confirmer le mot de passe" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+        </div>
+
+        <button onclick="handleRegisterStep1()" id="btn-register-1" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Suivant</button>
+        
+        <div class="text-center text-xs">
+          <span class="text-gray-500">Déjà un compte ? </span>
+          <button onclick="switchAuthView('view-login')" class="font-bold text-[#8B5CF6] hover:underline">Se Connecter</button>
+        </div>
+      </div>
+
+      <!-- VUE INSCRIPTION (ÉTAPE 2 : TÉLÉPHONE) -->
+      <div id="view-register-phone" class="hidden px-6 slide-in-right">
+        <button onclick="switchAuthView('view-register')" class="mb-4 text-gray-400 hover:text-black">← Retour</button>
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Votre numéro 📱</h2>
+        <p class="text-[13px] text-gray-500 mb-6">Nous avons besoin de votre numéro pour sécuriser vos billets.</p>
+
+        <div class="flex space-x-2 mb-6">
+          <div class="relative w-1/3 flex items-center bg-gray-50 border border-gray-200 rounded-lg shadow-sm focus-within:border-violet-500 focus-within:ring-1 focus-within:ring-violet-500 transition-all">
+            <span id="country_flag" class="absolute left-3 text-lg">🇨🇮</span>
+            <input id="reg_indicatif" type="text" value="+225" onkeyup="updateFlag()" onchange="updateFlag()" class="w-full bg-transparent outline-none pl-10 pr-2 py-3 text-sm font-bold text-black" />
+          </div>
+          <input id="reg_tel" type="tel" placeholder="0565285403" class="w-2/3 bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm font-bold text-black shadow-sm" />
+        </div>
+
+        <button onclick="handleRegisterSubmit()" id="btn-register-submit" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Envoyer le SMS</button>
+      </div>
+
+      <!-- VUE OTP (SMS INSCRIPTION) -->
+      <div id="view-otp-sms" class="hidden px-6 slide-in-right">
+        <button onclick="switchAuthView('view-register-phone')" class="mb-4 text-gray-400 hover:text-black">← Retour</button>
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Vérification SMS 📱</h2>
+        <p class="text-[13px] text-gray-500 mb-6">Nous avons envoyé un code SMS sur votre téléphone. </p>
+
+        <input id="otp_code_sms" type="text" placeholder="- - - - - -" maxlength="6" class="w-full bg-gray-50 rounded-lg px-4 py-4 mb-6 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-center text-2xl tracking-[0.4em] font-bold text-black shadow-sm" />
+
+        <button onclick="handleVerifyOtpSms()" id="btn-otp-sms" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Valider le numéro</button>
+      </div>
+
+      <!-- VUE OTP (EMAIL CONNEXION 2FA) -->
+      <div id="view-otp-email" class="hidden px-6 slide-in-right">
+        <button onclick="switchAuthView('view-login')" class="mb-4 text-gray-400 hover:text-black">← Retour</button>
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Sécurité 2FA 📧</h2>
+        <p class="text-[13px] text-gray-500 mb-6">Par mesure de sécurité, nous vous avons envoyé un code par Email.</p>
+
+        <input id="otp_code_email" type="text" placeholder="- - - - - -" maxlength="6" class="w-full bg-gray-50 rounded-lg px-4 py-4 mb-6 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-center text-2xl tracking-[0.4em] font-bold text-black shadow-sm" />
+
+        <button onclick="handleVerifyOtpEmail()" id="btn-otp-email" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Vérifier et me connecter</button>
+      </div>
+
+      <!-- VUE MOT DE PASSE OUBLIÉ -->
+      <div id="view-forgot-password" class="hidden px-6 slide-in-right">
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Mot de passe oublié 🔑</h2>
+        <p class="text-[13px] text-gray-500 mb-6">Entrez votre adresse email, nous vous enverrons un code de réinitialisation.</p>
+
+        <input id="forgot_email" type="email" placeholder="Adresse Email" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm mb-6" />
+
+        <button onclick="handleForgotPassword()" id="btn-forgot" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Envoyer le code</button>
+        
+        <div class="text-center text-xs">
+          <button onclick="switchAuthView('view-login')" class="font-bold text-gray-500 hover:underline">Annuler</button>
+        </div>
+      </div>
+
+      <!-- VUE VÉRIFICATION CODE (MOT DE PASSE OUBLIÉ) -->
+      <div id="view-verify-reset-code" class="hidden px-6 slide-in-right">
+        <button onclick="switchAuthView('view-forgot-password')" class="mb-4 text-gray-400 hover:text-black">← Retour</button>
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Code de sécurité (1/2) 🔒</h2>
+        <p class="text-[13px] text-gray-500 mb-6">Entrez le code reçu par email pour prouver votre identité.</p>
+
+        <div class="space-y-3 mb-6">
+          <input id="reset_code" type="text" placeholder="- - - - - -" maxlength="6" class="w-full bg-gray-50 rounded-lg px-4 py-4 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all font-bold text-center text-2xl tracking-[0.4em] shadow-sm" />
+        </div>
+
+        <button onclick="handleVerifyResetCode()" id="btn-verify-reset" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Vérifier le code</button>
+      </div>
+
+      <!-- VUE NOUVEAU MOT DE PASSE -->
+      <div id="view-create-new-password" class="hidden px-6 slide-in-right">
+        <h2 class="text-2xl font-extrabold text-black mb-1.5">Nouveau mot de passe (2/2) ✨</h2>
+        <p class="text-[13px] text-gray-500 mb-6">Votre identité est confirmée. Créez un nouveau mot de passe sécurisé.</p>
+
+        <div class="space-y-3 mb-6">
+          <input id="reset_new_pass" type="password" placeholder="Nouveau mot de passe (12 car. min)" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+          <input id="reset_new_pass_conf" type="password" placeholder="Confirmer le nouveau mot de passe" class="w-full bg-gray-50 rounded-lg px-4 py-3 border border-gray-200 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm text-black font-medium shadow-sm" />
+        </div>
+
+        <button onclick="handleResetPasswordSubmit()" id="btn-reset-submit" class="w-full bg-[#8B5CF6] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-violet-200 mb-4 transition-transform transform hover:scale-[1.02]">Enregistrer</button>
+      </div>
+
+    </div>
+
+    <!-- ZONE HOME (LISTE CONCERTS) -->
+    <div id="home-screen" class="hidden flex-1 flex flex-col bg-gray-50">
+      <div class="bg-white px-6 pt-12 pb-4 shadow-sm flex justify-between items-center rounded-b-3xl">
+        <div>
+          <div class="text-xs text-gray-500 font-bold tracking-wider uppercase mb-1">Abidjan, CI</div>
+          <div class="text-xl font-extrabold text-black">À la une 🔥</div>
+        </div>
+        <div class="w-10 h-10 bg-violet-100 rounded-full flex items-center justify-center text-lg">
+          👤
+        </div>
+      </div>
+      
+      <div id="events-container" class="flex-1 overflow-y-auto px-5 py-6">
+        <!-- Rempli par le JS depuis l'API -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:8000/api/v1";
+    let globalPhone = "";
+    let globalEmail = "";
+
+    function showError(msg) {
+      const box = document.getElementById('auth-error-box');
+      box.querySelector('p').innerText = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 5000);
+    }
+
+    function switchAuthView(viewId) {
+      ['view-login', 'view-register', 'view-register-phone', 'view-otp-sms', 'view-otp-email', 'view-forgot-password', 'view-verify-reset-code', 'view-create-new-password'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      document.getElementById('auth-error-box').classList.add('hidden');
+    }
+
+    function showMainScreen(screenId) {
+      ['onboarding-screen', 'auth-screen', 'home-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+    }
+
+    function parseDjangoError(data) {
+      if(data.error && data.error.details) {
+        let msgs = [];
+        for(let key in data.error.details) {
+           msgs.push(data.error.details[key].join(' '));
+        }
+        return msgs.join('\n');
+      }
+      return data.error || JSON.stringify(data);
+    }
+
+    
+    // LOGIQUE ONBOARDING CAROUSEL
+    const onboardingSlides = [
+      { icon: '🎟️', title: "L'événement idéal vous attend !", desc: 'Découvrez les meilleurs concerts, festivals et soirées autour de vous.' },
+      { icon: '📱', title: "Billets 100% Numériques", desc: "Plus besoin d'imprimer. Vos QR codes sont toujours dans votre poche." },
+      { icon: '🛡️', title: "Sécurité Maximale", desc: 'Vos billets sont protégés par notre technologie 2FA de dernière génération.' }
+    ];
+    let currentSlide = 0;
+
+    function nextSlide() {
+      if (currentSlide < 2) {
+        currentSlide++;
+        updateSlideUI();
+      }
+    }
+
+    function updateSlideUI() {
+      document.getElementById('illustration').innerText = onboardingSlides[currentSlide].icon;
+      document.getElementById('title').innerText = onboardingSlides[currentSlide].title;
+      document.getElementById('description').innerText = onboardingSlides[currentSlide].desc;
+      
+      const dots = document.getElementById('onboarding-dots').children;
+      for(let i=0; i<3; i++) {
+        dots[i].className = i === currentSlide 
+          ? "w-2.5 h-2.5 rounded-full bg-[#8B5CF6] transition-colors"
+          : "w-2.5 h-2.5 rounded-full bg-gray-200 transition-colors";
+      }
+      
+      if(currentSlide === 2) {
+        document.getElementById('btn-next-slide').classList.add('hidden');
+        document.getElementById('auth-buttons').classList.remove('hidden');
+      }
+    }
+
+    // LOGIQUE DRAPEAU DYNAMIQUE
+    const countryFlags = {
+      '+225': '🇨🇮', '+33': '🇫🇷', '+1': '🇺🇸', '+44': '🇬🇧', '+221': '🇸🇳',
+      '+228': '🇹🇬', '+229': '🇧🇯', '+237': '🇨🇲', '+243': '🇨🇩', '+212': '🇲🇦'
+    };
+
+    function updateFlag() {
+      const codeInput = document.getElementById('reg_indicatif').value.trim();
+      const flagSpan = document.getElementById('country_flag');
+      if (countryFlags[codeInput]) {
+        flagSpan.innerText = countryFlags[codeInput];
+      } else {
+        flagSpan.innerText = '🌍';
+      }
+    }
+
+    // 1. INSCRIPTION (ÉTAPE 1 : Validation locale des infos)
+    function handleRegisterStep1() {
+      const nom = document.getElementById('reg_nom').value.trim();
+      const email = document.getElementById('reg_email').value.trim();
+      const password = document.getElementById('reg_pass').value;
+      const confirmation = document.getElementById('reg_pass_conf').value;
+
+      if (!nom || !email || !password) return showError("Veuillez remplir tous les champs.");
+      if (password !== confirmation) return showError("Les mots de passe ne correspondent pas.");
+      if (password.length < 12) return showError("Le mot de passe doit faire au moins 12 caractères (Sécurité maximale).");
+
+      switchAuthView('view-register-phone');
+    }
+
+    // 1b. INSCRIPTION (ÉTAPE 2 : Soumission API)
+    async function handleRegisterSubmit() {
+      const btn = document.getElementById('btn-register-submit');
+      const nom = document.getElementById('reg_nom').value.trim();
+      const email = document.getElementById('reg_email').value.trim();
+      const password = document.getElementById('reg_pass').value;
+      const confirmation = document.getElementById('reg_pass_conf').value;
+      
+      const indicatif = document.getElementById('reg_indicatif').value.trim();
+      const numero = document.getElementById('reg_tel').value.trim();
+      const telephone = indicatif + numero;
+
+      if (!numero) return showError("Le numéro de téléphone est obligatoire.");
+
+      btn.innerText = "Chargement...";
+      
+      try {
+        const res = await fetch(`${API_URL}/auth/inscription/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nom, email, telephone, password, confirmation_mot_de_passe: confirmation })
+        });
+        const data = await res.json();
+        
+        if(res.ok) {
+          globalPhone = telephone;
+          // Déclencher le SMS
+          await fetch(`${API_URL}/auth/otp/demander/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ telephone })
+          });
+          switchAuthView('view-otp-sms');
+        } else {
+          showError(parseDjangoError(data));
+        }
+      } catch (e) {
+        showError("Erreur réseau (Serveur éteint ?)");
+      }
+      btn.innerText = "Envoyer le SMS";
+    }
+
+    // 2. VERIFICATION SMS (POST-INSCRIPTION)
+    async function handleVerifyOtpSms() {
+      const btn = document.getElementById('btn-otp-sms');
+      btn.innerText = "Chargement...";
+      const code = document.getElementById('otp_code_sms').value;
+
+      try {
+        const res = await fetch(`${API_URL}/auth/otp/verifier/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ telephone: globalPhone, code })
+        });
+        const data = await res.json();
+        
+        if(res.ok) {
+          alert("Téléphone vérifié ! Vous pouvez maintenant vous connecter.");
+          switchAuthView('view-login');
+        } else {
+          showError(parseDjangoError(data));
+        }
+      } catch (e) {
+        showError("Erreur réseau.");
+      }
+      btn.innerText = "Valider le numéro";
+    }
+
+    // 3. CONNEXION
+    async function handleLogin() {
+      const btn = document.getElementById('btn-login');
+      btn.innerText = "Chargement...";
+      const email = document.getElementById('login_email').value;
+      const password = document.getElementById('login_password').value;
+
+      try {
+        const res = await fetch(`${API_URL}/auth/connexion/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        
+        if(res.ok || res.status === 202) {
+          globalEmail = email; // Sauvegarde l'email pour le 2FA
+          
+          if(data.action_requise === "verification_email") {
+            // REDIRECTION VERS L'ESPACE OTP PAR EMAIL (2FA) !
+            switchAuthView('view-otp-email');
+          } else {
+            // Déjà vérifié, connexion directe
+            loadEvents();
+            showMainScreen('home-screen');
+          }
+        } else {
+          showError(parseDjangoError(data));
+        }
+      } catch (e) {
+        showError("Erreur réseau.");
+      }
+      btn.innerText = "Se Connecter";
+    }
+
+    // 4. VERIFICATION OTP EMAIL (LOGIN 2FA)
+    async function handleVerifyOtpEmail() {
+      const btn = document.getElementById('btn-otp-email');
+      btn.innerText = "Chargement...";
+      const code = document.getElementById('otp_code_email').value;
+
+      try {
+        const res = await fetch(`${API_URL}/auth/connexion/otp/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: globalEmail, code })
+        });
+        const data = await res.json();
+        
+        if(res.ok) {
+          loadEvents();
+          showMainScreen('home-screen');
+        } else {
+          showError(parseDjangoError(data));
+        }
+      } catch (e) {
+        showError("Erreur réseau.");
+      }
+      btn.innerText = "Vérifier et me connecter";
+    }
+
+    // 5. MOT DE PASSE OUBLIÉ
+    async function handleForgotPassword() {
+      const btn = document.getElementById('btn-forgot');
+      const email = document.getElementById('forgot_email').value;
+      if(!email) return showError("Veuillez saisir votre email.");
+      
+      btn.innerText = "Envoi...";
+      try {
+        const res = await fetch(`${API_URL}/auth/reinitialisation/demander/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        if(res.ok) {
+          globalEmail = email;
+          alert("Un code de réinitialisation a été envoyé à votre adresse email !");
+          switchAuthView('view-verify-reset-code');
+        } else {
+          const data = await res.json();
+          showError(parseDjangoError(data));
+        }
+      } catch(e) {
+        showError("Erreur réseau.");
+      }
+      btn.innerText = "Envoyer le code";
+    }
+
+    // 6. SOUMISSION DU NOUVEAU MOT DE PASSE
+    async function handleVerifyResetCode() {
+      const btn = document.getElementById('btn-verify-reset');
+      const code = document.getElementById('reset_code').value;
+      
+      if (!code) return showError("Veuillez entrer le code reçu par email.");
+      
+      btn.innerText = "Vérification...";
+      try {
+        const res = await fetch(`${API_URL}/auth/reinitialisation/verifier/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: globalEmail, otp: code })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          switchAuthView('view-create-new-password');
+        } else {
+          showError(parseDjangoError(data));
+        }
+      } catch (e) {
+        showError("Erreur réseau.");
+      }
+      btn.innerText = "Vérifier le code";
+    }
+    
+    async function handleResetPasswordSubmit() {
+      const btn = document.getElementById('btn-reset-submit');
+      const code = document.getElementById('reset_code').value;
+      const new_password = document.getElementById('reset_new_pass').value;
+      const confirm_password = document.getElementById('reset_new_pass_conf').value;
+
+      if (!code || !new_password) return showError("Veuillez remplir le code et le mot de passe.");
+      if (new_password !== confirm_password) return showError("Les mots de passe ne correspondent pas.");
+      if (new_password.length < 12) return showError("Le mot de passe doit faire au moins 12 caractères.");
+
+      btn.innerText = "Validation...";
+      try {
+        const res = await fetch(`${API_URL}/auth/reinitialisation/confirmer/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: globalEmail, otp: code, nouveau_password: new_password, confirmation_password: confirm_password })
+        });
+        const data = await res.json();
+        if(res.ok) {
+          alert("Mot de passe modifié avec succès ! Connectez-vous avec vos nouveaux accès.");
+          switchAuthView('view-login');
+        } else {
+          showError(parseDjangoError(data));
+        }
+      } catch(e) {
+        showError("Erreur réseau.");
+      }
+      btn.innerText = "Enregistrer";
+    }
+
+    // CHARGEMENT DES EVENEMENTS
+    async function loadEvents() {
+      try {
+        const res = await fetch(`${API_URL}/evenements/`);
+        const events = await res.json();
+        const container = document.getElementById('events-container');
+        container.innerHTML = '';
+        events.forEach(evt => {
+          container.innerHTML += `
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm mb-5 border border-gray-100">
+              <img src="${evt.image_couverture}" class="w-full h-40 object-cover bg-gray-200" />
+              <div class="p-4">
+                <div class="text-[11px] font-bold text-[#8B5CF6] tracking-wide mb-1 uppercase">${evt.categorie_nom}</div>
+                <div class="text-lg font-bold text-black mb-3">${evt.titre}</div>
+                <div class="flex justify-between items-center">
+                  <div class="text-xs text-gray-500">📍 ${evt.lieu_nom}</div>
+                  <div class="text-sm font-black text-black">${evt.prix_minimum} FCFA</div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      } catch (e) {
+        document.getElementById('events-container').innerHTML = "<p class='text-red-500 text-center'>Erreur de chargement des événements PostgreSQL</p>";
+      }
+    }
+  </script>
+</body>
+</html>

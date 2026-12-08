@@ -1,0 +1,23 @@
+{
+  "name": "@eventx/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Code partagé d'EventX (types, fonctions, hooks React génériques), sans dépendance à React Native ni à Expo",
+  "exports": {
+    "./types/*": "./src/types/*.ts",
+    "./utils/*": "./src/utils/*.ts",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./donnees/*": "./src/donnees/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "react": "19.3.0",
+    "typescript": "~6.0.3"
+  }
+}
