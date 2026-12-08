@@ -5,7 +5,7 @@ import { router, type Href } from "expo-router";
  * il est donc non fiable (lien profond forgé). Seuls des chemins INTERNES
  * connus sont acceptés, jamais une adresse externe (« //site », « https:… »).
  */
-const PREFIXES_AUTORISES = ["/billets", "/profil", "/recherche", "/evenements/"];
+const PREFIXES_AUTORISES = ["/billets", "/profil", "/recherche", "/evenements/", "/creer-evenement"];
 
 export function retourValide(brut: unknown): Href | null {
   if (typeof brut !== "string" || brut.length > 200) return null;

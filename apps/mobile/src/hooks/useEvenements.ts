@@ -1,3 +1,4 @@
+import { useVersionEvenementsCrees } from "@/hooks/useMesEvenements";
 import { usePreferencesAcheteur } from "@/hooks/usePreferencesAcheteur";
 import { useRequete } from "@eventx/shared/hooks/useRequete";
 import { evenementsAPartirDe } from "@eventx/shared/utils/calendrier";
@@ -46,7 +47,9 @@ export function useEvenementsAccueil(categorie: CategorieEvenement | null = null
 }
 
 export function useEvenement(id: string) {
-  return useRequete(() => recupererEvenement(id), `evenement:${id}`);
+  // Relue après la modification d'un événement créé (page de l'organisateur)
+  const version = useVersionEvenementsCrees();
+  return useRequete(() => recupererEvenement(id), `evenement:${id}:${version}`);
 }
 
 /** Événements à venir mis en favori, dans l'ordre où ils ont été ajoutés. */

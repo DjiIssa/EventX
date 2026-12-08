@@ -49,4 +49,23 @@ export interface Evenement {
   // (require) pour les données de démonstration. Absente : affiche générée.
   affiche?: string | number;
   aLaUne: boolean;
+  // Présent seulement pour un événement créé dans EventX par un utilisateur
+  // (création du 2026-12-08, voir types/creation.ts)
+  creation?: InfosCreation;
+}
+
+// Public : dans l'Accueil, Découvrir et la Recherche, après validation par
+// l'équipe EventX. Privé : en ligne tout de suite, accessible par lien seulement.
+export type Visibilite = "public" | "prive";
+
+// Modération (décision du 2026-12-08) : un événement public attend la
+// validation d'un admin ; un privé est publié tout de suite.
+export type StatutModeration = "en_attente" | "publie" | "refuse";
+
+export interface InfosCreation {
+  creePar: string; // identifiant du profil qui l'a créé
+  visibilite: Visibilite;
+  statut: StatutModeration;
+  dateFin: string; // ISO 8601 UTC
+  capacite: number | null; // null : illimitée
 }

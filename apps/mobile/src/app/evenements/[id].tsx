@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { EcranAchat } from "@/components/achat/EcranAchat";
 import { FeuilleAchat } from "@/components/achat/FeuilleAchat";
+import { BarreOrganisateur } from "@/components/creation/BarreOrganisateur";
 import { BarreAchatEvenement } from "@/components/evenements/BarreAchatEvenement";
 import { BarreHautEvenement } from "@/components/evenements/BarreHautEvenement";
 import { BlocsInfosEvenement } from "@/components/evenements/BlocsInfosEvenement";
@@ -17,6 +18,8 @@ import { ESPACEMENTS } from "@/constants/theme";
 import { useOffreBilletterie } from "@/hooks/useBilletterie";
 import { useEvenement } from "@/hooks/useEvenements";
 import { useMesBillets } from "@/hooks/useMesBillets";
+import { useSession } from "@/hooks/useSession";
+import { partagerEvenement } from "@/lib/partage";
 
 // Hauteur de l'affiche sous la barre d'état : assez pour l'ambiance, assez
 // peu pour que la date et le lieu soient visibles sans défiler
@@ -36,6 +39,7 @@ export default function EcranEvenement() {
   const offre = useOffreBilletterie(id);
   const mesBillets = useMesBillets();
   const [achat, setAchat] = useState(false);
+  const session = useSession();
 
   const marges = useSafeAreaInsets();
   const hauteurAffiche = HAUTEUR_AFFICHE + marges.top;
@@ -47,7 +51,8 @@ export default function EcranEvenement() {
     },
   });
 
-  if (evenement.chargement) {
+  // Relecture après une modification : la page reste affichée pendant ce temps
+  if (evenement.chargement && !evenement.donnees) {
     return (
       <EcranTransitoire>
         <EtatChargement />
@@ -64,6 +69,13 @@ export default function EcranEvenement() {
   if (!evenement.donnees) return <EcranIntrouvable />;
 
   const donnees = evenement.donnees;
+
+  // Événement créé dans l'app (2026-12-08) : son créateur l'organise ; pour
+  // les autres, l'inscription gratuite attend le serveur (pas de barre
+  // plutôt qu'un bouton qui ne mène nulle part)
+  const creePar = donnees.creation?.creePar;
+  const organisateur =
+    creePar !== undefined && session.statut === "connecte" && session.profil?.id === creePar;
 
   // Billets valides déjà détenus pour cet événement (commande la plus proche)
   const groupeDetenu = mesBillets.donnees?.aVenir.find(
@@ -96,20 +108,30 @@ export default function EcranEvenement() {
         />
         <BlocsInfosEvenement evenement={donnees} />
       </Animated.ScrollView>
-      <BarreAchatEvenement
-        evenement={donnees}
-        onChoisir={() => setAchat(true)}
-        indisponible={offre.chargement || !offre.donnees}
-        onVoirBillets={
-          groupeDetenu
-            ? () =>
-                router.push({
-                  pathname: "/billet/[commande]",
-                  params: { commande: groupeDetenu.commande },
-                })
-            : undefined
-        }
-      />
+      {organisateur ? (
+        <BarreOrganisateur
+          evenement={donnees}
+          onInviter={() => partagerEvenement(donnees)}
+          onModifier={() =>
+            router.push({ pathname: "/creer-evenement", params: { id: donnees.id } })
+          }
+        />
+      ) : creePar === undefined ? (
+        <BarreAchatEvenement
+          evenement={donnees}
+          onChoisir={() => setAchat(true)}
+          indisponible={offre.chargement || !offre.donnees}
+          onVoirBillets={
+            groupeDetenu
+              ? () =>
+                  router.push({
+                    pathname: "/billet/[commande]",
+                    params: { commande: groupeDetenu.commande },
+                  })
+              : undefined
+          }
+        />
+      ) : null}
       {offre.donnees && (
         <FeuilleAchat
           visible={achat}

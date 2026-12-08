@@ -1,24 +1,67 @@
+import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect";
 import { router } from "expo-router";
-import { Pressable } from "react-native";
+import { Platform, Pressable } from "react-native";
 
 import { Icone } from "@/components/ui/Icone";
 import { RAYONS } from "@/constants/theme";
-import { creerStyles, useCouleurs } from "@/hooks/useTheme";
+import { useTransparenceReduite } from "@/hooks/useTransparenceReduite";
+import { creerStyles, useCouleurs, useNomTheme } from "@/hooks/useTheme";
+
+// Vrai verre seulement sur iOS 26 et plus (les deux fonctions renvoient faux
+// ailleurs) ; la seconde écarte des bêtas d'iOS 26 sans l'API, qui plantaient.
+// Calculé une fois : cela ne change pas pendant que l'app tourne.
+const VERRE_DISPONIBLE =
+  Platform.OS === "ios" && isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
 
 interface Props {
   // Par défaut : revient à l'écran précédent, ou à l'accueil s'il n'y en a pas
   onPress?: () => void;
-  surImage?: boolean; // fond translucide quand posé sur une affiche
+  surImage?: boolean; // posé sur une affiche ou une photo sombre
 }
 
-/** Bouton carré « ← » des en-têtes de la maquette. */
+/**
+ * Bouton « ← » des en-têtes. Sur iOS 26 : rond en Liquid Glass, comme les
+ * boutons du système (2026-12-08). Ailleurs, ou si « Réduire la
+ * transparence » est actif : carré de la maquette (rond translucide sur une
+ * affiche).
+ */
 export function BoutonRetour({ onPress, surImage = false }: Props) {
   const COULEURS = useCouleurs();
   const styles = useStyles();
+  const nomTheme = useNomTheme();
+  const transparenceReduite = useTransparenceReduite();
+
   function retourner() {
     if (onPress) onPress();
     else if (router.canGoBack()) router.back();
     else router.replace("/");
+  }
+
+  const icone = (
+    <Icone nom="flecheGauche" couleur={surImage ? COULEURS.blanc : COULEURS.texte} taille={20} />
+  );
+
+  if (VERRE_DISPONIBLE && !transparenceReduite) {
+    return (
+      <Pressable
+        onPress={retourner}
+        accessibilityRole="button"
+        accessibilityLabel="Retour"
+        hitSlop={8}
+      >
+        {/* isInteractive : le verre réagit lui-même au toucher (reflet,
+            léger grossissement), d'où l'absence de style « pressé ».
+            colorScheme : le verre suit le thème de l'app et non celui du
+            téléphone ; toujours sombre sur une image. */}
+        <GlassView
+          isInteractive
+          colorScheme={surImage || nomTheme === "sombre" ? "dark" : "light"}
+          style={[styles.verre, surImage && styles.verreSurImage]}
+        >
+          {icone}
+        </GlassView>
+      </Pressable>
+    );
   }
 
   return (
@@ -29,7 +72,7 @@ export function BoutonRetour({ onPress, surImage = false }: Props) {
       hitSlop={8}
       style={[styles.bouton, surImage && styles.surImage]}
     >
-      <Icone nom="flecheGauche" couleur={surImage ? COULEURS.blanc : COULEURS.texte} taille={20} />
+      {icone}
     </Pressable>
   );
 }
@@ -52,5 +95,18 @@ const useStyles = creerStyles((COULEURS) => ({
     borderRadius: 19,
     borderColor: "transparent",
     backgroundColor: "rgba(8, 6, 12, 0.6)",
+  },
+  // Même emprise que le carré (40) : les en-têtes ne bougent pas
+  verre: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  verreSurImage: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
   },
 }));

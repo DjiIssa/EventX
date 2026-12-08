@@ -27,7 +27,9 @@ import { useMesBillets } from "@/hooks/useMesBillets";
 export const unstable_settings = { anchor: "index" };
 
 /**
- * Barre d'onglets flottante de l'app acheteur (maquette "Découverte") :
+ * Barre d'onglets flottante du WEB (maquette "Découverte"). Android a la
+ * barre native depuis le 2026-12-08 (_layout.android.tsx), iOS aussi
+ * (_layout.ios.tsx) ; ce fichier sert donc au web seulement :
  * Billets à gauche, Explorer au milieu, Découvrir à droite, puis un cercle
  * Recherche séparé (la recherche reste un écran de la pile racine, ouvert
  * aussi depuis l'accueil). Fonds en verre : FondVerre. Une bulle glisse sous

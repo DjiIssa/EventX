@@ -3,21 +3,27 @@ import { type ReactNode } from "react";
 import {
   Pressable,
   RefreshControl,
-  ScrollView,
   Text,
   View,
 } from "react-native";
-import Animated, { FadeInDown } from "react-native-reanimated";
+import Animated, {
+  FadeInDown,
+  useAnimatedScrollHandler,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
+import { BoutonCreerEvenement } from "@/components/creation/BoutonCreerEvenement";
+import { SectionVosEvenements } from "@/components/creation/SectionVosEvenements";
 import { HAUTEUR_CARTE_A_LA_UNE } from "@/components/evenements/CarteALaUne";
 import { EnTeteAccueil } from "@/components/evenements/EnTeteAccueil";
 import { LigneEvenement, signalRarete } from "@/components/evenements/LigneEvenement";
 import { PileALaUne } from "@/components/evenements/PileALaUne";
 import { SectionSelection } from "@/components/evenements/SectionSelection";
-import { HAUTEUR_BARRE_ONGLETS } from "@/components/navigation/BoutonsOnglets";
+import { espaceBarreOnglets } from "@/components/navigation/espaceOnglets";
 import { LogoEventX } from "@/components/ui/LogoEventX";
 import { Squelette } from "@/components/ui/Squelette";
 import {
@@ -26,6 +32,8 @@ import {
   TYPOGRAPHIE,
 } from "@/constants/theme";
 import { useEvenementsAccueil } from "@/hooks/useEvenements";
+import { useMesEvenements } from "@/hooks/useMesEvenements";
+import { useSession } from "@/hooks/useSession";
 import { formaterDateCourte, formaterDepuisJour, formaterHeure } from "@eventx/shared/utils/format";
 import { BarreEtat } from "@/components/ui/BarreEtat";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
@@ -34,6 +42,12 @@ import type { PeriodeRecherche } from "@eventx/shared/types/recherche";
 
 // Écart entre deux cartes qui entrent en cascade
 const DELAI_CASCADE_MS = 70;
+
+// Bouton « Créer un événement » : hauteur, marge au-dessus de la barre
+// d'onglets, et défilement en haut d'écran sous lequel il reste déplié
+const HAUTEUR_BOUTON_CREER = 56;
+const MARGE_BOUTON_CREER = 16;
+const ZONE_HAUTE = 24;
 
 export default function EcranAccueil() {
   const COULEURS = useCouleurs();
@@ -54,18 +68,54 @@ export default function EcranAccueil() {
   } = useEvenementsAccueil();
 
   const premierChargement = chargement && donnees === null;
+  const session = useSession();
+  const mesEvenements = useMesEvenements();
+
+  // Bouton de création : replié (1) en descendant, déplié (0) en remontant
+  // ou en haut de l'écran. `cible` évite de relancer l'animation à chaque
+  // événement de défilement.
+  const replie = useSharedValue(0);
+  const cible = useSharedValue(0);
+  const dernierY = useSharedValue(0);
+  const surDefilement = useAnimatedScrollHandler({
+    onScroll: (evenement) => {
+      const y = evenement.contentOffset.y;
+      const ecart = y - dernierY.get();
+      dernierY.set(y);
+      let voulu = cible.get();
+      if (y < ZONE_HAUTE) voulu = 0;
+      else if (ecart > 4) voulu = 1;
+      else if (ecart < -4) voulu = 0;
+      if (voulu !== cible.get()) {
+        cible.set(voulu);
+        replie.set(withTiming(voulu, { duration: 220 }));
+      }
+    },
+  });
+
+  // Tout compte peut créer (2026-12-08) ; un invité se connecte d'abord,
+  // puis arrive directement sur la création
+  function creerEvenement() {
+    if (session.statut === "connecte") router.push("/creer-evenement");
+    else if (session.statut === "invite") {
+      router.push({ pathname: "/connexion", params: { retour: "/creer-evenement" } });
+    }
+  }
+  const basBouton = espaceBarreOnglets(marges.bottom) + MARGE_BOUTON_CREER;
 
   return (
     // Fond uni, sans FondAnime (accueil allégé le 2026-12-07,
     // context/design/minimalisme.mp4) : le contenu porte seul l'attention
     <SafeAreaView style={styles.ecran} edges={["top"]}>
       <BarreEtat />
-      <ScrollView
+      <Animated.ScrollView
+        onScroll={surDefilement}
+        scrollEventThrottle={16}
         contentContainerStyle={[
           styles.contenu,
           {
-            paddingBottom:
-              HAUTEUR_BARRE_ONGLETS + marges.bottom + ESPACEMENTS.xl,
+            // La dernière ligne passe au-dessus du bouton de création
+            paddingBottom: basBouton + HAUTEUR_BOUTON_CREER + ESPACEMENTS.md,
           },
         ]}
         showsVerticalScrollIndicator={false}
@@ -78,6 +128,8 @@ export default function EcranAccueil() {
         }
       >
         <EnTeteAccueil />
+
+        <SectionVosEvenements evenements={mesEvenements.evenements} />
 
         {premierChargement && <SqueletteAccueil />}
 
@@ -137,7 +189,14 @@ export default function EcranAccueil() {
           ville={lieu}
           decalage={ceWeekEnd.length + 2}
         />
-      </ScrollView>
+      </Animated.ScrollView>
+
+      {/* Calé sur la colonne de contenu (écrans larges, web) */}
+      <View style={[styles.zoneBoutonCreer, { bottom: basBouton }]} pointerEvents="box-none">
+        <View style={styles.colonneBoutonCreer} pointerEvents="box-none">
+          <BoutonCreerEvenement replie={replie} onPress={creerEvenement} />
+        </View>
+      </View>
     </SafeAreaView>
   );
 }
@@ -233,6 +292,18 @@ const useStyles = creerStyles((COULEURS) => ({
   ecran: {
     flex: 1,
     backgroundColor: COULEURS.fondSombre2,
+  },
+  zoneBoutonCreer: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    alignItems: "center",
+  },
+  colonneBoutonCreer: {
+    width: "100%",
+    maxWidth: LARGEUR_MAX_CONTENU,
+    alignItems: "flex-end",
+    paddingHorizontal: 20,
   },
   contenu: {
     width: "100%",
