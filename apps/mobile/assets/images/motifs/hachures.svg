@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+  <!-- Motif des images absentes (avatar, vignettes), repris des maquettes -->
+  <rect width="100" height="100" fill="#1B1226"/>
+  <g stroke="#2E2440" stroke-width="3.2"><path d="M-100 100 0 0"/><path d="M-91 100 9 0"/><path d="M-82 100 18 0"/><path d="M-73 100 27 0"/><path d="M-64 100 36 0"/><path d="M-55 100 45 0"/><path d="M-46 100 54 0"/><path d="M-37 100 63 0"/><path d="M-28 100 72 0"/><path d="M-19 100 81 0"/><path d="M-10 100 90 0"/><path d="M-1 100 99 0"/><path d="M8 100 108 0"/><path d="M17 100 117 0"/><path d="M26 100 126 0"/><path d="M35 100 135 0"/><path d="M44 100 144 0"/><path d="M53 100 153 0"/><path d="M62 100 162 0"/><path d="M71 100 171 0"/><path d="M80 100 180 0"/><path d="M89 100 189 0"/><path d="M98 100 198 0"/></g>
+</svg>

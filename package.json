@@ -1,0 +1,10 @@
+{
+  "name": "eventx",
+  "private": true,
+  "description": "Monorepo EventX : applications dans apps/, code partagé dans packages/",
+  "scripts": {
+    "mobile": "pnpm --filter @eventx/mobile start",
+    "lint": "pnpm --filter @eventx/mobile lint",
+    "typecheck": "pnpm --recursive --workspace-concurrency=1 exec tsc --noEmit"
+  }
+}
