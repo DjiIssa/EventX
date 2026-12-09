@@ -1,7 +1,6 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { Text, View } from "react-native";
 
-import { DEGRADE_ACCENT, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { formaterPastilleDate } from "@eventx/shared/utils/format";
 import { creerStyles } from "@/hooks/useTheme";
 
@@ -36,16 +35,13 @@ export function PastilleDate({ dateIso, surImage = false, accent = false, petite
 
   if (accent) {
     return (
-      <LinearGradient
-        colors={DEGRADE_ACCENT}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+      <View
         style={[styles.pastille, styles.pastilleAccent, petite && styles.pastillePetite]}
         accessible
         accessibilityLabel={`${jour} ${mois}`}
       >
         {contenu}
-      </LinearGradient>
+      </View>
     );
   }
 
@@ -63,22 +59,22 @@ export function PastilleDate({ dateIso, surImage = false, accent = false, petite
 const useStyles = creerStyles((COULEURS) => ({
   pastille: {
     minWidth: 52,
-    paddingVertical: 8,
-    paddingHorizontal: 8,
-    borderRadius: 14,
+    paddingVertical: ESPACEMENTS.sm,
+    paddingHorizontal: ESPACEMENTS.sm,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     alignItems: "center",
   },
   pastilleAccent: {
+    backgroundColor: COULEURS.accent,
     borderColor: "transparent",
-    boxShadow: `0px 6px 18px ${COULEURS.lueurViolette}`,
   },
   pastillePetite: {
     minWidth: 38,
-    paddingVertical: 4,
-    paddingHorizontal: 6,
-    borderRadius: 10,
+    paddingVertical: ESPACEMENTS.xs,
+    paddingHorizontal: ESPACEMENTS.sm,
+    borderRadius: RAYONS.petit,
   },
   surImage: {
     borderColor: "transparent",
@@ -86,28 +82,28 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   jour: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: TAILLES_POLICE.titreCarte,
+    lineHeight: 22,
     color: COULEURS.texte,
   },
   jourSurImage: {
     color: COULEURS.blanc,
   },
   jourPetit: {
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     lineHeight: 17,
   },
   texteAccent: {
     color: COULEURS.texteBoutonPrincipal,
   },
   mois: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 1,
+    fontFamily: TYPOGRAPHIE.interfaceGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.5,
     color: COULEURS.texteSecondaire,
   },
   moisPetit: {
-    fontSize: 8,
+    fontSize: 8, // hors échelle : mois de la pastille miniature
   },
   moisAccent: {
     color: COULEURS.texteBoutonPrincipal,

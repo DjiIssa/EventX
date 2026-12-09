@@ -2,7 +2,7 @@ import { Text, View } from "react-native";
 
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { ChiffresRoulants } from "@/components/ui/ChiffresRoulants";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import { formaterMontant } from "@eventx/shared/utils/format";
 
@@ -44,7 +44,7 @@ export function PiedAchat({
       {lignes?.map((ligne) => (
         <View key={ligne.libelle} style={styles.ligne}>
           <Text style={styles.libelle}>{ligne.libelle}</Text>
-          <Text style={styles.montantLigne}>{formaterMontant(ligne.montant)} F</Text>
+          <Text style={styles.montantLigne}>{formaterMontant(ligne.montant)} FCFA</Text>
         </View>
       ))}
 
@@ -80,28 +80,29 @@ export function PiedAchat({
 const useStyles = creerStyles((COULEURS) => ({
   pied: {
     flex: 1,
-    gap: 10,
+    gap: ESPACEMENTS.ms,
   },
   ligne: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 16,
+    gap: ESPACEMENTS.md,
   },
   libelle: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   montantLigne: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 14,
+    fontFamily: TYPOGRAPHIE.interface,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
+    fontVariant: ["tabular-nums"],
   },
   libelleTotal: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   montantTotal: {
@@ -109,24 +110,25 @@ const useStyles = creerStyles((COULEURS) => ({
     alignItems: "center",
   },
   chiffres: {
-    fontFamily: TYPOGRAPHIE.techniqueGras,
-    fontSize: 20,
-    lineHeight: 26,
+    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
+    fontSize: TAILLES_POLICE.titreSection,
+    lineHeight: 29,
     color: COULEURS.texte,
+    fontVariant: ["tabular-nums"],
   },
   devise: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 13,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   erreur: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.erreur,
   },
   mention: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 12,
+    fontSize: TAILLES_POLICE.label,
     lineHeight: 17,
     color: COULEURS.texteSecondaire,
     textAlign: "center",

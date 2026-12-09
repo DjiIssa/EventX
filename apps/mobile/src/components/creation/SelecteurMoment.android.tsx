@@ -8,7 +8,7 @@ import {
   libelleMoment,
   type ModeMoment,
 } from "@/components/creation/momentLocal";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 
 interface Props {
@@ -63,9 +63,9 @@ export function SelecteurMoment({ iso, mode, onChange, minimum, libelle }: Props
 
 const useStyles = creerStyles((COULEURS) => ({
   pastille: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 10,
+    paddingHorizontal: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.sm,
+    borderRadius: RAYONS.petit,
     backgroundColor: COULEURS.separateur,
   },
   presse: {
@@ -73,7 +73,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   texte: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
 }));

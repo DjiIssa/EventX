@@ -6,7 +6,7 @@
 
 ## 1. Statut du design system
 
-- Le code le déclare « figé et définitif » : toute déviation repasse par une validation d'équipe [vérifié : en-tête de `theme.ts`].
+- **Plus figé depuis le 2026-12-08** : refonte design finale, validée étape par étape par l'utilisateur (P0 puis P1 faits ; P2, P3 à venir) [vérifié : en-tête de `theme.ts`].
 - Le PDF du design system cité par le code **n'est pas dans le dépôt** [vérifié]. Une partie des couleurs est « observée sur les maquettes » et marquée « à valider en équipe » [vérifié : commentaires de `theme.ts`].
 - **Web** : aucun token n'existe. L'audit prévoit `apps/web/src/styles/tokens.css` (variables CSS) reprenant ces valeurs [doc].
 
@@ -33,9 +33,11 @@ Deux palettes de même forme (`type Couleurs`) : `PALETTES.sombre` (officielle) 
 | `texte` | `#FFFFFF` | `#15121C` | Texte principal |
 | `texteSecondaire` | `#A79DB8` | `#6B6777` | Libellés, sous-titres, onglet inactif |
 | `blanc` | `#FFFFFF` | `#FFFFFF` | Texte posé sur une image, quel que soit le thème |
-| `texteBoutonPrincipal` | `#1B1226` | `#1B1226` | Texte sur le dégradé violet |
+| `accent` | `#7C3AED` | `#7C3AED` | Violet **plein** de l'action principale et de la sélection (2026-12-08 ; remplace le dégradé) |
+| `texteBoutonPrincipal` | `#FFFFFF` | `#FFFFFF` | Texte posé sur `accent` (contraste 6,2:1 ; sombre `#1B1226` sur le dégradé jusqu'au 2026-12-08) |
 | `fondBoutonContraste` / `texteBoutonContraste` | `#F4F1F8` / `#1B1226` | `#15121C` / `#FFFFFF` | Bouton qui ressort le plus (« Afficher le QR ») |
 | `papierBillet` / `texteSurPapier` | `#F4F1F8` / `#6B6478` | identiques | Le billet, seul objet clair en thème sombre |
+| `encreBillet` | `#1B1226` | identique | Texte principal du billet (titre, valeurs, code). Jeton propre depuis la refonte P3 (2026-12-08) : le billet utilisait `texteBoutonPrincipal`, passé en blanc en P1, ce qui l'effaçait |
 
 ### 2.3 Bordures, lueurs, ombres
 
@@ -68,7 +70,7 @@ Règle observée : en sombre, les **bordures** séparent les surfaces ; en clair
 | Constante | Valeur | Usage |
 |---|---|---|
 | `COULEURS` | = palette sombre | Écrans toujours sombres seulement (ouverture, contrôle) |
-| `DEGRADE_ACCENT` | `[#C76BFF, #8B5CF6]` | Boutons principaux, pastilles accent, bouton scan |
+| `DEGRADE_ACCENT` | `[#C76BFF, #8B5CF6]` | **Plus utilisé par l'app** depuis le 2026-12-08 (violet plein `accent`) ; gardé pour `fonc_obsolete/` |
 | `FOND_AFFICHE` | `#1B1226` | Fond des affiches générées (toujours sombre) |
 
 ### 2.6 Palettes hors `theme.ts` (à harmoniser)
@@ -97,46 +99,61 @@ Valeurs en dur relevées [vérifié] : 56 couleurs hexadécimales et 40 `rgba()`
 | `interfaceMoyen` | Plus Jakarta Sans | 500 | Saisie des champs |
 | `interfaceDemiGras` | Plus Jakarta Sans | 600 | Libellés, onglets inactifs, boutons secondaires |
 | `interfaceGras` | Plus Jakarta Sans | 700 | Titres de cartes, bouton principal, onglet actif |
-| `interfaceExtraGras` | Plus Jakarta Sans | 800 | Grands titres |
-| `technique` | Space Mono | 400 | Codes, références, étapes (« ÉTAPE 1 / 3 »), métadonnées |
-| `techniqueGras` | Space Mono | 700 | Badges chiffrés, montants techniques |
+| `interfaceExtraGras` | Plus Jakarta Sans | 800 | Mots forts de l'interface (étiquettes de carte, pastilles) |
+| `titres` | Archivo | 800 | **Tous les titres** (écran, section, événement, feuille) : refonte P2, 2026-12-08, `@expo-google-fonts/archivo` |
+| `titresNoir` | Archivo | 900 | Noms sur les affiches générées (`AfficheEvenement`, `AfficheCreation`, `MiniatureAffiche`) |
+| `technique` | Space Mono | 400 | Codes et références seulement (depuis le 2026-12-08 ; étapes, méta et montants passent en Plus Jakarta) |
+| `techniqueGras` | Space Mono | 700 | Code du billet, cases du code reçu, référence de commande, codes du mode contrôle |
+
+Deux voix depuis la refonte P2 : Archivo pour les titres, Plus Jakarta pour l'interface (Space Mono restant réservé aux codes). Archivo n'existe en paquet qu'en largeur normale (pas de variante condensée).
 
 Une famille par graisse : avec une police personnalisée, `fontWeight` ne choisit pas la bonne graisse sur Android [vérifié : commentaire de `theme.ts`]. Plus aucune exception : la seule (le nom « EventX » de l'ancien écran d'ouverture) a disparu avec lui le 2026-11-15 [vérifié 2026-11-22].
 
-### 3.2 Tailles (`TAILLES_POLICE`) [vérifié]
+### 3.2 Tailles (`TAILLES_POLICE`) [vérifié 2026-12-08]
 
-| Token | px | Usages relevés |
+Échelle unique depuis la refonte P1 (2026-12-08) : **toute** taille de police passe par ces jetons (script de migration : 170 tailles brutes ou calculées remplacées, `lineHeight` ajustés dans le même bloc).
+
+| Token | px | Rôle |
 |---|---|---|
-| `titre` | 28 | 10 |
-| `sousTitre` | 15 | 17 |
-| `bouton` | 16 | 23 |
-| `corps` | 14 | 57 |
-| `label` | 12 | 26 |
+| `label` | 12 | Méta, étiquettes, dates des listes (minimum lisible) |
+| `corps` | 14 | Texte courant, liens |
+| `sousTitre` / `bouton` | 16 | Titres de lignes, saisies, boutons |
+| `titreCarte` | 18 | Titre d'un événement dans une liste ou une carte |
+| `titreSection` | 22 | Titres de section, titres de feuilles |
+| `titre` | 28 | Titre d'écran |
+| `grandTitre` | 36 | (réservé) |
+| `geant` | 44 | Compteur de billets, verdicts du contrôle |
 
-Tailles brutes fréquentes, hors tokens : 11 (22 fois au 2026-11-15, dont les libellés d'onglets retirés depuis), 13 (11), 10 (11), 15 (9), 14 (9), 18 (8), 20 (5), 17 (3), 44 (2) [vérifié]. **Recommandation** : ajouter des tokens pour 11, 18 et 20 (« légende », « titre de section », « titre de carte ») après validation d'équipe.
+Hors échelle, commentés sur place : 8 (mois de la pastille miniature), 10 (chiffre du badge d'onglet), 11 (étiquettes des marqueurs de carte, mesurées sur la référence) [vérifié].
 
-## 4. Espacements (`ESPACEMENTS`) [vérifié]
+## 4. Espacements (`ESPACEMENTS`) [vérifié 2026-12-08]
+
+Grille de 4 : toute marge, tout retrait et tout écart passe par ces jetons depuis la refonte P1. Les valeurs hors grille ont été arrondies au palier voisin (6 → 8, 10 → 12, 14 → 16, 18 → 20). Seul 1 px reste libre (décalages de filet).
 
 | Token | px |
 |---|---|
+| `xxs` | 2 |
 | `xs` | 4 |
 | `sm` | 8 |
+| `ms` | 12 |
 | `md` | 16 |
+| `ml` | 20 (marge latérale des écrans) |
 | `lg` | 24 |
 | `xl` | 32 |
 | `xxl` | 48 |
 
-Usages : `gap: ESPACEMENTS.sm` (68), `gap: ESPACEMENTS.md` (28), `paddingHorizontal: ESPACEMENTS.md` (15). Valeur brute fréquente : `paddingHorizontal: 20` (12 fois), `gap: 6`, `gap: 12` [vérifié]. La marge latérale des écrans n'est donc pas unifiée (16 ou 20).
+## 5. Rayons (`RAYONS`) [vérifié 2026-12-08]
 
-## 5. Rayons (`RAYONS`) [vérifié]
+Quatre rayons depuis la refonte P1 :
 
 | Token | px | Usage |
 |---|---|---|
-| `champ` | 16 | Champs, pastilles |
-| `carte` | 20 | Cartes |
-| `bouton` | 999 | Pilule |
+| `petit` | 8 | Étiquettes, tampons, petites pastilles carrées |
+| `moyen` | 14 | Champs, vignettes, tuiles, boutons carrés |
+| `carte` | 20 | Cartes, feuilles, grands blocs, carte « À la une » |
+| `pilule` | 999 | Pilules et cercles (le rayon est ramené à la moitié du côté) |
 
-Rayons bruts fréquents : 12, 20, 24, 19, 8, 4, 3. La pilule d'onglets et le cercle Recherche utilisent 32 (`HAUTEUR_BARRE_ONGLETS / 2`), la bulle 999 [vérifié].
+Anciens noms gardés pour le code archivé : `champ` (= `moyen`, 16 avant), `bouton` (= `pilule`). Hors échelle, commentés : 3 (coin du drapeau du champ téléphone), 9 (marqueurs de carte) ; les cercles calculés (`TAILLE / 2`) restent tels quels [vérifié].
 
 ## 6. Dimensions de référence [vérifié]
 

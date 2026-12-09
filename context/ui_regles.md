@@ -10,11 +10,12 @@
 
 | # | Règle | Statut |
 |---|---|---|
-| I1 | Identité **nocturne** : fond `#08060C`, violets `#C76BFF` → `#8B5CF6`, le dégradé violet réservé aux actions principales et aux accents. Précisé le 2026-12-07 (accueil allégé, `context/design/minimalisme.mp4`) : le violet marque l'action principale, l'onglet actif et un état choisi (favori) ; jamais un lien de section (« Voir tout » en gris), une icône décorative ou un contour d'avatar. | Appliquée sur l'accueil (`index`, `EnTeteAccueil`, `LigneEvenement`) ; **Partielle** ailleurs : `CarteEvenementLigne` (date, prix), `PastilleDate` accentuée |
+| I1 | Identité **nocturne** : fond `#08060C`. Depuis la refonte P1 (2026-12-08) : violet **plein** `accent` `#7C3AED`, texte blanc dessus, **sans dégradé** ; le violet marque seulement l'action principale, la sélection et les liens (jamais une date, un prix ou un résumé), pas de halo violet ni de fond animé. Avant : Précisé le 2026-12-07 (accueil allégé, `context/design/minimalisme.mp4`) : le violet marque l'action principale, l'onglet actif et un état choisi (favori) ; jamais un lien de section (« Voir tout » en gris), une icône décorative ou un contour d'avatar. | Appliquée sur l'accueil (`index`, `EnTeteAccueil`, `LigneEvenement`) ; **Partielle** ailleurs : `CarteEvenementLigne` (date, prix), `PastilleDate` accentuée |
+| I1 bis | **Signature** (refonte P2, 2026-12-08) : la page d'un événement (fond, fondus, barres) et les cartes « À la une » prennent la teinte de `couleurAmbiance` (`fondAmbiance`, `@eventx/shared/utils/couleur` : 16 % en sombre, 7 % en clair ; hook `useFondAmbiance`). Aucune extraction automatique de l'image. Marqueur de section `TitreSection` : la bande oblique du « X » du logo en violet, seule exception à « violet = action ou sélection » (c'est la marque elle-même). | Appliquée |
 | I2 | Thème clair : blanc dominant, gris neutres, violet seulement en accent. | Appliquée |
 | I3 | Toujours sombres, dans les deux thèmes : écran d'ouverture, bienvenue, auth (posés sur vidéo ou photo de nuit), mode contrôle, affiches. | Appliquée |
 | I4 | Le billet est le seul objet clair en thème sombre : il signale « objet officiel » et maximise le contraste pour les scanners. | Appliquée |
-| I5 | Deux voix typographiques : Plus Jakarta Sans pour parler à l'utilisateur, Space Mono pour ce qui est technique (codes, étapes, références). | Appliquée |
+| I5 | Voix typographiques : **Archivo** (`TYPOGRAPHIE.titres`, 800) pour tous les titres et `titresNoir` (900) pour les noms des affiches générées (refonte P2, 2026-12-08) ; Plus Jakarta Sans pour tout ce qui parle à l'utilisateur (méta, dates, étapes, montants en chiffres tabulaires `fontVariant: ["tabular-nums"]`), Space Mono **seulement** pour les codes et références (code du billet, code reçu, référence de commande, mode contrôle). Texte de méta : 12 au moins. Resserrée le 2026-12-08 (refonte P0) : la méta en Space Mono 10-11 faisait « maquette ». | Appliquée |
 | I6 | Toute déviation du design system passe par une validation d'équipe. | Appliquée (règle d'équipe) |
 
 ## 2. Composition des écrans
@@ -60,7 +61,7 @@
 |---|---|---|
 | Chargement | Squelettes à la forme de la page, pas de roue qui tourne. | Appliquée |
 | Erreur | Dire ce qui se passe et comment reprendre (« Réessayer ») ; jamais de code technique ni de « 404 ». | Appliquée |
-| Vide | Une phrase utile et une seule sortie (`EtatBilletsVide`). | Appliquée |
+| Vide | Gabarit commun `EtatVide` (refonte P2, 2026-12-08) : emblème, titre, une phrase utile, **un bouton de sortie** (Accueil vide et Découvrir vide : « Changer de lieu » ; Notifications : « Explorer les événements » ; Recherche : effacer filtres ou texte ; Billets : « Voir ce qui se passe ce week-end »). Seule exception : « Aucun billet passé » (le sélecteur À venir / Passés est juste au-dessus). **Illustrations à venir** : elles demandent un illustrateur ou des images sous licence. | Appliquée |
 | Visiteur | Une invitation discrète, jamais un mur (`EtatBilletsVisiteur`, `CarteCompte`). | Appliquée |
 | Désactivé | Opacité 0,45, toujours lisible. | Appliquée |
 | Hors ligne (contrôle) | Aucun verdict émis ; bandeau et reprise. | Appliquée |

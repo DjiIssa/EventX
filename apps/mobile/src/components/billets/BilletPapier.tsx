@@ -1,9 +1,7 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { Text, View } from "react-native";
 
 import { CodeQr } from "@/components/billets/CodeQr";
 import {
-  DEGRADE_ACCENT,
   ESPACEMENTS,
   RAYONS,
   TAILLES_POLICE,
@@ -35,17 +33,12 @@ export function BilletPapier({ billet, evenement, rang, total, largeur }: Props)
     // Cadre sans overflow : porte l'ombre (thème clair), que le billet rognerait
     <View style={[styles.cadre, { width: largeur }]}>
       <View style={styles.billet}>
-        <LinearGradient
-          colors={DEGRADE_ACCENT}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.bandeau}
-        >
+        <View style={styles.bandeau}>
           <Text style={styles.categorie}>{billet.categorie.toUpperCase()}</Text>
           <Text style={styles.rang}>
-            {rang} / {total}
+            Billet {rang} / {total}
           </Text>
-        </LinearGradient>
+        </View>
 
         <View style={styles.corps}>
           <Text style={styles.titre}>{evenement.titre}</Text>
@@ -96,40 +89,44 @@ function Info({ etiquette, valeur }: { etiquette: string; valeur: string }) {
 
 const useStyles = creerStyles((COULEURS) => ({
   cadre: {
-    borderRadius: RAYONS.carte + 4,
+    borderRadius: RAYONS.carte,
     boxShadow: COULEURS.ombreCarte,
   },
   billet: {
     overflow: "hidden",
-    borderRadius: RAYONS.carte + 4,
+    borderRadius: RAYONS.carte,
     backgroundColor: COULEURS.papierBillet,
   },
   bandeau: {
+    backgroundColor: COULEURS.accent,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: ESPACEMENTS.md,
-    paddingVertical: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    paddingVertical: ESPACEMENTS.ms,
   },
+  // Bande lisible (refonte P3) : 14 au lieu de 12, blanc sur accent (≈ 5,7:1)
   categorie: {
+    flexShrink: 1,
     color: COULEURS.texteBoutonPrincipal,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
-    letterSpacing: 2,
+    fontFamily: TYPOGRAPHIE.interfaceGras,
+    fontSize: TAILLES_POLICE.corps,
+    letterSpacing: 0.6,
   },
   rang: {
     color: COULEURS.texteBoutonPrincipal,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.corps,
+    fontVariant: ["tabular-nums"],
   },
   corps: {
     gap: ESPACEMENTS.sm,
     padding: ESPACEMENTS.md,
   },
   titre: {
-    color: COULEURS.texteBoutonPrincipal,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: TAILLES_POLICE.titre - 6,
+    color: COULEURS.encreBillet,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
     letterSpacing: -0.3,
   },
   lieu: {
@@ -144,16 +141,16 @@ const useStyles = creerStyles((COULEURS) => ({
     marginTop: ESPACEMENTS.sm,
   },
   info: {
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   etiquette: {
     color: COULEURS.texteSurPapier,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 1.5,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.3,
   },
   valeur: {
-    color: COULEURS.texteBoutonPrincipal,
+    color: COULEURS.encreBillet,
     fontFamily: TYPOGRAPHIE.interfaceGras,
     fontSize: TAILLES_POLICE.sousTitre,
   },
@@ -184,12 +181,12 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   zoneQr: {
     alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
     paddingTop: ESPACEMENTS.md,
     paddingBottom: ESPACEMENTS.lg,
   },
   code: {
-    color: COULEURS.texteBoutonPrincipal,
+    color: COULEURS.encreBillet,
     fontFamily: TYPOGRAPHIE.techniqueGras,
     fontSize: TAILLES_POLICE.corps,
     letterSpacing: 1.5,

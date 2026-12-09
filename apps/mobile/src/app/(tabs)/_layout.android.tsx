@@ -1,5 +1,6 @@
 import { NativeTabs } from "expo-router/native-tabs";
 
+import { TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useMesBillets } from "@/hooks/useMesBillets";
 import { useCouleurs } from "@/hooks/useTheme";
 
@@ -18,7 +19,7 @@ const ICONE_RECHERCHE = require("@/assets/images/onglets/loupe.png");
 /**
  * Barre d'onglets Android : celle du système (Material 3, 2026-12-08), à la
  * place de la barre flottante en verre, qui reste celle du web (_layout.tsx).
- * Mêmes destinations que sur iOS, sans libellés. La recherche est un 4e
+ * Mêmes destinations que sur iOS, avec libellés. La recherche est un 4e
  * onglet : le rôle « search » (cercle séparé) n'existe que sur iOS.
  * La barre native réserve elle-même sa place en bas de l'écran : les écrans
  * n'ajoutent rien (espaceBarreOnglets renvoie 0 sur Android).
@@ -37,15 +38,24 @@ export default function LayoutOngletsAndroid() {
       // bulle de l'ancienne barre (20 % d'opacité)
       indicatorColor={`${COULEURS.violetVif}33`}
       rippleColor={`${COULEURS.violetVif}22`}
-      // Libellés retirés sur toutes les plateformes (décision du 2026-11-15)
-      labelVisibilityMode="unlabeled"
+      // Libellés toujours visibles (revue design du 2026-12-08, qui remplace la
+      // décision « sans libellés » du 2026-11-15), en violet sur l'onglet actif
+      labelVisibilityMode="labeled"
+      labelStyle={{
+        default: {
+          fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+          fontSize: TAILLES_POLICE.label,
+          color: COULEURS.texteSecondaire,
+        },
+        selected: { fontFamily: TYPOGRAPHIE.interfaceDemiGras, color: COULEURS.violetClair },
+      }}
       // Pastille de Billets violette : avoir des billets n'est pas une alerte
       badgeBackgroundColor={COULEURS.violetVif}
       badgeTextColor="#FFFFFF"
     >
       <NativeTabs.Trigger name="index" accessibilityLabel="Explorer">
         <NativeTabs.Trigger.Icon src={ICONE_EXPLORER} />
-        <NativeTabs.Trigger.Label hidden>Explorer</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Explorer</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger
@@ -55,7 +65,7 @@ export default function LayoutOngletsAndroid() {
         }
       >
         <NativeTabs.Trigger.Icon src={ICONE_BILLETS} />
-        <NativeTabs.Trigger.Label hidden>Billets</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Billets</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Badge hidden={nombreAVenir === 0}>
           {nombreAVenir > 9 ? "9+" : String(nombreAVenir)}
         </NativeTabs.Trigger.Badge>
@@ -63,14 +73,14 @@ export default function LayoutOngletsAndroid() {
 
       <NativeTabs.Trigger name="decouvrir" accessibilityLabel="Découvrir">
         <NativeTabs.Trigger.Icon src={ICONE_DECOUVRIR} />
-        <NativeTabs.Trigger.Label hidden>Découvrir</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Découvrir</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
 
       {/* Même écran que l'onglet Recherche d'iOS (chercher.tsx réexporte
           app/recherche.tsx) */}
       <NativeTabs.Trigger name="chercher" accessibilityLabel="Rechercher un événement">
         <NativeTabs.Trigger.Icon src={ICONE_RECHERCHE} />
-        <NativeTabs.Trigger.Label hidden>Rechercher</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Rechercher</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );

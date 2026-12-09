@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState, type ReactNode } from "react";
 import {
@@ -17,12 +16,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { FormulaireEvenement } from "@/components/creation/FormulaireEvenement";
 import { SuccesCreation } from "@/components/creation/SuccesCreation";
+import { FeuillePartage } from "@/components/evenements/FeuillePartage";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { Icone } from "@/components/ui/Icone";
-import { DEGRADE_ACCENT, ESPACEMENTS, LARGEUR_MAX_CONTENU, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, LARGEUR_MAX_CONTENU, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useSession } from "@/hooks/useSession";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
-import { partagerEvenement } from "@/lib/partage";
 import {
   creerEvenement,
   modifierEvenement,
@@ -73,6 +72,7 @@ export default function EcranCreerEvenement() {
   );
   const [teinte] = useState(() => existant?.couleurAmbiance ?? teinteAuHasard());
   const [maintenant] = useState(() => new Date().toISOString());
+  const [invitation, setInvitation] = useState(false);
   const [verifier, setVerifier] = useState(false); // erreurs affichées après un premier essai
   const [envoi, setEnvoi] = useState(false);
   const [echec, setEchec] = useState(false);
@@ -204,9 +204,15 @@ export default function EcranCreerEvenement() {
             evenement={resultat}
             modification={existant !== null}
             onVoir={() => voirEvenement(resultat)}
-            onInviter={() => partagerEvenement(resultat)}
+            onInviter={() => setInvitation(true)}
           />
         </Animated.View>
+        <FeuillePartage
+          visible={invitation}
+          onFermer={() => setInvitation(false)}
+          evenement={resultat}
+          titre="Inviter"
+        />
       </SafeAreaView>
     );
   }
@@ -226,10 +232,7 @@ export default function EcranCreerEvenement() {
             style={({ pressed }) => [styles.valider, !valide && styles.validerEstompe, pressed && styles.presse]}
           >
             {valide && (
-              <LinearGradient
-                colors={DEGRADE_ACCENT}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
+              <View
                 style={styles.degrade}
               />
             )}
@@ -338,15 +341,15 @@ const useStyles = creerStyles((COULEURS) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: ESPACEMENTS.sm,
-    paddingHorizontal: 16,
-    paddingTop: ESPACEMENTS.sm + 4,
+    paddingHorizontal: ESPACEMENTS.md,
+    paddingTop: ESPACEMENTS.ms,
     paddingBottom: ESPACEMENTS.sm,
   },
   titre: {
     flex: 1,
     textAlign: "center",
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 17,
+    fontSize: TAILLES_POLICE.titreCarte,
     color: COULEURS.texte,
   },
   rond: {
@@ -373,6 +376,7 @@ const useStyles = creerStyles((COULEURS) => ({
     opacity: 0.8,
   },
   degrade: {
+    backgroundColor: COULEURS.accent,
     position: "absolute",
     top: 0,
     left: 0,
@@ -386,26 +390,26 @@ const useStyles = creerStyles((COULEURS) => ({
     width: "100%",
     maxWidth: LARGEUR_MAX_CONTENU,
     alignSelf: "center",
-    gap: 12,
-    paddingHorizontal: 16,
+    gap: ESPACEMENTS.ms,
+    paddingHorizontal: ESPACEMENTS.md,
     paddingTop: ESPACEMENTS.sm,
     paddingBottom: ESPACEMENTS.xxl,
   },
   alerte: {
-    gap: 4,
-    padding: 14,
-    borderRadius: 16,
+    gap: ESPACEMENTS.xs,
+    padding: ESPACEMENTS.md,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.erreur,
   },
   titreAlerte: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.erreur,
   },
   texteAlerte: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
   bloque: {
@@ -416,14 +420,14 @@ const useStyles = creerStyles((COULEURS) => ({
     padding: ESPACEMENTS.lg,
   },
   titreBloque: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 20,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
     color: COULEURS.texte,
   },
   texteBloque: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 15,
-    lineHeight: 21,
+    fontSize: TAILLES_POLICE.sousTitre,
+    lineHeight: 22,
     color: COULEURS.texteSecondaire,
   },
   succes: {

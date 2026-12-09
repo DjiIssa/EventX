@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from "react-native";
 
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 
 export const LARGEUR_CASE = 40;
@@ -87,7 +87,7 @@ const useStyles = creerStyles((COULEURS) => ({
   case: {
     width: LARGEUR_CASE,
     height: 52,
-    borderRadius: 12,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     backgroundColor: COULEURS.fondChamp,
@@ -100,7 +100,7 @@ const useStyles = creerStyles((COULEURS) => ({
     boxShadow: `0px 0px 12px ${COULEURS.lueurViolette}`,
   },
   chiffre: {
-    fontSize: 20,
+    fontSize: TAILLES_POLICE.titreSection,
     fontFamily: TYPOGRAPHIE.techniqueGras, // chiffres du code : Space Mono
     color: COULEURS.texte,
   },

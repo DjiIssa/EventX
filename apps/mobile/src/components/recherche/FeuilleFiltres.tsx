@@ -7,7 +7,7 @@ import { ChoixEnRoue } from "@/components/ui/ChoixEnRoue";
 import { FeuilleBas } from "@/components/ui/FeuilleBas";
 import type { OptionRoue } from "@/components/ui/RoueChoix";
 import { Squelette } from "@/components/ui/Squelette";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useCommunes, useDecompteRecherche } from "@/hooks/useRecherche";
 import { creerStyles } from "@/hooks/useTheme";
 import {
@@ -218,12 +218,12 @@ function Section({
 
 const useStyles = creerStyles((COULEURS) => ({
   section: {
-    gap: 12,
+    gap: ESPACEMENTS.ms,
     paddingTop: ESPACEMENTS.md,
   },
   titreSection: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   options: {
@@ -233,11 +233,11 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   squelette: {
     height: 38,
-    borderRadius: 19,
+    borderRadius: RAYONS.pilule,
   },
   aide: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   lien: {
@@ -246,7 +246,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   effacer: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
     textDecorationLine: "underline",
   },

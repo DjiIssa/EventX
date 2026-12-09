@@ -28,7 +28,8 @@ const DUREE = 180;
  * quand un chiffre change, sa clé change, React remplace le Text, et
  * Reanimated joue la sortie de l'ancien et l'entrée du nouveau. Les autres
  * gardent leur clé et ne bougent pas. Prévoir une police à chasse fixe pour
- * les montants (TYPOGRAPHIE.technique) : la largeur ne saute pas.
+ * les montants, ou des chiffres tabulaires (`fontVariant: ["tabular-nums"]`,
+ * Plus Jakarta les a) : la largeur ne saute pas.
  * « Réduire les animations » : Reanimated coupe ces animations de lui-même.
  */
 export function ChiffresRoulants({ valeur, texte, style, libelle }: Props) {

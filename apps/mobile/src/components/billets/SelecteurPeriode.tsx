@@ -53,8 +53,8 @@ export function SelecteurPeriode({
 const useStyles = creerStyles((COULEURS) => ({
   piste: {
     flexDirection: "row",
-    padding: 4,
-    borderRadius: RAYONS.champ,
+    padding: ESPACEMENTS.xs,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondCarte,
@@ -63,8 +63,8 @@ const useStyles = creerStyles((COULEURS) => ({
   option: {
     flex: 1,
     alignItems: "center",
-    paddingVertical: ESPACEMENTS.sm + 2,
-    borderRadius: RAYONS.champ - 4,
+    paddingVertical: ESPACEMENTS.ms,
+    borderRadius: RAYONS.moyen,
   },
   optionActive: {
     backgroundColor: COULEURS.fondSombre1,

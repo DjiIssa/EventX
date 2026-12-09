@@ -5,20 +5,24 @@
 import { formaterMontant } from "./format";
 import type { Coordonnees, Evenement, Lieu } from "../types/evenement";
 
-// Seuil sous lequel la rareté est signalée (fraction des places restantes)
-const SEUIL_PRESQUE_COMPLET = 0.15;
+// Seuil à partir duquel la rareté est signalée (fraction des places restantes).
+// Décision produit du 2026-12-08 : 10 %, et seulement si la capacité est limitée.
+export const SEUIL_PRESQUE_COMPLET = 0.1;
 
 export function estComplet(evenement: Evenement): boolean {
   return evenement.placesRestantes <= 0;
 }
 
 /**
- * Rareté factuelle, jamais fabriquée (principe des maquettes) : vrai quand il
- * reste moins de 15 % des places, et qu'il en reste au moins une.
+ * Rareté factuelle, jamais fabriquée : vrai quand la capacité est limitée
+ * (`placesTotales` > 0 ; 0 = illimitée, cas d'un événement créé sans limite)
+ * et qu'il ne reste plus que 10 % des places au plus, dont au moins une.
+ * Avec 15 %, une salle de 7 000 places affichait « Plus que 964 places » :
+ * un chiffre qui n'a rien de rare.
  */
 export function estPresqueComplet(evenement: Evenement): boolean {
   if (estComplet(evenement) || evenement.placesTotales <= 0) return false;
-  return evenement.placesRestantes / evenement.placesTotales < SEUIL_PRESQUE_COMPLET;
+  return evenement.placesRestantes / evenement.placesTotales <= SEUIL_PRESQUE_COMPLET;
 }
 
 // Pourcentage de places vendues, arrondi à l'entier (0 à 100)

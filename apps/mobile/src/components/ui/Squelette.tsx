@@ -10,6 +10,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
+import { RAYONS } from "@/constants/theme";
 
 const LARGEUR_REFLET = 160;
 
@@ -59,7 +60,7 @@ export function Squelette({ style }: Props) {
 const useStyles = creerStyles((COULEURS) => ({
   bloc: {
     overflow: "hidden",
-    borderRadius: 12,
+    borderRadius: RAYONS.moyen,
     backgroundColor: COULEURS.fondSombre1,
   },
   reflet: {

@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   },
   mot: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 44,
+    fontSize: TAILLES_POLICE.geant,
     letterSpacing: -1,
   },
   bloc: {
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   },
   principal: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: TAILLES_POLICE.bouton + 2,
+    fontSize: TAILLES_POLICE.titreCarte,
   },
   filet: {
     height: 1,
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     fontSize: TAILLES_POLICE.label,
   },
   carteSombre: {
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
     padding: ESPACEMENTS.md,
     borderRadius: RAYONS.carte,
     backgroundColor: COULEURS_VERDICT.encre,
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   heureCarte: {
     color: COULEURS.blanc,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: TAILLES_POLICE.titre - 6,
+    fontSize: TAILLES_POLICE.titreSection,
   },
   codeCarte: {
     color: COULEURS.texteSecondaire,
@@ -256,26 +256,26 @@ const styles = StyleSheet.create({
   lettrePorte: {
     width: 64,
     height: 72,
-    borderRadius: 18,
+    borderRadius: RAYONS.carte,
     backgroundColor: COULEURS.blanc,
     alignItems: "center",
     justifyContent: "center",
   },
   lettre: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 44,
+    fontSize: TAILLES_POLICE.geant,
   },
   bas: {
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
   },
   vibration: {
     fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
+    fontSize: TAILLES_POLICE.label,
     opacity: 0.85,
   },
   piste: {
     height: 5,
-    borderRadius: 3,
+    borderRadius: RAYONS.pilule,
     backgroundColor: "rgba(255, 255, 255, 0.3)",
     overflow: "hidden",
   },
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   },
   bouton: {
     height: 56,
-    borderRadius: RAYONS.carte - 4,
+    borderRadius: RAYONS.moyen,
     alignItems: "center",
     justifyContent: "center",
   },

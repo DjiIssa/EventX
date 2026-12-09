@@ -6,7 +6,7 @@ import { FeuilleDate } from "@/components/evenements/FeuilleDate";
 import { FeuilleLocalisation } from "@/components/evenements/FeuilleLocalisation";
 import { Drapeau } from "@/components/ui/Drapeau";
 import { Icone } from "@/components/ui/Icone";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { usePreferencesAcheteur } from "@/hooks/usePreferencesAcheteur";
 import { useSession } from "@/hooks/useSession";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
@@ -15,8 +15,12 @@ import { libelleLocalisation } from "@eventx/shared/utils/localisation";
 
 /**
  * Haut de l'Accueil : drapeau et lieu à gauche (ouvre le choix de la
- * localisation), notifications et avatar à droite ; juste dessous, la date à
- * partir de laquelle les événements sont listés (ouvre le calendrier).
+ * localisation), notifications et avatar à droite ; juste dessous, la date
+ * à partir de laquelle les événements sont listés (ouvre le calendrier) et,
+ * au bout de la même ligne, « + Créer » (création d'événement). Ce bouton
+ * remplace le bouton flottant le 2026-12-08 (refonte P0 : il masquait le bas
+ * des listes) ; un troisième rond sur la première ligne tronquait le nom du
+ * pays (« Côte d'Iv… »), d'où sa place sur la ligne de la date.
  * Références : context/design/GlissementSelecteur.mp4 et date.jpeg (2026-12-07).
  * La recherche n'est plus ici : elle s'ouvre depuis le cercle Recherche de
  * la barre d'onglets (2026-11-22).
@@ -31,8 +35,17 @@ export function EnTeteAccueil() {
   const styles = useStyles();
   // Avatar : initiale du nom si on la connaît, sinon le pictogramme profil
   // (jamais d'image vide ou hachurée qui ressemble à un chargement raté)
-  const { profil } = useSession();
+  const { profil, statut } = useSession();
   const initiale = profil?.nom.trim().charAt(0).toUpperCase() ?? "";
+
+  // Tout compte peut créer (2026-12-08) ; un invité se connecte d'abord,
+  // puis arrive directement sur la création
+  function creerEvenement() {
+    if (statut === "connecte") router.push("/creer-evenement");
+    else if (statut === "invite") {
+      router.push({ pathname: "/connexion", params: { retour: "/creer-evenement" } });
+    }
+  }
   return (
     <View style={styles.bloc}>
       <View style={styles.ligne}>
@@ -75,16 +88,28 @@ export function EnTeteAccueil() {
         </Pressable>
       </View>
 
-      <Pressable
-        onPress={() => setChoixDateOuvert(true)}
-        accessibilityRole="button"
-        accessibilityLabel={`Date : ${date}. Choisir une date`}
-        style={({ pressed }) => [styles.pastilleDate, pressed && styles.presse]}
-      >
-        <Icone nom="calendrier" couleur={COULEURS.texteSecondaire} taille={15} />
-        <Text style={styles.texteDate}>{date}</Text>
-        <Text style={styles.chevron}>▾</Text>
-      </Pressable>
+      <View style={styles.ligneDate}>
+        <Pressable
+          onPress={() => setChoixDateOuvert(true)}
+          accessibilityRole="button"
+          accessibilityLabel={`Date : ${date}. Choisir une date`}
+          style={({ pressed }) => [styles.pastille, pressed && styles.presse]}
+        >
+          <Icone nom="calendrier" couleur={COULEURS.texteSecondaire} taille={15} />
+          <Text style={styles.texteDate}>{date}</Text>
+          <Text style={styles.chevron}>▾</Text>
+        </Pressable>
+        <Pressable
+          onPress={creerEvenement}
+          accessibilityRole="button"
+          accessibilityLabel="Créer un événement"
+          hitSlop={4}
+          style={({ pressed }) => [styles.pastille, pressed && styles.presse]}
+        >
+          <Icone nom="plus" couleur={COULEURS.texte} taille={15} />
+          <Text style={styles.texteDate}>Créer</Text>
+        </Pressable>
+      </View>
 
       <FeuilleLocalisation visible={choixVilleOuvert} onFermer={() => setChoixVilleOuvert(false)} />
       <FeuilleDate visible={choixDateOuvert} onFermer={() => setChoixDateOuvert(false)} />
@@ -94,37 +119,44 @@ export function EnTeteAccueil() {
 
 const useStyles = creerStyles((COULEURS) => ({
   bloc: {
-    gap: 12,
+    gap: ESPACEMENTS.ms,
   },
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: ESPACEMENTS.ms,
   },
   ville: {
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: ESPACEMENTS.ms,
   },
   nomVille: {
     flexShrink: 1,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 24,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
     color: COULEURS.texte,
   },
   chevron: {
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
-  pastilleDate: {
-    alignSelf: "flex-start",
+  ligneDate: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    borderRadius: 999,
+    justifyContent: "space-between",
+    gap: ESPACEMENTS.ms,
+  },
+  // Même pastille pour la date et « Créer » : le violet reste réservé à
+  // l'action principale d'un écran (acheter)
+  pastille: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: ESPACEMENTS.sm,
+    paddingHorizontal: ESPACEMENTS.md,
+    paddingVertical: ESPACEMENTS.sm,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     backgroundColor: COULEURS.fondChamp,
@@ -132,7 +164,7 @@ const useStyles = creerStyles((COULEURS) => ({
   // Police de l'interface (plus Space Mono) : lisible, cohérente avec l'accueil
   texteDate: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
   presse: {
@@ -141,7 +173,7 @@ const useStyles = creerStyles((COULEURS) => ({
   boutonRond: {
     width: 44,
     height: 44,
-    borderRadius: 22,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     backgroundColor: COULEURS.fondChamp,
@@ -152,21 +184,21 @@ const useStyles = creerStyles((COULEURS) => ({
   contourAvatar: {
     width: 46,
     height: 46,
-    borderRadius: 23,
-    padding: 2,
+    borderRadius: RAYONS.pilule,
+    padding: ESPACEMENTS.xxs,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
   },
   avatar: {
     flex: 1,
-    borderRadius: 21,
+    borderRadius: RAYONS.pilule,
     backgroundColor: COULEURS.fondChamp,
     alignItems: "center",
     justifyContent: "center",
   },
   initiale: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 17,
+    fontSize: TAILLES_POLICE.titreCarte,
     color: COULEURS.texte,
   },
 }));

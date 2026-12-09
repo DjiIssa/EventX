@@ -6,7 +6,7 @@ import { creerStyles } from "@/hooks/useTheme";
 
 interface Props {
   titre: string;
-  sousTitre?: string; // ex. "ÉTAPE 1 / 3", affiché en police technique
+  sousTitre?: string; // ex. "ÉTAPE 1 / 3", en capitales, police de l'interface
   onRetour?: () => void; // par défaut : écran précédent
 }
 
@@ -34,7 +34,7 @@ const useStyles = creerStyles((COULEURS) => ({
   entete: {
     flexDirection: "row",
     alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
     paddingHorizontal: ESPACEMENTS.md,
     paddingVertical: ESPACEMENTS.sm,
   },
@@ -47,11 +47,11 @@ const useStyles = creerStyles((COULEURS) => ({
     fontSize: TAILLES_POLICE.bouton,
   },
   sousTitre: {
-    marginTop: 2,
+    marginTop: ESPACEMENTS.xxs,
     color: COULEURS.texteSecondaire,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 1,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.5,
     textTransform: "uppercase",
   },
 }));

@@ -88,7 +88,7 @@ const useStyles = creerStyles((COULEURS) => ({
     gap: ESPACEMENTS.sm,
     height: 52,
     paddingHorizontal: ESPACEMENTS.md,
-    borderRadius: RAYONS.champ,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     backgroundColor: COULEURS.fondChamp,

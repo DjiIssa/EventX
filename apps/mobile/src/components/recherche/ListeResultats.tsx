@@ -1,13 +1,13 @@
+import { router } from "expo-router";
 import type { ReactElement } from "react";
 import { Text, View } from "react-native";
 import Animated, { FadeInDown, LinearTransition } from "react-native-reanimated";
 
 import { CarteEvenementLigne } from "@/components/evenements/CarteEvenementLigne";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
-import { BoutonSecondaire } from "@/components/ui/BoutonSecondaire";
-import { LogoEventX } from "@/components/ui/LogoEventX";
+import { EtatVide } from "@/components/ui/EtatVide";
 import { Squelette } from "@/components/ui/Squelette";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import type { Evenement } from "@eventx/shared/types/evenement";
 import type { ResultatsRecherche } from "@eventx/shared/types/recherche";
@@ -62,24 +62,27 @@ export function ListeResultats({
       </View>
     );
   } else {
+    // Gabarit commun (refonte P2) : la sortie la plus utile en bouton, l'autre
+    // en lien ; sans filtre ni texte, le catalogue est vide : retour à l'accueil
+    const effacerFiltres = onEffacerFiltres && { libelle: "Effacer les filtres", onPress: onEffacerFiltres };
+    const effacerTexte = onEffacerTexte && { libelle: "Effacer la recherche", onPress: onEffacerTexte };
     etat = (
-      <View style={[styles.etat, styles.vide]}>
-        <LogoEventX hauteur={36} />
-        <Text style={styles.titreEtat}>Rien ne correspond… pour l&apos;instant</Text>
-        <Text style={styles.texteEtat}>
-          {onEffacerFiltres
+      <EtatVide
+        cadre
+        style={styles.vide}
+        icone="loupe"
+        titre="Rien ne correspond… pour l'instant"
+        message={
+          onEffacerFiltres
             ? "Élargis tes filtres pour voir plus d'événements."
-            : "Essaie un autre nom d'artiste, de salle ou de quartier."}
-        </Text>
-        <View style={styles.actions}>
-          {onEffacerFiltres && (
-            <BoutonSecondaire libelle="Effacer les filtres" onPress={onEffacerFiltres} />
-          )}
-          {onEffacerTexte && (
-            <BoutonSecondaire libelle="Effacer la recherche" onPress={onEffacerTexte} />
-          )}
-        </View>
-      </View>
+            : "Essaie un autre nom d'artiste, de salle ou de quartier."
+        }
+        action={
+          effacerFiltres ??
+          effacerTexte ?? { libelle: "Retour à l'accueil", onPress: () => router.navigate("/") }
+        }
+        actionSecondaire={effacerFiltres ? effacerTexte : undefined}
+      />
     );
   }
 
@@ -117,7 +120,7 @@ function Separateur() {
 
 const useStyles = creerStyles((COULEURS) => ({
   contenu: {
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
   },
   enCours: {
     opacity: 0.6,
@@ -126,11 +129,11 @@ const useStyles = creerStyles((COULEURS) => ({
     height: 12,
   },
   squelettes: {
-    gap: 12,
+    gap: ESPACEMENTS.ms,
   },
   squelette: {
     height: 108,
-    borderRadius: 20,
+    borderRadius: RAYONS.carte,
   },
   etat: {
     alignItems: "center",
@@ -139,22 +142,10 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   vide: {
     marginTop: ESPACEMENTS.sm,
-    paddingHorizontal: ESPACEMENTS.lg,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderStyle: "dashed",
-    borderColor: COULEURS.bordureChamp,
-  },
-  titreEtat: {
-    marginTop: ESPACEMENTS.sm,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 18,
-    color: COULEURS.texte,
-    textAlign: "center",
   },
   texteEtat: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     lineHeight: 20,
     color: COULEURS.texteSecondaire,
     textAlign: "center",

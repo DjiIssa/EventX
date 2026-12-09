@@ -136,9 +136,9 @@ const styles = StyleSheet.create({
   },
   puce: {
     alignSelf: "flex-start",
-    paddingHorizontal: ESPACEMENTS.sm + 2,
-    paddingVertical: 4,
-    borderRadius: RAYONS.champ - 6,
+    paddingHorizontal: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.xs,
+    borderRadius: RAYONS.petit,
     overflow: "hidden",
     color: COULEURS.blanc,
     backgroundColor: "#2B2438",
@@ -146,12 +146,12 @@ const styles = StyleSheet.create({
     fontSize: TAILLES_POLICE.label,
   },
   titres: {
-    gap: 4,
+    gap: ESPACEMENTS.xs,
   },
   titre: {
     color: COULEURS.blanc,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: TAILLES_POLICE.titre - 4,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
   },
   sousTitre: {
     color: COULEURS.texteSecondaire,
@@ -170,9 +170,9 @@ const styles = StyleSheet.create({
   porte: {
     flex: 1,
     alignItems: "center",
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
     paddingVertical: ESPACEMENTS.md,
-    borderRadius: RAYONS.carte - 4,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
   },
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   lettre: {
     color: COULEURS.blanc,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 30,
+    fontSize: TAILLES_POLICE.titre,
   },
   lettreChoisie: {
     color: COULEURS_VERDICT.encre,
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
   libelle: {
     color: COULEURS.texteSecondaire,
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 11,
+    fontSize: TAILLES_POLICE.label,
     textAlign: "center",
   },
   libelleChoisi: {

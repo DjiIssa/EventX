@@ -1,7 +1,7 @@
 import { Pressable, Text, View, type AccessibilityActionEvent } from "react-native";
 
 import { ChiffresRoulants } from "@/components/ui/ChiffresRoulants";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import { vibrerSelection } from "@/lib/vibration";
 
@@ -92,12 +92,12 @@ const useStyles = creerStyles((COULEURS) => ({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 28,
+    gap: ESPACEMENTS.xl,
   },
   bouton: {
     width: 44,
     height: 44,
-    borderRadius: 22,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     alignItems: "center",
@@ -111,7 +111,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   symbole: {
     color: COULEURS.texte,
-    fontSize: 22,
+    fontSize: TAILLES_POLICE.titreSection,
     lineHeight: 24,
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
   },
@@ -123,7 +123,7 @@ const useStyles = creerStyles((COULEURS) => ({
   valeur: {
     color: COULEURS.texte,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 48,
-    lineHeight: 58,
+    fontSize: TAILLES_POLICE.geant,
+    lineHeight: 53,
   },
 }));

@@ -3,7 +3,7 @@ import Animated, { FadeIn } from "react-native-reanimated";
 
 import { CompteurRoulant } from "@/components/achat/CompteurRoulant";
 import { LigneCategorie } from "@/components/achat/LigneCategorie";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import type { CategorieBillet, OffreBilletterie } from "@eventx/shared/types/billetterie";
 
@@ -72,19 +72,19 @@ export function ChoixBillets({
 
 const useStyles = creerStyles((COULEURS) => ({
   conteneur: {
-    gap: 20,
+    gap: ESPACEMENTS.ml,
   },
   lignes: {
-    gap: 10,
+    gap: ESPACEMENTS.ms,
   },
   zoneCompteur: {
     alignItems: "center",
-    gap: 6,
-    paddingTop: 4,
+    gap: ESPACEMENTS.sm,
+    paddingTop: ESPACEMENTS.xs,
   },
   limite: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 12,
+    fontSize: TAILLES_POLICE.label,
     color: COULEURS.texteSecondaire,
   },
 }));

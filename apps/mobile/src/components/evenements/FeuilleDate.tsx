@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -6,7 +5,7 @@ import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { BoutonSecondaire } from "@/components/ui/BoutonSecondaire";
 import { FeuilleBas } from "@/components/ui/FeuilleBas";
 import { Icone } from "@/components/ui/Icone";
-import { DEGRADE_ACCENT, ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { usePreferencesAcheteur } from "@/hooks/usePreferencesAcheteur";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import {
@@ -139,14 +138,9 @@ export function FeuilleDate({ visible, onFermer }: Props) {
               style={styles.case}
             >
               {choisi ? (
-                <LinearGradient
-                  colors={DEGRADE_ACCENT}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.rond}
-                >
+                <View style={[styles.rond, styles.rondChoisi]}>
                   <Text style={[styles.numero, styles.numeroChoisi]}>{numeroDuJour(case_)}</Text>
-                </LinearGradient>
+                </View>
               ) : (
                 <View style={[styles.rond, case_ === aujourdhui && styles.rondAujourdhui]}>
                   <Text style={[styles.numero, passe && styles.inactif]}>{numeroDuJour(case_)}</Text>
@@ -193,13 +187,13 @@ const useStyles = creerStyles((COULEURS) => ({
   mois: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 18,
+    fontSize: TAILLES_POLICE.titreCarte,
     color: COULEURS.texte,
   },
   fleche: {
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: COULEURS.fondChamp,
@@ -211,9 +205,9 @@ const useStyles = creerStyles((COULEURS) => ({
   nomJour: {
     width: `${100 / 7}%`,
     textAlign: "center",
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 1,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.3,
     color: COULEURS.texteSecondaire,
     marginBottom: ESPACEMENTS.sm,
   },
@@ -226,9 +220,13 @@ const useStyles = creerStyles((COULEURS) => ({
   rond: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
+  },
+  // Jour choisi : violet plein (plus de dégradé, refonte P1)
+  rondChoisi: {
+    backgroundColor: COULEURS.accent,
   },
   rondAujourdhui: {
     borderWidth: 1.5,
@@ -236,7 +234,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   numero: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   numeroChoisi: {
@@ -257,8 +255,8 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   raccourci: {
     paddingHorizontal: ESPACEMENTS.md,
-    paddingVertical: 10,
-    borderRadius: 999,
+    paddingVertical: ESPACEMENTS.ms,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
   },
@@ -266,8 +264,8 @@ const useStyles = creerStyles((COULEURS) => ({
     borderColor: COULEURS.violetClair,
   },
   texteRaccourci: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 12,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
   texteRaccourciActif: {

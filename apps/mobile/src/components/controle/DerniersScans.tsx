@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   entete: {
     flexDirection: "row",
     alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
   },
   titre: {
     color: COULEURS.blanc,
@@ -88,22 +88,22 @@ const styles = StyleSheet.create({
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
-    padding: ESPACEMENTS.sm + ESPACEMENTS.xs,
-    borderRadius: RAYONS.champ - 4,
+    gap: ESPACEMENTS.ms,
+    padding: ESPACEMENTS.ms,
+    borderRadius: RAYONS.moyen,
     backgroundColor: "#221B2E",
   },
   pastille: {
     width: 38,
     height: 38,
-    borderRadius: 19,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
   },
   symbole: {
     color: COULEURS.blanc,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 18,
+    fontSize: TAILLES_POLICE.titreCarte,
   },
   textes: {
     flex: 1,
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   code: {
     color: COULEURS.texteSecondaire,
     fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
+    fontSize: TAILLES_POLICE.label,
   },
   heure: {
     color: COULEURS.texteSecondaire,

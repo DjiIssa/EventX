@@ -20,11 +20,7 @@ import { espaceBarreOnglets } from "@/components/navigation/espaceOnglets";
 import { BarreEtat } from "@/components/ui/BarreEtat";
 import { EtatChargement, EtatErreur } from "@/components/ui/EtatRequete";
 import { FondAnime } from "@/components/ui/FondAnime";
-import {
-  ESPACEMENTS,
-  LARGEUR_MAX_CONTENU,
-  TYPOGRAPHIE,
-} from "@/constants/theme";
+import { ESPACEMENTS, LARGEUR_MAX_CONTENU, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useMesBillets } from "@/hooks/useMesBillets";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 
@@ -152,8 +148,8 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   titre: {
     color: COULEURS.texte,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 28,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titre,
     letterSpacing: -0.5,
   },
 }));

@@ -155,7 +155,7 @@ const useStyles = creerStyles((COULEURS) => ({
     alignSelf: "center",
   },
   barre: {
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
     paddingTop: ESPACEMENTS.sm,
     paddingBottom: ESPACEMENTS.xs,
   },

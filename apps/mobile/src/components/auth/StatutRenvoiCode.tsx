@@ -82,8 +82,9 @@ const useStyles = creerStyles((COULEURS) => ({
     color: COULEURS.texteSecondaire,
   },
   decompte: {
-    fontFamily: TYPOGRAPHIE.technique, // chiffres du décompte : Space Mono
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras, // chiffres tabulaires : la largeur ne saute pas
     color: COULEURS.texte,
+    fontVariant: ["tabular-nums"],
   },
   lien: {
     fontSize: TAILLES_POLICE.corps,

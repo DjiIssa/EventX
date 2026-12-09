@@ -98,7 +98,7 @@ const useStyles = creerStyles((COULEURS) => ({
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
   },
   statut: {
     flex: 1,

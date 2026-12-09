@@ -11,7 +11,7 @@ import {
 } from "@/components/recherche/LigneSuggestion";
 import { Icone } from "@/components/ui/Icone";
 import { Squelette } from "@/components/ui/Squelette";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useSuggestions } from "@/hooks/useRecherche";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { formaterDateCourte } from "@eventx/shared/utils/format";
@@ -177,24 +177,24 @@ function SqueletteSuggestions() {
 const useStyles = creerStyles((COULEURS) => ({
   contenu: {
     gap: ESPACEMENTS.lg,
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
     paddingTop: ESPACEMENTS.lg,
     paddingBottom: ESPACEMENTS.xxl,
   },
   groupe: {
-    gap: 4,
+    gap: ESPACEMENTS.xs,
   },
   titreGroupe: {
-    marginBottom: 6,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 2,
+    marginBottom: ESPACEMENTS.sm,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.5,
     color: COULEURS.texteSecondaire,
   },
   vignette: {
     width: TAILLE_VISUEL_SUGGESTION,
     height: TAILLE_VISUEL_SUGGESTION,
-    borderRadius: 12,
+    borderRadius: RAYONS.moyen,
   },
   toutVoir: {
     flexDirection: "row",
@@ -203,7 +203,7 @@ const useStyles = creerStyles((COULEURS) => ({
     gap: ESPACEMENTS.sm,
     minHeight: 52,
     paddingHorizontal: ESPACEMENTS.md,
-    borderRadius: 16,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.bordureCarte,
     backgroundColor: COULEURS.bulleOnglet,
@@ -214,7 +214,7 @@ const useStyles = creerStyles((COULEURS) => ({
   texteToutVoir: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
   etat: {
@@ -225,20 +225,20 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   titreEtat: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 17,
+    fontSize: TAILLES_POLICE.titreCarte,
     color: COULEURS.texte,
     textAlign: "center",
   },
   texteEtat: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     lineHeight: 20,
     color: COULEURS.texteSecondaire,
     textAlign: "center",
   },
   lien: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.violetClair,
   },
   squelettes: {
@@ -247,17 +247,17 @@ const useStyles = creerStyles((COULEURS) => ({
   ligneSquelette: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
-    paddingVertical: 7,
+    gap: ESPACEMENTS.md,
+    paddingVertical: ESPACEMENTS.sm,
   },
   textesSquelette: {
     flex: 1,
-    gap: 6,
+    gap: ESPACEMENTS.sm,
   },
   squeletteTitre: {
     width: 80,
     height: 10,
-    marginBottom: 6,
+    marginBottom: ESPACEMENTS.sm,
   },
   squeletteLigne: {
     width: "70%",

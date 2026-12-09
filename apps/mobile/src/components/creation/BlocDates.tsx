@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 
 import { SelecteurMoment } from "@/components/creation/SelecteurMoment";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 
 interface Props {
@@ -67,9 +67,9 @@ export function BlocDates({ debut, fin, maintenant, onDebut, onFin, enErreur }: 
 
 const useStyles = creerStyles((COULEURS) => ({
   carte: {
-    paddingHorizontal: 16,
-    paddingVertical: 6,
-    borderRadius: 18,
+    paddingHorizontal: ESPACEMENTS.md,
+    paddingVertical: ESPACEMENTS.sm,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: "transparent",
     backgroundColor: COULEURS.fondChamp,
@@ -81,7 +81,7 @@ const useStyles = creerStyles((COULEURS) => ({
     minHeight: 52,
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: ESPACEMENTS.ms,
   },
   repere: {
     width: 12,
@@ -90,7 +90,7 @@ const useStyles = creerStyles((COULEURS) => ({
   point: {
     width: 9,
     height: 9,
-    borderRadius: 5,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1.5,
     borderColor: COULEURS.texteSecondaire,
   },
@@ -100,18 +100,18 @@ const useStyles = creerStyles((COULEURS) => ({
   libelle: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceMoyen,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texteSecondaire,
   },
   choix: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: ESPACEMENTS.sm,
   },
   liaison: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: ESPACEMENTS.ms,
   },
   trait: {
     width: 0,

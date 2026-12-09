@@ -7,7 +7,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 
 const PROFONDEUR_BOUTON = 4; // hauteur du socle visible sous la face, en px
@@ -89,15 +89,15 @@ const useStyles = creerStyles((COULEURS) => ({
     left: 0,
     right: 0,
     bottom: 0,
-    borderRadius: RAYONS.bouton,
+    borderRadius: RAYONS.pilule,
   },
   face: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
+    gap: ESPACEMENTS.ms,
     height: 50,
-    borderRadius: RAYONS.bouton,
+    borderRadius: RAYONS.pilule,
   },
   faceApple: {
     backgroundColor: "#000000",

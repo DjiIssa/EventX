@@ -1,7 +1,7 @@
 import { memo, useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { PALETTES } from "@/constants/theme";
+import { PALETTES, RAYONS } from "@/constants/theme";
 import { motifQr, TAILLE_REPERE } from "@/lib/qr";
 
 // Couleurs figées, quel que soit le thème : un QR doit rester sombre sur
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   // Fond blanc pur : un QR doit rester sombre sur blanc pour être lu
   cadre: {
     backgroundColor: COULEUR_FOND,
-    borderRadius: 8,
+    borderRadius: RAYONS.petit,
     overflow: "hidden",
   },
 });

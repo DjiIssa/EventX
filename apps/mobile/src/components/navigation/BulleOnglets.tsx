@@ -13,6 +13,7 @@ import Animated, {
 
 import { creerStyles } from "@/hooks/useTheme";
 import { vibrerSelection } from "@/lib/vibration";
+import { RAYONS } from "@/constants/theme";
 
 // Position et taille d'un onglet dans la barre (mesurées par onLayout)
 export interface MesureOnglet {
@@ -200,7 +201,7 @@ export function BulleActive() {
 const useStyles = creerStyles((COULEURS) => ({
   bulle: {
     position: "absolute",
-    borderRadius: 999,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureCarte,
     backgroundColor: COULEURS.bulleOnglet,

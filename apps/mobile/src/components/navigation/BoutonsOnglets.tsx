@@ -15,7 +15,7 @@ import {
   type MesureOnglet,
 } from "@/components/navigation/BulleOnglets";
 import { Icone, type NomIcone } from "@/components/ui/Icone";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { vibrerSelection } from "@/lib/vibration";
 
@@ -40,9 +40,9 @@ const RESSORT_ICONE = { damping: 12, stiffness: 220, mass: 0.7 };
 const RESSORT_PRESSION = { damping: 18, stiffness: 320 };
 
 /**
- * Onglet : icône seule (sans libellé visible, comme la barre iOS ; le libellé
- * reste annoncé aux lecteurs d'écran), violette quand l'onglet est actif.
- * Interactif : l'onglet s'enfonce sous le doigt, et l'icône active saute
+ * Onglet : icône et libellé dessous (libellés rendus visibles le 2026-12-08,
+ * refonte P0 : une icône seule oblige à deviner), violets quand l'onglet est
+ * actif. Interactif : l'onglet s'enfonce sous le doigt, et l'icône active saute
  * légèrement puis reste un peu plus grande, posée sur un halo violet.
  */
 export function BoutonOnglet({
@@ -96,7 +96,7 @@ export function BoutonOnglet({
     transform: [{ scale: pression.get() }],
   }));
 
-  // Sans libellé dessous, l'icône reste centrée : elle grandit sans monter
+  // L'icône grandit sur place ; le libellé dessous ne bouge pas
   const styleIcone = useAnimatedStyle(() => ({
     transform: [{ scale: 1 + 0.12 * actif.get() }],
   }));
@@ -144,6 +144,9 @@ export function BoutonOnglet({
             </View>
           )}
         </View>
+        <Text style={[styles.libelle, { color: couleur }]} numberOfLines={1}>
+          {libelle}
+        </Text>
       </Animated.View>
     </Pressable>
   );
@@ -159,7 +162,7 @@ export const useStylesBarre = creerStyles((COULEURS) => ({
     height: HAUTEUR_BARRE_ONGLETS,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 6,
+    paddingHorizontal: ESPACEMENTS.sm,
     borderRadius: HAUTEUR_BARRE_ONGLETS / 2,
     boxShadow: `0px 10px 30px ${COULEURS.ombreBarre}`,
   },
@@ -170,13 +173,13 @@ const useStyles = creerStyles((COULEURS) => ({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 3,
+    gap: ESPACEMENTS.xs,
     height: "100%",
   },
   contenuOnglet: {
     alignItems: "center",
     justifyContent: "center",
-    gap: 3,
+    gap: ESPACEMENTS.xs,
   },
   zoneIcone: {
     width: 30,
@@ -188,7 +191,7 @@ const useStyles = creerStyles((COULEURS) => ({
     position: "absolute",
     width: 26,
     height: 26,
-    borderRadius: 13,
+    borderRadius: RAYONS.pilule,
     backgroundColor: COULEURS.lueurViolette,
   },
   badge: {
@@ -197,18 +200,24 @@ const useStyles = creerStyles((COULEURS) => ({
     right: -6,
     minWidth: 17,
     height: 17,
-    paddingHorizontal: 4,
-    borderRadius: 9,
+    paddingHorizontal: ESPACEMENTS.xs,
+    borderRadius: RAYONS.pilule,
     borderWidth: 2,
     borderColor: COULEURS.fondBarre,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: COULEURS.violetVif,
+    backgroundColor: COULEURS.accent,
+  },
+  libelle: {
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    lineHeight: 15,
   },
   texteBadge: {
-    fontFamily: TYPOGRAPHIE.techniqueGras,
-    fontSize: 9,
+    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
+    fontSize: 10, // hors échelle : chiffre du badge
     lineHeight: 11,
     color: COULEURS.blanc,
+    fontVariant: ["tabular-nums"],
   },
 }));

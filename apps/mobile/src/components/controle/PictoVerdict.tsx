@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 
-import { COULEURS, TYPOGRAPHIE } from "@/constants/theme";
+import { COULEURS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import type { VerdictControle } from "@eventx/shared/types/controle";
 
 const TAILLE = 96;
@@ -68,11 +68,11 @@ const styles = StyleSheet.create({
     borderRadius: TAILLE / 2,
   },
   carreArrondi: {
-    borderRadius: 22,
+    borderRadius: RAYONS.carte,
   },
   panneau: {
     height: TAILLE * 0.7,
-    borderRadius: 14,
+    borderRadius: RAYONS.moyen,
   },
   carreOctogone: {
     position: "absolute",
@@ -87,8 +87,8 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   symbole: {
-    fontSize: 54,
-    lineHeight: 60,
+    fontSize: TAILLES_POLICE.geant,
+    lineHeight: 49,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
   },
 });

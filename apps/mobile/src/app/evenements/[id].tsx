@@ -11,15 +11,17 @@ import { BarreAchatEvenement } from "@/components/evenements/BarreAchatEvenement
 import { BarreHautEvenement } from "@/components/evenements/BarreHautEvenement";
 import { BlocsInfosEvenement } from "@/components/evenements/BlocsInfosEvenement";
 import { EnTeteEvenement } from "@/components/evenements/EnTeteEvenement";
+import { FeuillePartage } from "@/components/evenements/FeuillePartage";
+import { SqueletteEvenement } from "@/components/evenements/SqueletteEvenement";
 import { BoutonRetour } from "@/components/ui/BoutonRetour";
 import { EcranIntrouvable } from "@/components/ui/EcranIntrouvable";
-import { EtatChargement, EtatErreur } from "@/components/ui/EtatRequete";
+import { EtatErreur } from "@/components/ui/EtatRequete";
 import { ESPACEMENTS } from "@/constants/theme";
 import { useOffreBilletterie } from "@/hooks/useBilletterie";
 import { useEvenement } from "@/hooks/useEvenements";
+import { useFondAmbiance } from "@/hooks/useFondAmbiance";
 import { useMesBillets } from "@/hooks/useMesBillets";
 import { useSession } from "@/hooks/useSession";
-import { partagerEvenement } from "@/lib/partage";
 
 // Hauteur de l'affiche sous la barre d'état : assez pour l'ambiance, assez
 // peu pour que la date et le lieu soient visibles sans défiler
@@ -39,12 +41,18 @@ export default function EcranEvenement() {
   const offre = useOffreBilletterie(id);
   const mesBillets = useMesBillets();
   const [achat, setAchat] = useState(false);
+  const [invitation, setInvitation] = useState(false);
   const session = useSession();
+  // Signature (refonte P2) : la page prend la teinte de l'affiche
+  const fond = useFondAmbiance(evenement.donnees?.couleurAmbiance);
 
   const marges = useSafeAreaInsets();
   const hauteurAffiche = HAUTEUR_AFFICHE + marges.top;
 
   const defilement = useSharedValue(0);
+  // Haut du grand titre dans la page (mesuré par EnTeteEvenement) : la barre
+  // du haut le reprend quand il passe dessous (0 tant qu'il n'est pas mesuré)
+  const positionTitre = useSharedValue(0);
   const surDefilement = useAnimatedScrollHandler({
     onScroll: (evenementDefilement) => {
       defilement.set(evenementDefilement.contentOffset.y);
@@ -53,10 +61,14 @@ export default function EcranEvenement() {
 
   // Relecture après une modification : la page reste affichée pendant ce temps
   if (evenement.chargement && !evenement.donnees) {
+    // Squelette à la forme de la page (refonte P1), retour posé sur l'affiche
     return (
-      <EcranTransitoire>
-        <EtatChargement />
-      </EcranTransitoire>
+      <EcranAchat bords={[]}>
+        <SqueletteEvenement hauteurAffiche={hauteurAffiche} />
+        <View style={[styles.retourSurAffiche, { top: marges.top + ESPACEMENTS.sm }]}>
+          <BoutonRetour />
+        </View>
+      </EcranAchat>
     );
   }
   if (evenement.erreur) {
@@ -90,11 +102,12 @@ export default function EcranEvenement() {
   }
 
   return (
-    <EcranAchat bords={["bottom"]}>
+    <EcranAchat bords={["bottom"]} fond={fond}>
       <BarreHautEvenement
         evenement={donnees}
         hauteurAffiche={hauteurAffiche}
         defilement={defilement}
+        positionTitre={positionTitre}
       />
       <Animated.ScrollView
         onScroll={surDefilement}
@@ -105,13 +118,14 @@ export default function EcranEvenement() {
           evenement={donnees}
           hauteur={hauteurAffiche}
           defilement={defilement}
+          positionTitre={positionTitre}
         />
         <BlocsInfosEvenement evenement={donnees} />
       </Animated.ScrollView>
       {organisateur ? (
         <BarreOrganisateur
           evenement={donnees}
-          onInviter={() => partagerEvenement(donnees)}
+          onInviter={() => setInvitation(true)}
           onModifier={() =>
             router.push({ pathname: "/creer-evenement", params: { id: donnees.id } })
           }
@@ -132,6 +146,12 @@ export default function EcranEvenement() {
           }
         />
       ) : null}
+      <FeuillePartage
+        visible={invitation}
+        onFermer={() => setInvitation(false)}
+        evenement={donnees}
+        titre="Inviter"
+      />
       {offre.donnees && (
         <FeuilleAchat
           visible={achat}
@@ -158,6 +178,10 @@ function EcranTransitoire({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
+  retourSurAffiche: {
+    position: "absolute",
+    left: ESPACEMENTS.md,
+  },
   entete: {
     paddingHorizontal: ESPACEMENTS.md,
     paddingTop: ESPACEMENTS.sm,

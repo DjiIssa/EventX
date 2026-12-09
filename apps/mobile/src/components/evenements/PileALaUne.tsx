@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
 import {
-  StyleSheet,
   View,
   useWindowDimensions,
   type AccessibilityActionEvent,
 } from "react-native";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedStyle,
@@ -39,22 +37,20 @@ const VITESSE_BALAYAGE = 650; // ou geste rapide (points par seconde)
 const RESSORT = { damping: 17, stiffness: 170, mass: 0.9 };
 
 // Place d'une carte selon son rang : 0 = devant, 1 = derrière à droite,
-// -1 = derrière à gauche, 2 = encore derrière à droite. Au-delà : cachée.
-// Les cartes de derrière s'ouvrent en éventail (inclinaison) et sont
-// assombries, pour que celle de devant ressorte.
+// -1 = derrière à gauche. Au-delà : cachée sous la carte de rang 1.
+// Refonte P1 (2026-12-08) : cartes de derrière droites et franches, comme
+// chez AXS (plus d'éventail incliné ni de lamelles très assombries).
 function placement(rang: number, largeur: number) {
-  const decalage = largeur * 0.05 + DEPASSEMENT; // compense la réduction d'échelle
+  const decalage = largeur * 0.04 + DEPASSEMENT; // compense la réduction d'échelle
   switch (rang) {
     case 0:
       return { x: 0, echelle: 1, opacite: 1, inclinaison: 0, ombre: 0 };
     case 1:
-      return { x: decalage, echelle: 0.9, opacite: 1, inclinaison: 4, ombre: 0.45 };
+      return { x: decalage, echelle: 0.92, opacite: 1, inclinaison: 0, ombre: 0.25 };
     case -1:
-      return { x: -decalage, echelle: 0.9, opacite: 1, inclinaison: -4, ombre: 0.45 };
-    case 2:
-      return { x: decalage * 1.7, echelle: 0.82, opacite: 0.9, inclinaison: 7, ombre: 0.65 };
+      return { x: -decalage, echelle: 0.92, opacite: 1, inclinaison: 0, ombre: 0.25 };
     default:
-      return { x: 0, echelle: 0.8, opacite: 0, inclinaison: 0, ombre: 0.65 };
+      return { x: decalage, echelle: 0.92, opacite: 0, inclinaison: 0, ombre: 0.25 };
   }
 }
 
@@ -222,8 +218,8 @@ function CarteDeLaPile({
     transform: [
       { translateX: x.get() },
       { scale: echelle.get() },
-      // Éventail derrière, et légère inclinaison pendant le balayage
-      { rotate: `${inclinaison.get() + (devant ? (x.get() / largeur) * 8 : 0)}deg` },
+      // Légère inclinaison pendant le balayage seulement
+      { rotate: `${inclinaison.get() + (devant ? (x.get() / largeur) * 4 : 0)}deg` },
     ],
   }));
 
@@ -261,13 +257,7 @@ function CarteDeLaPile({
           {/* Cartes de derrière assombries */}
           <Animated.View pointerEvents="none" style={[styles.voile, styleOmbre]} />
 
-          {/* Liseré lumineux et brillance en haut : effet verre */}
-          <LinearGradient
-            pointerEvents="none"
-            colors={["rgba(255, 255, 255, 0.12)", "rgba(255, 255, 255, 0)"]}
-            locations={[0, 0.35]}
-            style={StyleSheet.absoluteFill}
-          />
+          {/* Liseré fin (la brillance « verre » en dégradé est retirée en P1) */}
           <View pointerEvents="none" style={styles.lisere} />
         </View>
       </Animated.View>
@@ -298,7 +288,7 @@ const useStyles = creerStyles((COULEURS) => ({
     right: "-4%",
     top: "45%",
     height: "70%",
-    opacity: 0.22,
+    opacity: 0.12, // très légère sur fond blanc (refonte P1)
   },
   cadre: {
     borderRadius: RAYON_CARTE,

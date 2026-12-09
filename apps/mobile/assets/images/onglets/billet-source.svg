@@ -1,3 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M8 3h8a2 2 0 0 1 2 2v5.3a1.7 1.7 0 0 0 0 3.4V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5.3a1.7 1.7 0 0 0 0-3.4V5a2 2 0 0 1 2-2z"/><path d="M9.6 12h4.8" stroke-dasharray="1.2 1.6"/>
+  <!-- Billet horizontal (2026-12-08) : encoches à gauche et à droite, perforation verticale.
+       L'ancien billet vertical, encoché au milieu, se lisait comme un « 8 » dans la barre. -->
+  <path d="M5 6.5h14a2 2 0 0 1 2 2v1.8a1.7 1.7 0 0 0 0 3.4v1.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.8a1.7 1.7 0 0 0 0-3.4V8.5a2 2 0 0 1 2-2z"/><path d="M14.5 9v6" stroke-dasharray="1.4 1.7"/>
 </svg>

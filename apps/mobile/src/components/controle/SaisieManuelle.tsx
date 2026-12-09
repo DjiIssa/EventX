@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   entete: {
     flexDirection: "row",
     alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
   },
   titre: {
     color: COULEURS.blanc,
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   champ: {
     minHeight: 60,
     paddingHorizontal: ESPACEMENTS.md,
-    borderRadius: RAYONS.champ - 4,
+    borderRadius: RAYONS.moyen,
     backgroundColor: COULEURS.blanc,
     alignItems: "center",
     justifyContent: "center",
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   code: {
     color: COULEURS_VERDICT.encre,
     fontFamily: TYPOGRAPHIE.techniqueGras,
-    fontSize: TAILLES_POLICE.titre - 6,
+    fontSize: TAILLES_POLICE.titreSection,
     letterSpacing: 2,
   },
   reste: {
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   },
   verifier: {
     height: 56,
-    borderRadius: RAYONS.carte - 4,
+    borderRadius: RAYONS.moyen,
     backgroundColor: COULEURS.blanc,
     alignItems: "center",
     justifyContent: "center",

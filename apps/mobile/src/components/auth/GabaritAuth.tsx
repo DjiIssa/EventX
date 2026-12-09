@@ -117,7 +117,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   nomMarque: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     letterSpacing: -0.3,
     color: COULEURS.blanc,
   },
@@ -133,9 +133,9 @@ const useStyles = creerStyles((COULEURS) => ({
     paddingBottom: ESPACEMENTS.lg,
   },
   titre: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 32,
-    lineHeight: 36,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titre,
+    lineHeight: 32,
     letterSpacing: -0.6,
     color: COULEURS.texte,
   },
@@ -143,7 +143,7 @@ const useStyles = creerStyles((COULEURS) => ({
     marginTop: ESPACEMENTS.sm,
     fontFamily: TYPOGRAPHIE.interface,
     fontSize: TAILLES_POLICE.sousTitre,
-    lineHeight: 22,
+    lineHeight: 23,
     color: COULEURS.texteSecondaire,
   },
   formulaire: {

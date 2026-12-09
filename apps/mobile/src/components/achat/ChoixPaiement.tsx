@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { TuileMoyenPaiement } from "@/components/achat/TuileMoyenPaiement";
 import { ChampTelephone } from "@/components/auth/ChampTelephone";
 import { BoutonSecondaire } from "@/components/ui/BoutonSecondaire";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { formaterDecompte } from "@eventx/shared/hooks/useDecompte";
 import { creerStyles } from "@/hooks/useTheme";
 import { INDICATIF_PAYS_DEFAUT } from "@eventx/shared/types/auth";
@@ -148,40 +148,41 @@ export function ChoixPaiement({
 
 const useStyles = creerStyles((COULEURS) => ({
   conteneur: {
-    gap: 18,
+    gap: ESPACEMENTS.ml,
   },
   rappel: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 16,
+    gap: ESPACEMENTS.md,
   },
   resume: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   // Lien d'action : seul violet de l'étape avec la tuile choisie (règle I1)
   lien: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.violetClair,
   },
   minuterie: {
     alignSelf: "flex-start",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
+    paddingHorizontal: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.sm,
+    borderRadius: RAYONS.pilule,
     backgroundColor: COULEURS.fondChamp,
   },
   minuterieAlerte: {
     backgroundColor: COULEURS.fondAmbre,
   },
   texteMinuterie: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 12,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
     color: COULEURS.texteSecondaire,
+    fontVariant: ["tabular-nums"],
   },
   texteAlerte: {
     color: COULEURS.ambre,
@@ -193,23 +194,23 @@ const useStyles = creerStyles((COULEURS) => ({
   numero: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   erreur: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.erreur,
   },
   expire: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 15,
-    lineHeight: 21,
+    fontSize: TAILLES_POLICE.sousTitre,
+    lineHeight: 22,
     color: COULEURS.texte,
   },
   remboursement: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 12,
+    fontSize: TAILLES_POLICE.label,
     color: COULEURS.texteSecondaire,
   },
 }));

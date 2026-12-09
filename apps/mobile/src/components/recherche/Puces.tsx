@@ -2,7 +2,7 @@ import { Pressable, Text } from "react-native";
 import Animated, { FadeIn, FadeOut, LinearTransition } from "react-native-reanimated";
 
 import { Icone } from "@/components/ui/Icone";
-import { RAYONS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 
 interface PropsOption {
@@ -80,12 +80,12 @@ const useStyles = creerStyles((COULEURS) => ({
   puce: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: ESPACEMENTS.sm,
     // minHeight et non height : le libellé suit la taille de police système (UI-04)
     minHeight: 38,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
-    borderRadius: RAYONS.bouton,
+    paddingVertical: ESPACEMENTS.sm,
+    paddingHorizontal: ESPACEMENTS.md,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
   },
@@ -95,7 +95,7 @@ const useStyles = creerStyles((COULEURS) => ({
     backgroundColor: COULEURS.texte,
   },
   puceActive: {
-    paddingRight: 10,
+    paddingRight: ESPACEMENTS.ms,
     borderColor: COULEURS.violetVif,
     backgroundColor: COULEURS.bulleOnglet,
   },
@@ -104,7 +104,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   libelle: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
   libelleSelectionne: {

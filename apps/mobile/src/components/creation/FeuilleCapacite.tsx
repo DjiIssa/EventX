@@ -4,7 +4,7 @@ import { Switch, Text, View } from "react-native";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { ChampTexte } from "@/components/ui/ChampTexte";
 import { FeuilleBas } from "@/components/ui/FeuilleBas";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { CAPACITE_MAX } from "@eventx/shared/utils/creation";
 
@@ -96,22 +96,22 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   explication: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     lineHeight: 20,
     color: COULEURS.texteSecondaire,
   },
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    padding: 16,
-    borderRadius: 18,
+    gap: ESPACEMENTS.ms,
+    padding: ESPACEMENTS.md,
+    borderRadius: RAYONS.carte,
     backgroundColor: COULEURS.fondChamp,
   },
   libelle: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
 }));

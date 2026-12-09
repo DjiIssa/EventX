@@ -4,7 +4,8 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { LigneEvenement, signalRarete } from "@/components/evenements/LigneEvenement";
 import { Icone } from "@/components/ui/Icone";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { TitreSection } from "@/components/ui/TitreSection";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { grouperParJour } from "@eventx/shared/utils/evenement";
 import { formaterEnTeteJour } from "@eventx/shared/utils/format";
@@ -43,14 +44,13 @@ export function SectionSelection({ evenements, ville, decalage }: Props) {
       <Pressable
         onPress={() => router.push("/recherche")}
         accessibilityRole="button"
-        accessibilityLabel={`Sélectionné pour vous à ${ville} : voir tout`}
+        accessibilityLabel={`Sélectionné pour toi à ${ville} : voir tout`}
         hitSlop={8}
         style={styles.enTete}
       >
         <View style={styles.ligneTitre}>
-          <Text style={styles.titre} accessibilityRole="header">
-            Sélectionné pour vous
-          </Text>
+          {/* Tutoiement, comme tout le reste de l'app (le « vous » venait de Luma) */}
+          <TitreSection>Sélectionné pour toi</TitreSection>
           <Icone nom="chevronDroite" couleur={COULEURS.texteSecondaire} taille={18} />
         </View>
       </Pressable>
@@ -73,9 +73,6 @@ export function SectionSelection({ evenements, ville, decalage }: Props) {
                 <LigneEvenement
                   evenement={evenement}
                   signal={signalRarete(evenement, COULEURS)}
-                  onPress={() =>
-                    router.push({ pathname: "/evenements/[id]", params: { id: evenement.id } })
-                  }
                 />
               </Animated.View>
             ))}
@@ -88,28 +85,23 @@ export function SectionSelection({ evenements, ville, decalage }: Props) {
 
 const useStyles = creerStyles((COULEURS) => ({
   section: {
-    gap: 18,
+    gap: ESPACEMENTS.ml,
   },
   enTete: {
     alignSelf: "flex-start",
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   ligneTitre: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
-  },
-  titre: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 20,
-    color: COULEURS.texte,
+    gap: ESPACEMENTS.xs,
   },
   groupe: {
-    gap: 16,
+    gap: ESPACEMENTS.md,
   },
   jour: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   jourSemaine: {

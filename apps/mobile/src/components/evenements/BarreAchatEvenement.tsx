@@ -4,7 +4,8 @@ import { Text, View } from "react-native";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { BoutonSecondaire } from "@/components/ui/BoutonSecondaire";
 import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
-import { creerStyles, useCouleurs } from "@/hooks/useTheme";
+import { useFondAmbiance } from "@/hooks/useFondAmbiance";
+import { creerStyles } from "@/hooks/useTheme";
 import { estComplet, libellePrix } from "@eventx/shared/utils/evenement";
 import type { Evenement } from "@eventx/shared/types/evenement";
 
@@ -33,16 +34,16 @@ export function BarreAchatEvenement({
   indisponible,
   onVoirBillets,
 }: Props) {
-  const COULEURS = useCouleurs();
   const styles = useStyles();
+  const fond = useFondAmbiance(evenement.couleurAmbiance);
   const complet = estComplet(evenement);
 
   return (
-    <View style={styles.barre}>
+    <View style={[styles.barre, { backgroundColor: fond }]}>
       <LinearGradient
         // Fond de l'écran rendu transparent (hex à 6 chiffres + opacité 00) :
         // le fondu reste dans la teinte du thème, sans voile gris en clair
-        colors={[`${COULEURS.fondSombre2}00`, COULEURS.fondSombre2]}
+        colors={[`${fond}00`, fond]}
         style={styles.fondu}
         pointerEvents="none"
       />
@@ -94,7 +95,7 @@ const useStyles = creerStyles((COULEURS) => ({
   barre: {
     gap: ESPACEMENTS.sm,
     paddingHorizontal: ESPACEMENTS.md,
-    paddingTop: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    paddingTop: ESPACEMENTS.ms,
     paddingBottom: ESPACEMENTS.md,
     borderTopWidth: 1,
     borderTopColor: COULEURS.separateur,
@@ -110,18 +111,18 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   etiquettePrix: {
     color: COULEURS.texteSecondaire,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 1.5,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.3,
   },
   prix: {
     color: COULEURS.texte,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: TAILLES_POLICE.bouton + 4,
+    fontSize: TAILLES_POLICE.titreSection,
   },
   devise: {
     color: COULEURS.texteSecondaire,
-    fontFamily: TYPOGRAPHIE.technique,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
     fontSize: TAILLES_POLICE.label,
   },
 }));

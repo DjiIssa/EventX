@@ -66,7 +66,7 @@ export function CarteBilletPasse({ groupe }: { groupe: GroupeBillets }) {
 
 const useStyles = creerStyles((COULEURS) => ({
   carte: {
-    gap: 4,
+    gap: ESPACEMENTS.xs,
     padding: ESPACEMENTS.md,
     borderRadius: RAYONS.carte,
     borderWidth: 1,
@@ -81,13 +81,13 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   date: {
     color: COULEURS.texteSecondaire,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
   },
   tampon: {
-    paddingHorizontal: ESPACEMENTS.sm + 2,
-    paddingVertical: 3,
-    borderRadius: 8,
+    paddingHorizontal: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.xs,
+    borderRadius: RAYONS.petit,
     borderWidth: 1.5,
   },
   tamponPointille: {
@@ -99,7 +99,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   titre: {
     color: COULEURS.texte,
-    fontFamily: TYPOGRAPHIE.interfaceGras,
+    fontFamily: TYPOGRAPHIE.titres,
     fontSize: TAILLES_POLICE.sousTitre,
   },
   resume: {
@@ -108,9 +108,9 @@ const useStyles = creerStyles((COULEURS) => ({
     fontSize: TAILLES_POLICE.corps,
   },
   detail: {
-    marginTop: 4,
+    marginTop: ESPACEMENTS.xs,
     color: COULEURS.texteSecondaire,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
+    fontFamily: TYPOGRAPHIE.interface,
+    fontSize: TAILLES_POLICE.label,
   },
 }));

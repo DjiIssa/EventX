@@ -9,7 +9,7 @@ import { ListeDecouverte } from "@/components/decouvrir/ListeDecouverte";
 import { FeuilleLocalisation } from "@/components/evenements/FeuilleLocalisation";
 import { espaceBarreOnglets } from "@/components/navigation/espaceOnglets";
 import { BarreEtat } from "@/components/ui/BarreEtat";
-import { LARGEUR_MAX_CONTENU, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, LARGEUR_MAX_CONTENU, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useEvenementsDeLaLocalisation } from "@/hooks/useEvenements";
 import { creerStyles } from "@/hooks/useTheme";
 import { grouperParLieu } from "@eventx/shared/utils/carte";
@@ -102,6 +102,7 @@ export default function EcranDecouvrir() {
           vide={vide}
           erreur={erreur}
           onReessayer={recharger}
+          onChangerLieu={() => setChoixVilleOuvert(true)}
           haut={haut + TAILLE_BOUTON_CARTE + 20}
           bas={basCommandes + 16}
           note={
@@ -161,15 +162,15 @@ const useStyles = creerStyles((COULEURS) => ({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 12,
+    gap: ESPACEMENTS.ms,
   },
   pastilleVille: {
     flexShrink: 1,
     height: TAILLE_BOUTON_CARTE,
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    paddingHorizontal: 18,
+    gap: ESPACEMENTS.sm,
+    paddingHorizontal: ESPACEMENTS.ml,
     borderRadius: TAILLE_BOUTON_CARTE / 2,
     borderWidth: 1,
     borderColor: COULEURS.bordureBoutonContour,
@@ -178,49 +179,49 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   titre: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   ville: {
     flexShrink: 1,
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texteSecondaire,
   },
   bandeau: {
     position: "absolute",
     left: 16,
     right: 16,
-    gap: 6,
-    padding: 14,
-    borderRadius: 18,
+    gap: ESPACEMENTS.sm,
+    padding: ESPACEMENTS.md,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: COULEURS.bordureBoutonContour,
     backgroundColor: COULEURS.fondBarre,
   },
   texteBandeau: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
   lien: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.violetClair,
   },
   pastille: {
     position: "absolute",
     left: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    borderRadius: 999,
+    paddingHorizontal: ESPACEMENTS.md,
+    paddingVertical: ESPACEMENTS.sm,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureBoutonContour,
     backgroundColor: COULEURS.fondBarre,
   },
   textePastille: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
 }));

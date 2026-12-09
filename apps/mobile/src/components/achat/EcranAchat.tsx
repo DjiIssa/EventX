@@ -12,13 +12,15 @@ interface Props {
   // Bords protégés. La page événement retire "top" : son affiche passe sous
   // la barre d'état et ses boutons gèrent eux-mêmes la marge.
   bords?: Edge[];
+  // Fond teinté par l'affiche (page événement, refonte P2) ; sinon celui du thème
+  fond?: string;
 }
 
 /** Gabarit des écrans d'achat : fond du thème, colonne de la largeur d'un téléphone. */
-export function EcranAchat({ children, bords = ["top", "bottom"] }: Props) {
+export function EcranAchat({ children, bords = ["top", "bottom"], fond }: Props) {
   const styles = useStyles();
   return (
-    <SafeAreaView style={styles.ecran} edges={bords}>
+    <SafeAreaView style={[styles.ecran, fond !== undefined && { backgroundColor: fond }]} edges={bords}>
       {/* Sans bord haut, c'est l'affiche (sombre) qui passe sous la barre d'état */}
       {bords.includes("top") ? <BarreEtat /> : <StatusBar style="light" />}
       <View style={styles.colonne}>{children}</View>
