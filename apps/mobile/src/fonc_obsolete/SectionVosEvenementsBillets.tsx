@@ -58,12 +58,7 @@ export function SectionVosEvenementsBillets() {
                   couleur: COULEURS.texteSecondaire,
                 }}
                 quand={`${formaterDateCourte(evenement.dateDebut)} · ${formaterHeure(evenement.dateDebut)}`}
-                onPress={() =>
-                  router.push({
-                    pathname: "/billet/[commande]",
-                    params: { commande: groupe.commande },
-                  })
-                }
+                lien={{ pathname: "/billet/[commande]", params: { commande: groupe.commande } }}
               />
             );
           })}

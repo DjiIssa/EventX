@@ -102,15 +102,15 @@ const styles = StyleSheet.create({
   rond: {
     width: 56,
     height: 56,
-    borderRadius: 28,
+    borderRadius: RAYONS.pilule,
     backgroundColor: "#2B2438",
     alignItems: "center",
     justifyContent: "center",
   },
   titre: {
     color: COULEURS.blanc,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: TAILLES_POLICE.titre - 4,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
   },
   texte: {
     color: COULEURS.texteSecondaire,
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     lineHeight: 21,
   },
   carte: {
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
     padding: ESPACEMENTS.md,
     borderRadius: RAYONS.carte,
     backgroundColor: "#221B2E",
@@ -142,8 +142,8 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     textAlign: "center",
     textAlignVertical: "center",
-    paddingVertical: 17,
-    borderRadius: RAYONS.carte - 4,
+    paddingVertical: ESPACEMENTS.md,
+    borderRadius: RAYONS.moyen,
     fontFamily: TYPOGRAPHIE.interfaceGras,
     fontSize: TAILLES_POLICE.bouton,
   },
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   bandeau: {
     gap: ESPACEMENTS.sm,
     padding: ESPACEMENTS.md,
-    borderRadius: RAYONS.carte - 4,
+    borderRadius: RAYONS.moyen,
     backgroundColor: "rgba(245, 181, 68, 0.14)",
     borderWidth: 1,
     borderColor: COULEURS.ambre,

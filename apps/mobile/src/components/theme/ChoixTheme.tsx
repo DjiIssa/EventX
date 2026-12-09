@@ -1,8 +1,7 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, Text, View } from "react-native";
 
 import { Icone, type NomIcone } from "@/components/ui/Icone";
-import { DEGRADE_ACCENT, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs, usePreferenceTheme, type PreferenceTheme } from "@/hooks/useTheme";
 import { vibrerSelection } from "@/lib/vibration";
 
@@ -49,14 +48,11 @@ export function ChoixTheme() {
             style={styles.option}
           >
             {actif ? (
-              <LinearGradient
-                colors={DEGRADE_ACCENT}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.interieur}
+              <View
+                style={[styles.interieur, styles.interieurActif]}
               >
                 {contenu}
-              </LinearGradient>
+              </View>
             ) : (
               <View style={styles.interieur}>{contenu}</View>
             )}
@@ -70,9 +66,9 @@ export function ChoixTheme() {
 const useStyles = creerStyles((COULEURS) => ({
   rangee: {
     flexDirection: "row",
-    gap: 6,
-    padding: 6,
-    borderRadius: 20,
+    gap: ESPACEMENTS.sm,
+    padding: ESPACEMENTS.sm,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondChamp,
@@ -84,13 +80,17 @@ const useStyles = creerStyles((COULEURS) => ({
   interieur: {
     alignItems: "center",
     justifyContent: "center",
-    gap: 4,
-    paddingVertical: 10,
-    borderRadius: 15,
+    gap: ESPACEMENTS.xs,
+    paddingVertical: ESPACEMENTS.ms,
+    borderRadius: RAYONS.moyen,
+  },
+  // Option choisie : violet plein (plus de dégradé, refonte P1)
+  interieurActif: {
+    backgroundColor: COULEURS.accent,
   },
   libelle: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   libelleActif: {

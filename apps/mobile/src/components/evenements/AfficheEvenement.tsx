@@ -2,14 +2,16 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 
-import { FOND_AFFICHE, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, FOND_AFFICHE, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import type { Evenement } from "@eventx/shared/types/evenement";
 import { creerStyles } from "@/hooks/useTheme";
 
 interface Props {
   evenement: Evenement;
   style?: StyleProp<ViewStyle>;
-  compacte?: boolean; // vignette : visuel seul, sans texte
+  compacte?: boolean; // visuel seul, sans texte (ex. fond de l'en-tête d'un événement)
+  vignette?: boolean; // petit carré des listes : nom de tête en capitales, sans texture
+  entiere?: boolean; // vraie affiche montrée en entier (sur un fond flou d'elle-même), jamais rognée
   sansTexte?: boolean; // grand format sans les noms (texte posé par-dessus par le parent)
   margeBasTexte?: number; // remonte les noms quand un élément recouvre le bas de l'affiche
   margeDroiteTexte?: number; // laisse la place à un élément posé à droite (pastille de date)
@@ -19,12 +21,17 @@ interface Props {
  * Affiche de l'événement : la vraie affiche de l'organisateur si elle existe
  * (recadrée pour remplir le cadre, sans texte ajouté : elle porte le sien),
  * sinon une affiche générée (dégradé à sa couleur d'ambiance, texture
- * hachurée, artistes en grand).
+ * hachurée, artistes en grand). En vignette, l'affiche générée est
+ * typographique (façon RA, Shotgun) : la tête d'affiche en capitales sur sa
+ * couleur, sans texture, lisible à 84 pt. Elle remplace le pictogramme de
+ * catégorie (refonte P0, 2026-12-08), qu'on ne distinguait pas d'un chargement.
  */
 export function AfficheEvenement({
   evenement,
   style,
   compacte = false,
+  vignette = false,
+  entiere = false,
   sansTexte = false,
   margeBasTexte,
   margeDroiteTexte,
@@ -41,10 +48,25 @@ export function AfficheEvenement({
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
+        {/* En entier (refonte P1) : l'affiche porte souvent son texte jusqu'aux
+            bords ; rognée, elle perd la date ou le nom. Le vide autour est
+            rempli par la même image floutée et assombrie. */}
+        {entiere && (
+          <>
+            <Image
+              source={source}
+              style={StyleSheet.absoluteFill}
+              contentFit="cover"
+              blurRadius={30}
+              accessible={false}
+            />
+            <View style={styles.voileFlou} />
+          </>
+        )}
         <Image
           source={source}
           style={StyleSheet.absoluteFill}
-          contentFit="cover"
+          contentFit={entiere ? "contain" : "cover"}
           transition={200}
           accessible={false}
         />
@@ -66,15 +88,23 @@ export function AfficheEvenement({
         end={{ x: 0, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <Image
-        source={require("@/assets/images/motifs/hachures.svg")}
-        style={[StyleSheet.absoluteFill, styles.texture]}
-        contentFit="cover"
-        accessible={false}
-      />
-      {!compacte && <View style={styles.lumiere} />}
+      {!vignette && (
+        <Image
+          source={require("@/assets/images/motifs/hachures.svg")}
+          style={[StyleSheet.absoluteFill, styles.texture]}
+          contentFit="cover"
+          accessible={false}
+        />
+      )}
+      {!compacte && !vignette && <View style={styles.lumiere} />}
 
-      {!compacte && !sansTexte && (
+      {vignette && (
+        <Text style={styles.nomVignette} numberOfLines={3}>
+          {tete[0].toUpperCase()}
+        </Text>
+      )}
+
+      {!compacte && !vignette && !sansTexte && (
         <View
           style={[
             styles.texte,
@@ -105,6 +135,14 @@ const useStyles = creerStyles((COULEURS) => ({
     overflow: "hidden",
     backgroundColor: FOND_AFFICHE,
   },
+  voileFlou: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: "rgba(8, 6, 12, 0.35)",
+  },
   texture: {
     opacity: 0.35,
   },
@@ -116,7 +154,7 @@ const useStyles = creerStyles((COULEURS) => ({
     right: 40,
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: RAYONS.pilule,
     backgroundColor: "rgba(255, 255, 255, 0.14)",
     boxShadow: "0px 0px 70px 40px rgba(255, 255, 255, 0.14)",
   },
@@ -127,22 +165,35 @@ const useStyles = creerStyles((COULEURS) => ({
     bottom: 16,
   },
   genre: {
-    marginBottom: 6,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 2,
+    marginBottom: ESPACEMENTS.sm,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 1,
     color: "rgba(255, 255, 255, 0.75)",
   },
   nom: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 26,
-    lineHeight: 28,
+    fontFamily: TYPOGRAPHIE.titresNoir,
+    fontSize: TAILLES_POLICE.titre,
+    lineHeight: 30,
     letterSpacing: -0.5,
     color: COULEURS.blanc,
   },
+  // Calé en bas à gauche comme le nom d'une affiche ; 3 lignes au plus
+  nomVignette: {
+    position: "absolute",
+    left: 8,
+    right: 8,
+    bottom: 8,
+    fontFamily: TYPOGRAPHIE.titresNoir,
+    fontSize: TAILLES_POLICE.corps,
+    lineHeight: 15,
+    letterSpacing: -0.2,
+    color: COULEURS.blanc,
+  },
   nomSecondaire: {
-    fontSize: 15,
-    lineHeight: 19,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.sousTitre,
+    lineHeight: 20,
     color: "rgba(255, 255, 255, 0.85)",
   },
 }));

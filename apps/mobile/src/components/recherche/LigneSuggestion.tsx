@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 
 import { Icone } from "@/components/ui/Icone";
-import { FOND_AFFICHE, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, FOND_AFFICHE, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { decouperCorrespondance } from "@eventx/shared/utils/correspondance";
 
@@ -91,23 +91,23 @@ const useStyles = creerStyles((COULEURS) => ({
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
+    gap: ESPACEMENTS.md,
     minHeight: 60,
-    paddingVertical: 7,
-    marginHorizontal: -8,
-    paddingHorizontal: 8,
-    borderRadius: 14,
+    paddingVertical: ESPACEMENTS.sm,
+    marginHorizontal: -ESPACEMENTS.sm,
+    paddingHorizontal: ESPACEMENTS.sm,
+    borderRadius: RAYONS.moyen,
   },
   lignePressee: {
     backgroundColor: COULEURS.fondChamp,
   },
   textes: {
     flex: 1,
-    gap: 3,
+    gap: ESPACEMENTS.xs,
   },
   titre: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   correspondance: {
@@ -115,7 +115,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   sousTitre: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   visuel: {
@@ -135,11 +135,11 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   initiale: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 17,
+    fontSize: TAILLES_POLICE.titreCarte,
     color: COULEURS.blanc,
   },
   lieu: {
-    borderRadius: 12,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     backgroundColor: COULEURS.fondChamp,

@@ -9,7 +9,7 @@ import { FeuilleLieu } from "@/components/creation/FeuilleLieu";
 import { FeuilleVisibilite } from "@/components/creation/FeuilleVisibilite";
 import { LigneOption } from "@/components/creation/LigneOption";
 import { CarteLieu } from "@/components/evenements/CarteLieu";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { DESCRIPTION_MAX, TITRE_MAX, libelleCapacite } from "@eventx/shared/utils/creation";
 import { coordonneesLieu } from "@eventx/shared/utils/evenement";
@@ -169,12 +169,12 @@ export function FormulaireEvenement({
 
 const useStyles = creerStyles((COULEURS) => ({
   formulaire: {
-    gap: 12,
+    gap: ESPACEMENTS.ms,
   },
   champNom: {
     marginTop: ESPACEMENTS.sm,
-    paddingHorizontal: 18,
-    borderRadius: 18,
+    paddingHorizontal: ESPACEMENTS.ml,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: "transparent",
     backgroundColor: COULEURS.fondChamp,
@@ -185,49 +185,49 @@ const useStyles = creerStyles((COULEURS) => ({
     outlineStyle: "solid",
     outlineWidth: 0,
     minHeight: 58,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 20,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
     color: COULEURS.texte,
   },
   carte: {
-    paddingHorizontal: 16,
-    borderRadius: 18,
+    paddingHorizontal: ESPACEMENTS.md,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: "transparent",
     backgroundColor: COULEURS.fondChamp,
     overflow: "hidden",
   },
   carteDescription: {
-    paddingVertical: 4,
+    paddingVertical: ESPACEMENTS.xs,
   },
   erreur: {
     borderColor: COULEURS.erreur,
   },
   carteLieu: {
-    marginHorizontal: -16,
+    marginHorizontal: -ESPACEMENTS.md,
   },
   saisieDescription: {
     outlineStyle: "solid",
     outlineWidth: 0,
     minHeight: 54,
     maxHeight: 220,
-    paddingVertical: 14,
+    paddingVertical: ESPACEMENTS.md,
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 15,
-    lineHeight: 21,
+    fontSize: TAILLES_POLICE.sousTitre,
+    lineHeight: 22,
     color: COULEURS.texte,
     textAlignVertical: "top",
   },
   titreSection: {
     marginTop: ESPACEMENTS.sm,
-    marginLeft: 4,
+    marginLeft: ESPACEMENTS.xs,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   separateur: {
     height: 1,
-    marginLeft: 32,
+    marginLeft: ESPACEMENTS.xl,
     backgroundColor: COULEURS.separateur,
   },
 }));

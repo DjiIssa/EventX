@@ -4,15 +4,16 @@ import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reani
 
 import { AfficheEvenement } from "@/components/evenements/AfficheEvenement";
 import { BoutonFavori } from "@/components/evenements/BoutonFavori";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useEffetPression } from "@/hooks/useEffetPression";
+import { useFondAmbiance } from "@/hooks/useFondAmbiance";
 import { creerStyles } from "@/hooks/useTheme";
 import { formaterDateCarte } from "@eventx/shared/utils/format";
 import type { Evenement } from "@eventx/shared/types/evenement";
 
 // Hauteur totale de la carte, partagée avec PileALaUne et le squelette de l'Accueil
 export const HAUTEUR_CARTE_A_LA_UNE = 330;
-export const RAYON_CARTE_A_LA_UNE = 26;
+export const RAYON_CARTE_A_LA_UNE = RAYONS.carte;
 
 interface Props {
   evenement: Evenement;
@@ -33,6 +34,8 @@ const AMPLITUDE_PARALLAXE = 28;
  */
 export function CarteALaUne({ evenement, parallaxe }: Props) {
   const styles = useStyles();
+  // Carte teintée par son affiche (refonte P2) : chaque carte de la pile a sa couleur
+  const fond = useFondAmbiance(evenement.couleurAmbiance, "carte");
   const { styleAnime, surPressionDebut, surPressionFin } = useEffetPression();
   // Affiche un peu agrandie pour que ses bords ne se voient pas en glissant
   const styleAffiche = useAnimatedStyle(() => ({
@@ -55,11 +58,13 @@ export function CarteALaUne({ evenement, parallaxe }: Props) {
         onPressOut={surPressionFin}
         accessibilityRole="button"
         accessibilityLabel={`${evenement.titre}, ${date}, ${evenement.lieu.nom}`}
-        style={styles.carte}
+        style={[styles.carte, { backgroundColor: fond }]}
       >
         <View style={styles.cadreAffiche}>
           <Animated.View style={[StyleSheet.absoluteFill, styleAffiche]}>
-            <AfficheEvenement evenement={evenement} sansTexte style={StyleSheet.absoluteFill} />
+            {/* Avec ses noms : sans vraie affiche, un cadre de couleur vide ferait
+                chargement raté (refonte P0, 2026-12-08) */}
+            <AfficheEvenement evenement={evenement} entiere style={StyleSheet.absoluteFill} />
           </Animated.View>
         </View>
 
@@ -98,27 +103,27 @@ const useStyles = creerStyles((COULEURS) => ({
     overflow: "hidden",
   },
   infos: {
-    gap: 3,
-    paddingHorizontal: 18,
-    paddingTop: 14,
-    paddingBottom: 16,
+    gap: ESPACEMENTS.xs,
+    paddingHorizontal: ESPACEMENTS.ml,
+    paddingTop: ESPACEMENTS.md,
+    paddingBottom: ESPACEMENTS.md,
   },
   date: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: TAILLES_POLICE.corps,
+    lineHeight: 19,
     color: COULEURS.texteSecondaire,
   },
   titre: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 20,
-    lineHeight: 26,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreCarte,
+    lineHeight: 23,
     letterSpacing: -0.3,
     color: COULEURS.texte,
   },
   lieu: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     lineHeight: 19,
     color: COULEURS.texteSecondaire,
   },

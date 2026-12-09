@@ -36,7 +36,7 @@ export function BoutonSecondaire({
 const useStyles = creerStyles((COULEURS) => ({
   conteneur: {
     height: 44,
-    borderRadius: RAYONS.bouton,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1.5,
     borderColor: COULEURS.violetVif,
     alignItems: "center",

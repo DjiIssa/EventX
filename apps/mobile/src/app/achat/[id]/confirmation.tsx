@@ -1,8 +1,9 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect } from "react";
-import { ScrollView, Share, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { ScrollView, Text, View } from "react-native";
 
 import { EcranAchat } from "@/components/achat/EcranAchat";
+import { FeuillePartage } from "@/components/evenements/FeuillePartage";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { BoutonSecondaire } from "@/components/ui/BoutonSecondaire";
 import { EtatChargement, EtatErreur } from "@/components/ui/EtatRequete";
@@ -24,6 +25,7 @@ export default function EcranConfirmation() {
   const commande = useCommande(reference);
   const evenement = useEvenement(id);
   const confirme = commande.donnees?.statut === "confirme";
+  const [partage, setPartage] = useState(false);
 
   // Petite vibration de réussite, une fois, quand le serveur confirme
   useEffect(() => {
@@ -59,11 +61,6 @@ export default function EcranConfirmation() {
 
   const donnees = commande.donnees;
 
-  function partagerEvenement() {
-    // Le partage porte sur l'événement, jamais sur le billet ni son QR
-    Share.share({ message: evenement.donnees?.titre ?? "EventX" }).catch(() => {});
-  }
-
   return (
     <EcranAchat>
       <ScrollView contentContainerStyle={styles.contenu}>
@@ -82,16 +79,26 @@ export default function EcranConfirmation() {
           <Ligne etiquette="Référence" valeur={donnees.reference} technique />
           <Ligne
             etiquette="Payé par"
-            valeur={`${donnees.moyenLibelle} · ${formaterMontant(donnees.montant)} F`}
+            valeur={`${donnees.moyenLibelle} · ${formaterMontant(donnees.montant)} FCFA`}
           />
           <Ligne etiquette="Reçu" valeur="Envoyé par SMS" accent />
         </View>
 
         <View style={styles.boutons}>
           <BoutonPrincipal libelle="Voir mes billets" onPress={() => router.replace("/billets")} />
-          <BoutonSecondaire libelle="Partager l'événement" onPress={partagerEvenement} />
+          {/* Le partage porte sur l'événement, jamais sur le billet ni son QR */}
+          {evenement.donnees && (
+            <BoutonSecondaire libelle="Partager l'événement" onPress={() => setPartage(true)} />
+          )}
         </View>
       </ScrollView>
+      {evenement.donnees && (
+        <FeuillePartage
+          visible={partage}
+          onFermer={() => setPartage(false)}
+          evenement={evenement.donnees}
+        />
+      )}
     </EcranAchat>
   );
 }
@@ -135,20 +142,20 @@ const useStyles = creerStyles((COULEURS) => ({
   pastille: {
     width: 88,
     height: 88,
-    borderRadius: 44,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: COULEURS.violetVif,
+    backgroundColor: COULEURS.accent,
     boxShadow: `0px 0px 40px ${COULEURS.lueurViolette}`,
   },
   coche: {
     color: COULEURS.texte,
-    fontSize: 40,
+    fontSize: TAILLES_POLICE.geant,
     fontFamily: TYPOGRAPHIE.interfaceGras,
   },
   titre: {
     color: COULEURS.texte,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
+    fontFamily: TYPOGRAPHIE.titres,
     fontSize: TAILLES_POLICE.titre,
     textAlign: "center",
   },
@@ -161,7 +168,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   carte: {
     alignSelf: "stretch",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
     padding: ESPACEMENTS.md,
     borderRadius: RAYONS.carte,
     borderWidth: 1,
@@ -193,7 +200,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   boutons: {
     alignSelf: "stretch",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
     marginTop: ESPACEMENTS.sm,
   },
 }));

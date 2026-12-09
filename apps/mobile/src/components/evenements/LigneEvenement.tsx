@@ -1,27 +1,19 @@
+import { Link, type Href } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { AfficheEvenement } from "@/components/evenements/AfficheEvenement";
-import { Icone, type NomIcone } from "@/components/ui/Icone";
-import { TYPOGRAPHIE, type Couleurs } from "@/constants/theme";
+import { Icone } from "@/components/ui/Icone";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE, type Couleurs } from "@/constants/theme";
 import { useEffetPression } from "@/hooks/useEffetPression";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { estComplet, estPresqueComplet } from "@eventx/shared/utils/evenement";
 import { formaterHeure } from "@eventx/shared/utils/format";
-import type { CategorieEvenement, Evenement } from "@eventx/shared/types/evenement";
+import type { Evenement } from "@eventx/shared/types/evenement";
 
-const TAILLE_VIGNETTE = 84;
-
-// Vignette sans affiche : le pictogramme de la catégorie, pour qu'elle ne
-// ressemble pas à une image qui n'a pas chargé (2026-12-07)
-const ICONE_CATEGORIE: Record<CategorieEvenement, NomIcone> = {
-  concert: "musique",
-  festival: "festival",
-  sport: "sport",
-  humour: "humour",
-  theatre: "theatre",
-  conference: "calendrier",
-};
+// Exportée pour le squelette de la ligne (SqueletteLigneEvenement)
+export const TAILLE_VIGNETTE_LIGNE = 84;
+const TAILLE_VIGNETTE = TAILLE_VIGNETTE_LIGNE;
 
 export interface SignalLigne {
   texte: string; // ex. "Bientôt complet", "Demain"
@@ -40,7 +32,8 @@ export function signalRarete(evenement: Evenement, couleurs: Couleurs): SignalLi
 
 interface Props {
   evenement: Evenement;
-  onPress: () => void;
+  // Destination, par défaut la page de l'événement (ex. archive : le billet)
+  lien?: Href;
   etiquette?: string; // posée sur le bas de la vignette, ex. "2 billets"
   signal?: SignalLigne; // pastille à droite du surtitre
   quand?: string; // remplace l'heure seule, ex. "Sam 28 nov · 20h"
@@ -51,8 +44,13 @@ interface Props {
  * référence Luma, adaptée à EventX) : vignette carrée à gauche, texte à
  * droite, simple trait de séparation sous le texte, sans carte ni fond.
  * Surtitre : l'organisateur, à défaut le premier genre (jamais inventé).
+ *
+ * La ligne ouvre elle-même la page de l'événement (refonte P3, 2026-12-08) :
+ * un Link, pour que la vignette « zoome » jusqu'à l'affiche de la page
+ * (Link.AppleZoom, iOS 18 et plus, API alpha d'Expo Router ; ailleurs,
+ * navigation habituelle). Cible : Link.AppleZoomTarget dans EnTeteEvenement.
  */
-export function LigneEvenement({ evenement, onPress, etiquette, signal, quand }: Props) {
+export function LigneEvenement({ evenement, lien, etiquette, signal, quand }: Props) {
   const COULEURS = useCouleurs();
   const styles = useStyles();
   const { styleAnime, surPressionDebut, surPressionFin } = useEffetPression(0.6);
@@ -64,8 +62,8 @@ export function LigneEvenement({ evenement, onPress, etiquette, signal, quand }:
     .join(", ");
 
   return (
+    <Link href={lien ?? { pathname: "/evenements/[id]", params: { id: evenement.id } }} asChild>
     <Pressable
-      onPress={onPress}
       onPressIn={surPressionDebut}
       onPressOut={surPressionFin}
       accessibilityRole="button"
@@ -73,16 +71,13 @@ export function LigneEvenement({ evenement, onPress, etiquette, signal, quand }:
     >
       <Animated.View style={[styles.ligne, styleAnime]}>
         <View style={styles.vignette}>
-          <AfficheEvenement evenement={evenement} compacte style={styles.affiche} />
-          {evenement.affiche === undefined && (
-            <View style={styles.pictogramme} pointerEvents="none">
-              <Icone
-                nom={ICONE_CATEGORIE[evenement.categorie]}
-                couleur="rgba(255, 255, 255, 0.85)"
-                taille={30}
-              />
+          {/* Sans affiche : vignette typographique (l'ancien pictogramme de
+              catégorie est archivé dans fonc_obsolete/PictogrammeCategorie.tsx) */}
+          <Link.AppleZoom>
+            <View style={styles.affiche}>
+              <AfficheEvenement evenement={evenement} vignette style={styles.affiche} />
             </View>
-          )}
+          </Link.AppleZoom>
           {/* Ternaire et non `&&` : une chaîne vide serait rendue hors <Text> */}
           {etiquette ? (
             <View style={styles.zoneEtiquette}>
@@ -127,13 +122,14 @@ export function LigneEvenement({ evenement, onPress, etiquette, signal, quand }:
         </View>
       </Animated.View>
     </Pressable>
+    </Link>
   );
 }
 
 const useStyles = creerStyles((COULEURS) => ({
   ligne: {
     flexDirection: "row",
-    gap: 16,
+    gap: ESPACEMENTS.md,
   },
   vignette: {
     width: TAILLE_VIGNETTE,
@@ -141,21 +137,12 @@ const useStyles = creerStyles((COULEURS) => ({
     // l'étiquette descend au bas du texte au lieu du bas de l'affiche
     alignSelf: "flex-start",
     // place pour l'étiquette qui déborde sous l'affiche
-    paddingBottom: 8,
+    paddingBottom: ESPACEMENTS.sm,
   },
   affiche: {
     width: TAILLE_VIGNETTE,
     height: TAILLE_VIGNETTE,
-    borderRadius: 14,
-  },
-  pictogramme: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    width: TAILLE_VIGNETTE,
-    height: TAILLE_VIGNETTE,
-    alignItems: "center",
-    justifyContent: "center",
+    borderRadius: RAYONS.moyen,
   },
   zoneEtiquette: {
     position: "absolute",
@@ -168,63 +155,63 @@ const useStyles = creerStyles((COULEURS) => ({
   etiquette: {
     maxWidth: "100%",
     overflow: "hidden",
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
+    paddingHorizontal: ESPACEMENTS.sm,
+    paddingVertical: ESPACEMENTS.xs,
+    borderRadius: RAYONS.petit,
     borderWidth: 1,
     borderColor: COULEURS.bordureCarte,
     backgroundColor: COULEURS.fondSombre1,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 11,
+    fontSize: TAILLES_POLICE.label,
     color: COULEURS.texte, // neutre : le violet est réservé aux actions principales
   },
   texte: {
     flex: 1,
-    gap: 4,
-    paddingBottom: 16,
+    gap: ESPACEMENTS.xs,
+    paddingBottom: ESPACEMENTS.md,
     borderBottomWidth: 1,
     borderBottomColor: COULEURS.separateur,
   },
   haut: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: ESPACEMENTS.sm,
     minHeight: 24,
   },
   surtitre: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   pastille: {
     flexShrink: 0,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
+    paddingHorizontal: ESPACEMENTS.sm,
+    paddingVertical: ESPACEMENTS.xs,
+    borderRadius: RAYONS.petit,
     backgroundColor: COULEURS.fondChamp,
   },
   signal: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 12,
+    fontSize: TAILLES_POLICE.label,
   },
   titre: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 17,
-    lineHeight: 22,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreCarte,
+    lineHeight: 23,
     color: COULEURS.texte,
   },
   infos: {
     flexDirection: "row",
     flexWrap: "wrap",
-    columnGap: 14,
-    rowGap: 4,
-    marginTop: 2,
+    columnGap: ESPACEMENTS.md,
+    rowGap: ESPACEMENTS.xs,
+    marginTop: ESPACEMENTS.xxs,
   },
   info: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: ESPACEMENTS.sm,
   },
   infoLieu: {
     flexShrink: 1,
@@ -232,7 +219,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   texteInfo: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   texteLieu: {

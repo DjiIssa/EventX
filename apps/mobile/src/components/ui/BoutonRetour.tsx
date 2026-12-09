@@ -81,7 +81,7 @@ const useStyles = creerStyles((COULEURS) => ({
   bouton: {
     width: 40,
     height: 40,
-    borderRadius: RAYONS.champ - 4,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondCarte,
@@ -92,7 +92,7 @@ const useStyles = creerStyles((COULEURS) => ({
   surImage: {
     width: 38,
     height: 38,
-    borderRadius: 19,
+    borderRadius: RAYONS.pilule,
     borderColor: "transparent",
     backgroundColor: "rgba(8, 6, 12, 0.6)",
   },
@@ -100,13 +100,13 @@ const useStyles = creerStyles((COULEURS) => ({
   verre: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
   },
   verreSurImage: {
     width: 38,
     height: 38,
-    borderRadius: 19,
+    borderRadius: RAYONS.pilule,
   },
 }));

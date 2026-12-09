@@ -2,13 +2,14 @@ import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 
 import { MiniatureAffiche } from "@/components/billets/MiniatureAffiche";
+import { Icone } from "@/components/ui/Icone";
 import {
   ESPACEMENTS,
   RAYONS,
   TAILLES_POLICE,
   TYPOGRAPHIE,
 } from "@/constants/theme";
-import { creerStyles } from "@/hooks/useTheme";
+import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { formaterDateCourte, formaterDelaiRelatif, formaterHeure } from "@eventx/shared/utils/format";
 import type { GroupeBillets } from "@eventx/shared/types/billets";
 
@@ -24,6 +25,7 @@ function ouvrirBillet(commande: string) {
 
 /** Un groupe de billets à venir : délai relatif, événement, résumé. */
 export function CarteBilletAVenir({ groupe, prochain }: Props) {
+  const COULEURS = useCouleurs();
   const styles = useStyles();
   const { evenement, billets } = groupe;
   const delai = formaterDelaiRelatif(evenement.dateDebut).toUpperCase();
@@ -40,7 +42,7 @@ export function CarteBilletAVenir({ groupe, prochain }: Props) {
       </View>
 
       <View style={styles.ligne}>
-        <MiniatureAffiche couleur={evenement.couleurAmbiance} />
+        <MiniatureAffiche couleur={evenement.couleurAmbiance} titre={evenement.titre} />
         <View style={styles.textes}>
           <Text style={styles.titre} numberOfLines={2}>
             {evenement.titre}
@@ -74,6 +76,7 @@ export function CarteBilletAVenir({ groupe, prochain }: Props) {
         accessibilityLabel={`Afficher le QR de ${evenement.titre}`}
         style={({ pressed }) => [styles.boutonBlanc, pressed && styles.presse]}
       >
+        <Icone nom="scan" couleur={COULEURS.texteBoutonContraste} taille={16} />
         <Text style={styles.texteBoutonBlanc}>Afficher le QR</Text>
       </Pressable>
     </View>
@@ -82,7 +85,7 @@ export function CarteBilletAVenir({ groupe, prochain }: Props) {
 
 const useStyles = creerStyles((COULEURS) => ({
   carte: {
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
     padding: ESPACEMENTS.md,
     borderRadius: RAYONS.carte,
     borderWidth: 1,
@@ -90,10 +93,10 @@ const useStyles = creerStyles((COULEURS) => ({
     backgroundColor: COULEURS.fondCarte,
     boxShadow: COULEURS.ombreCarte,
   },
+  // Contour accent seulement : plus de halo violet (refonte P1)
   carteProchaine: {
     borderWidth: 1.5,
-    borderColor: COULEURS.violetVif,
-    boxShadow: `0px 0px 20px ${COULEURS.lueurViolette}`,
+    borderColor: COULEURS.accent,
   },
   ligneDelai: {
     flexDirection: "row",
@@ -103,30 +106,30 @@ const useStyles = creerStyles((COULEURS) => ({
   pastilleVerte: {
     width: 7,
     height: 7,
-    borderRadius: 4,
+    borderRadius: RAYONS.pilule,
     backgroundColor: COULEURS.vert,
   },
   delai: {
     color: COULEURS.texteSecondaire,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 1.5,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.5,
   },
   delaiProchain: {
     color: COULEURS.vert,
   },
   ligne: {
     flexDirection: "row",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
   },
   textes: {
     flex: 1,
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   titre: {
     color: COULEURS.texte,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: TAILLES_POLICE.sousTitre + 1,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.sousTitre,
   },
   quand: {
     color: COULEURS.texteSecondaire,
@@ -134,13 +137,19 @@ const useStyles = creerStyles((COULEURS) => ({
     fontSize: TAILLES_POLICE.label,
   },
   resume: {
-    color: COULEURS.violetClair,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
+    color: COULEURS.texteSecondaire, // neutre : le violet est réservé aux actions (P1)
+    fontFamily: TYPOGRAPHIE.interface,
+    fontSize: TAILLES_POLICE.label,
   },
+  // Moins massif (refonte P1) : pilule de 40 calée à gauche, sous le texte,
+  // au lieu d'un bouton de 50 sur toute la largeur
   boutonBlanc: {
-    height: 50,
-    borderRadius: RAYONS.bouton,
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    gap: ESPACEMENTS.sm,
+    height: 40,
+    paddingHorizontal: ESPACEMENTS.md,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: COULEURS.fondBoutonContraste,
@@ -151,6 +160,6 @@ const useStyles = creerStyles((COULEURS) => ({
   texteBoutonBlanc: {
     color: COULEURS.texteBoutonContraste,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: TAILLES_POLICE.bouton,
+    fontSize: TAILLES_POLICE.corps,
   },
 }));

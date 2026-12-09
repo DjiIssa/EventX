@@ -44,9 +44,9 @@ export const EVENEMENTS_DEMO: Evenement[] = [
     description:
       "Didi B revient à Abidjan pour la clôture du Mood Tour, avec l'orchestre complet et trois invités surprise. Première partie à 19h15.",
     couleurAmbiance: "#B8860B",
-    // Affiche réelle d'un autre concert (Mawazine, Rabat, juin 2024) : sa date
-    // et son lieu diffèrent de cette fiche de démonstration
-    affiche: require("@/assets/images/photos/affiche-didi-b.jpg"),
+    // Affiche réelle d'un autre événement retirée le 2026-12-08 (refonte P0 :
+    // droits non acquis, texte contraire à la fiche) : affiche générée à la
+    // place. Fichier archivé dans fonc_obsolete/photos/.
     aLaUne: false,
   },
   {
@@ -72,8 +72,9 @@ export const EVENEMENTS_DEMO: Evenement[] = [
     description:
       "Une nuit entière de coupé décalé avec les figures du genre. Sol debout, bars sur place.",
     couleurAmbiance: "#C2410C",
-    // Affiche réelle d'une autre soirée (prix en euros) : basse résolution (320 px)
-    affiche: require("@/assets/images/photos/affiche-nuit-coupe-decale.webp"),
+    // Affiche réelle d'un autre événement retirée le 2026-12-08 (refonte P0 :
+    // droits non acquis, texte contraire à la fiche) : affiche générée à la
+    // place. Fichier archivé dans fonc_obsolete/photos/.
     aLaUne: true,
   },
   {
@@ -99,7 +100,9 @@ export const EVENEMENTS_DEMO: Evenement[] = [
     description:
       "Le derby abidjanais. Places assises numérotées en tribunes, choix du siège sur le plan.",
     couleurAmbiance: "#15803D",
-    affiche: require("@/assets/images/photos/affiche-asec-africa-sports.png"),
+    // Affiche réelle d'un autre événement retirée le 2026-12-08 (refonte P0 :
+    // droits non acquis, texte contraire à la fiche) : affiche générée à la
+    // place. Fichier archivé dans fonc_obsolete/photos/.
     aLaUne: false,
   },
   {

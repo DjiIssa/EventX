@@ -39,8 +39,8 @@ const useStyles = creerStyles((COULEURS) => ({
   titre: {
     textAlign: "center",
     color: COULEURS.texte,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: TAILLES_POLICE.titre - 6,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
   },
   message: {
     textAlign: "center",

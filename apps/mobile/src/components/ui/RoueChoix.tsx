@@ -12,7 +12,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import { vibrerSelection } from "@/lib/vibration";
 
@@ -178,7 +178,7 @@ const useStyles = creerStyles((COULEURS) => ({
     right: 0,
     top: MARGE,
     height: HAUTEUR_RANGEE,
-    borderRadius: 10,
+    borderRadius: RAYONS.petit,
     borderWidth: 1,
     borderColor: COULEURS.bordureCarte,
     backgroundColor: COULEURS.fondChamp,
@@ -190,11 +190,11 @@ const useStyles = creerStyles((COULEURS) => ({
   rangee: {
     height: HAUTEUR_RANGEE,
     justifyContent: "center",
-    paddingHorizontal: 16,
+    paddingHorizontal: ESPACEMENTS.md,
   },
   libelle: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 15,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
 }));

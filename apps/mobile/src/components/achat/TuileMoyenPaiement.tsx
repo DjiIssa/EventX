@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { Pressable, Text, View } from "react-native";
 
 import { MARQUES_PAIEMENT } from "@/constants/moyensPaiement";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import type { MoyenPaiement } from "@eventx/shared/types/billetterie";
 
@@ -59,13 +59,13 @@ const useStyles = creerStyles((COULEURS) => ({
   tuile: {
     flex: 1,
     alignItems: "center",
-    gap: 6,
+    gap: ESPACEMENTS.sm,
   },
   // Le contour est dessiné autour du logo, avec un jour : il ne touche pas
   // les couleurs de marque
   cadre: {
-    padding: 3,
-    borderRadius: 18,
+    padding: ESPACEMENTS.xs,
+    borderRadius: RAYONS.carte,
     borderWidth: 2,
     borderColor: "transparent",
   },
@@ -75,7 +75,7 @@ const useStyles = creerStyles((COULEURS) => ({
   logo: {
     width: 48,
     height: 48,
-    borderRadius: 13,
+    borderRadius: RAYONS.moyen,
     overflow: "hidden",
     alignItems: "center",
     justifyContent: "center",
@@ -86,11 +86,11 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   abreviation: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
   },
   nom: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 12,
+    fontSize: TAILLES_POLICE.label,
     color: COULEURS.texteSecondaire,
   },
   nomChoisi: {

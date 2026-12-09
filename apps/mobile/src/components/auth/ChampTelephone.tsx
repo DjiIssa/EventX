@@ -74,7 +74,7 @@ const useStyles = creerStyles((COULEURS) => ({
     flexDirection: "row",
     width: 22,
     height: 15,
-    borderRadius: 3,
+    borderRadius: 3, // hors échelle : coin du drapeau
     overflow: "hidden",
   },
   bandeDrapeau: {

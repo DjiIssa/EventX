@@ -2,7 +2,8 @@ import { Text, View } from "react-native";
 
 import { ApercuLieu } from "@/components/evenements/ApercuLieu";
 import { Icone, type NomIcone } from "@/components/ui/Icone";
-import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
+import { TitreSection } from "@/components/ui/TitreSection";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { formaterDateLongue, formaterHeure } from "@eventx/shared/utils/format";
 import type { Evenement } from "@eventx/shared/types/evenement";
@@ -42,16 +43,18 @@ export function BlocsInfosEvenement({ evenement }: { evenement: Evenement }) {
       </View>
 
       <View>
-        <Text style={styles.titreSection} accessibilityRole="header">
-          À propos
-        </Text>
+        <TitreSection style={styles.margeTitre}>À propos</TitreSection>
         <Text style={styles.description}>{evenement.description}</Text>
       </View>
     </View>
   );
 }
 
-/** Carte « quand » / « où » : tuile d'icône, information, précision technique. */
+/**
+ * Ligne « quand » / « où » : icône, information, précision. Une ligne posée
+ * sur la page, séparée par un filet (refonte P1, 2026-12-08, comme Shotgun et
+ * DICE) : plus de carte bordée ni de tuile d'icône, qui empilaient des boîtes.
+ */
 function LigneCle({
   icone,
   principal,
@@ -65,8 +68,8 @@ function LigneCle({
   const styles = useStyles();
   return (
     <View style={styles.ligneCle} accessible accessibilityLabel={`${principal}. ${secondaire}`}>
-      <View style={styles.tuile}>
-        {/* Icône décorative : gris, le violet est réservé aux actions (règle I1) */}
+      {/* Icône décorative : gris, le violet est réservé aux actions (règle I1) */}
+      <View style={styles.icone}>
         <Icone nom={icone} couleur={COULEURS.texteSecondaire} taille={20} />
       </View>
       <View style={styles.textes}>
@@ -85,26 +88,20 @@ const useStyles = creerStyles((COULEURS) => ({
     paddingBottom: ESPACEMENTS.xl,
   },
   groupe: {
-    gap: ESPACEMENTS.sm,
+    gap: ESPACEMENTS.md,
   },
   ligneCle: {
     flexDirection: "row",
-    alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
-    padding: ESPACEMENTS.sm + ESPACEMENTS.xs,
-    borderRadius: RAYONS.champ,
-    borderWidth: 1,
-    borderColor: COULEURS.separateur,
-    backgroundColor: COULEURS.fondCarte,
-    boxShadow: COULEURS.ombreCarte,
+    alignItems: "flex-start",
+    gap: ESPACEMENTS.md,
+    paddingBottom: ESPACEMENTS.md,
+    borderBottomWidth: 1,
+    borderBottomColor: COULEURS.separateur,
   },
-  tuile: {
-    width: 44,
-    height: 44,
-    borderRadius: RAYONS.champ - 4,
-    alignItems: "center",
+  // Calée sur la première ligne de texte (hauteur de ligne du principal)
+  icone: {
+    height: 22,
     justifyContent: "center",
-    backgroundColor: COULEURS.fondSombre1,
   },
   textes: {
     flex: 1,
@@ -113,18 +110,16 @@ const useStyles = creerStyles((COULEURS) => ({
     color: COULEURS.texte,
     fontFamily: TYPOGRAPHIE.interfaceGras,
     fontSize: TAILLES_POLICE.sousTitre,
+    lineHeight: 22,
   },
   secondaire: {
-    marginTop: 2,
+    marginTop: ESPACEMENTS.xxs,
     color: COULEURS.texteSecondaire,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
+    fontFamily: TYPOGRAPHIE.interface,
+    fontSize: TAILLES_POLICE.corps,
   },
-  titreSection: {
-    marginBottom: ESPACEMENTS.sm + ESPACEMENTS.xs,
-    color: COULEURS.texte,
-    fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: TAILLES_POLICE.bouton + 2,
+  margeTitre: {
+    marginBottom: ESPACEMENTS.ms,
   },
   description: {
     color: COULEURS.texteSecondaire,

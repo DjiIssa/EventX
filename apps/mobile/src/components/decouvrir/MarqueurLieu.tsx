@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Image, Platform, Text, View } from "react-native";
 import { Marker } from "react-native-maps";
 
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import type { GroupeLieu } from "@eventx/shared/utils/carte";
 import { formaterDateCarte } from "@eventx/shared/utils/format";
@@ -149,6 +149,9 @@ function Vignette({
       style={[
         styles.vignette,
         selectionne && styles.vignetteSelectionnee,
+        // Fond = couleur d'ambiance de l'affiche, visible pendant son
+        // chargement (avant : carrés blancs vides, refonte P0 du 2026-12-08)
+        { backgroundColor: evenement.couleurAmbiance },
         { left: place.gauche, top: place.haut, transform: [{ rotate: place.rotation }] },
       ]}
     >
@@ -183,7 +186,7 @@ const useStyles = creerStyles((COULEURS) => ({
     borderRadius: RAYON,
     borderWidth: BORDURE,
     borderColor: COULEURS.blanc,
-    backgroundColor: COULEURS.blanc,
+    backgroundColor: COULEURS.fondSombre1,
     overflow: "hidden",
     boxShadow: "0px 3px 8px rgba(0, 0, 0, 0.35)",
   },
@@ -201,14 +204,14 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   initiale: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.blanc,
   },
   titre: {
-    marginTop: 3,
+    marginTop: ESPACEMENTS.xs,
     textAlign: "center",
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 11,
+    fontSize: 11, // hors échelle : étiquette de carte, mesurée sur la référence
     lineHeight: LIGNE,
     color: COULEURS.texte,
     // Halo de la couleur du fond : lisible sur n'importe quelle partie de la carte
@@ -219,7 +222,7 @@ const useStyles = creerStyles((COULEURS) => ({
   detail: {
     textAlign: "center",
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 11,
+    fontSize: 11, // hors échelle : étiquette de carte
     lineHeight: LIGNE,
     color: COULEURS.texte,
     textShadowColor: COULEURS.fondSombre2,

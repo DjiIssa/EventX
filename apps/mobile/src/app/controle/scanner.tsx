@@ -186,7 +186,7 @@ function Action({
 const styles = StyleSheet.create({
   ecran: {
     flex: 1,
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
     padding: ESPACEMENTS.md,
   },
   camera: {
@@ -224,20 +224,20 @@ const styles = StyleSheet.create({
   },
   compteur: {
     flex: 1,
-    gap: 2,
-    padding: ESPACEMENTS.sm + ESPACEMENTS.xs,
-    borderRadius: RAYONS.champ - 4,
+    gap: ESPACEMENTS.xxs,
+    padding: ESPACEMENTS.ms,
+    borderRadius: RAYONS.moyen,
     backgroundColor: "#221B2E",
   },
   etiquetteCompteur: {
     color: COULEURS.texteSecondaire,
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 11,
+    fontSize: TAILLES_POLICE.label,
   },
   valeurCompteur: {
     color: COULEURS.blanc,
     fontFamily: TYPOGRAPHIE.techniqueGras,
-    fontSize: TAILLES_POLICE.titre - 6,
+    fontSize: TAILLES_POLICE.titreSection,
   },
   actions: {
     flexDirection: "row",
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   action: {
     flex: 1,
     height: 56,
-    borderRadius: RAYONS.carte - 4,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.bordureBoutonContour,
     alignItems: "center",

@@ -7,7 +7,7 @@ import { Drapeau } from "@/components/ui/Drapeau";
 import { FeuilleBas } from "@/components/ui/FeuilleBas";
 import { Icone } from "@/components/ui/Icone";
 import { RoueChoix, type OptionRoue } from "@/components/ui/RoueChoix";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { usePreferencesAcheteur } from "@/hooks/usePreferencesAcheteur";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import {
@@ -174,8 +174,8 @@ const useStyles = creerStyles((COULEURS) => ({
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
-    paddingVertical: 14,
+    gap: ESPACEMENTS.md,
+    paddingVertical: ESPACEMENTS.md,
   },
   presse: {
     opacity: 0.7,
@@ -183,7 +183,7 @@ const useStyles = creerStyles((COULEURS) => ({
   libelle: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 22,
+    fontSize: TAILLES_POLICE.titreSection,
     color: COULEURS.texte,
   },
   // Même largeur que le drapeau : les deux libellés restent alignés

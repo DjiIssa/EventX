@@ -30,7 +30,7 @@ export function BoutonVerre({ libelle, onPress, accessibilityHint }: Props) {
 const styles = StyleSheet.create({
   bouton: {
     height: 52,
-    borderRadius: RAYONS.bouton,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.32)",
     backgroundColor: "rgba(255, 255, 255, 0.10)",

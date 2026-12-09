@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { LogoEventX } from "@/components/ui/LogoEventX";
 import { Squelette } from "@/components/ui/Squelette";
-import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 
 /** Chargement : la forme de la page arrive avant les données (pas de page qui saute). */
@@ -46,17 +46,17 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   grandBloc: {
     height: 160,
-    borderRadius: 20,
+    borderRadius: RAYONS.carte,
   },
   ligneLongue: {
     height: 20,
     width: "80%",
-    borderRadius: 8,
+    borderRadius: RAYONS.petit,
   },
   ligneCourte: {
     height: 14,
     width: "50%",
-    borderRadius: 8,
+    borderRadius: RAYONS.pilule,
   },
   centre: {
     flex: 1,

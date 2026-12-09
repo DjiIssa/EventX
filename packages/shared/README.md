@@ -5,7 +5,7 @@ Code partagé entre les applications d'EventX (`apps/mobile`, et plus tard `apps
 | Dossier | Contenu | Import |
 |---|---|---|
 | `src/types/` | Interfaces : `auth`, `evenement`, `billetterie`, `billets`, `controle`, `recherche` | `@eventx/shared/types/evenement` |
-| `src/utils/` | Fonctions pures : `format` (dates, FCFA), `telephone`, `calendrier`, `localisation`, `evenement`, `carte`, `panier`, `recherche`, `correspondance`, `validation`, `codeBillet`, `messagesErreurAuth` | `@eventx/shared/utils/format` |
+| `src/utils/` | Fonctions pures : `format` (dates, FCFA), `telephone`, `calendrier`, `localisation`, `evenement`, `carte`, `panier`, `recherche`, `correspondance`, `validation`, `codeBillet`, `messagesErreurAuth`, `couleur` (mélange de teintes, refonte P2) | `@eventx/shared/utils/format` |
 | `src/hooks/` | Hooks React sans React Native : `useRequete`, `useValeurDifferee`, `useDecompte`, `useMinuteurReservation`, `useActionAchat` | `@eventx/shared/hooks/useRequete` |
 | `src/donnees/` | Données de référence : `pays` (250 pays, fichier généré) | `@eventx/shared/donnees/pays` |
 

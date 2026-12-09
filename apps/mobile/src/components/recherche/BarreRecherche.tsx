@@ -4,7 +4,7 @@ import Animated, { FadeIn, FadeOut, LinearTransition } from "react-native-reanim
 
 import { BoutonRetour } from "@/components/ui/BoutonRetour";
 import { Icone } from "@/components/ui/Icone";
-import { RAYONS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 
 interface Props {
@@ -101,16 +101,16 @@ const useStyles = creerStyles((COULEURS) => ({
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
+    gap: ESPACEMENTS.ms,
   },
   champ: {
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: ESPACEMENTS.ms,
     minHeight: 48,
-    paddingHorizontal: 14,
-    borderRadius: RAYONS.champ,
+    paddingHorizontal: ESPACEMENTS.md,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondChamp,
@@ -123,9 +123,9 @@ const useStyles = creerStyles((COULEURS) => ({
   saisie: {
     flex: 1,
     minWidth: 0,
-    paddingVertical: 12,
+    paddingVertical: ESPACEMENTS.ms,
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
     // Le contour du champ remplace l'anneau de focus du navigateur (voir ChampTexte)
     outlineStyle: "solid",
@@ -134,14 +134,14 @@ const useStyles = creerStyles((COULEURS) => ({
   effacer: {
     width: 20,
     height: 20,
-    borderRadius: 10,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: COULEURS.texteSecondaire,
   },
   annuler: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.violetClair,
   },
 }));

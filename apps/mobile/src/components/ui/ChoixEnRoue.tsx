@@ -2,7 +2,7 @@ import { Pressable, Text, View } from "react-native";
 
 import { Icone } from "@/components/ui/Icone";
 import { RoueChoix, type OptionRoue } from "@/components/ui/RoueChoix";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { vibrerSelection } from "@/lib/vibration";
 
@@ -60,13 +60,13 @@ export function ChoixEnRoue({ titre, options, valeur, onChange, ouvert, onBascul
 
 const useStyles = creerStyles((COULEURS) => ({
   bloc: {
-    gap: 8,
+    gap: ESPACEMENTS.sm,
   },
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    paddingVertical: 10,
+    gap: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.ms,
   },
   presse: {
     opacity: 0.7,
@@ -74,13 +74,13 @@ const useStyles = creerStyles((COULEURS) => ({
   titre: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   valeur: {
     flexShrink: 1,
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 13,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.violetClair,
   },
   chevronOuvert: {

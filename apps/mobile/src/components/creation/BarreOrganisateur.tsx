@@ -3,7 +3,8 @@ import { Text, View } from "react-native";
 
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { BoutonSecondaire } from "@/components/ui/BoutonSecondaire";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
+import { useFondAmbiance } from "@/hooks/useFondAmbiance";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { libelleStatut } from "@eventx/shared/utils/creation";
 import type { Evenement } from "@eventx/shared/types/evenement";
@@ -23,13 +24,14 @@ interface Props {
 export function BarreOrganisateur({ evenement, onInviter, onModifier }: Props) {
   const COULEURS = useCouleurs();
   const styles = useStyles();
+  const fond = useFondAmbiance(evenement.couleurAmbiance);
   const statut = libelleStatut(evenement);
   const enAttente = evenement.creation?.statut === "en_attente";
 
   return (
-    <View style={styles.barre}>
+    <View style={[styles.barre, { backgroundColor: fond }]}>
       <LinearGradient
-        colors={[`${COULEURS.fondSombre2}00`, COULEURS.fondSombre2]}
+        colors={[`${fond}00`, fond]}
         style={styles.fondu}
         pointerEvents="none"
       />
@@ -62,9 +64,9 @@ const useStyles = creerStyles((COULEURS) => ({
     height: 28,
   },
   barre: {
-    gap: ESPACEMENTS.sm + 2,
+    gap: ESPACEMENTS.ms,
     paddingHorizontal: ESPACEMENTS.md,
-    paddingTop: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    paddingTop: ESPACEMENTS.ms,
     paddingBottom: ESPACEMENTS.md,
     borderTopWidth: 1,
     borderTopColor: COULEURS.separateur,
@@ -73,17 +75,17 @@ const useStyles = creerStyles((COULEURS) => ({
   statut: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: ESPACEMENTS.sm,
   },
   point: {
     width: 8,
     height: 8,
-    borderRadius: 4,
+    borderRadius: RAYONS.pilule,
   },
   texteStatut: {
     flex: 1,
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   ligne: {

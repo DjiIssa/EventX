@@ -4,7 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { FeuilleBas } from "@/components/ui/FeuilleBas";
 import { Icone } from "@/components/ui/Icone";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import type { Visibilite } from "@eventx/shared/types/evenement";
 
@@ -117,9 +117,9 @@ const useStyles = creerStyles((COULEURS) => ({
   option: {
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: 14,
-    padding: 16,
-    borderRadius: 18,
+    gap: ESPACEMENTS.md,
+    padding: ESPACEMENTS.md,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondChamp,
@@ -134,7 +134,7 @@ const useStyles = creerStyles((COULEURS) => ({
     width: 22,
     height: 22,
     marginTop: 1,
-    borderRadius: 11,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1.5,
     borderColor: COULEURS.bordureChamp,
     alignItems: "center",
@@ -142,21 +142,21 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   rondChoisi: {
     borderColor: COULEURS.violetVif,
-    backgroundColor: COULEURS.violetClair,
+    backgroundColor: COULEURS.accent,
   },
   textes: {
     flex: 1,
-    gap: 4,
+    gap: ESPACEMENTS.xs,
   },
   titre: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   texte: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: TAILLES_POLICE.corps,
+    lineHeight: 19,
     color: COULEURS.texteSecondaire,
   },
 }));

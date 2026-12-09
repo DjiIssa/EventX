@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, type ReactNode } from "react";
@@ -18,13 +17,7 @@ import { ThemeSombreForce } from "@/components/theme/ThemeSombreForce";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { BoutonVerre } from "@/components/ui/BoutonVerre";
 import { LogoReflet } from "@/components/ui/LogoReflet";
-import {
-  DEGRADE_ACCENT,
-  ESPACEMENTS,
-  LARGEUR_MAX_CONTENU,
-  TAILLES_POLICE,
-  TYPOGRAPHIE,
-} from "@/constants/theme";
+import { ESPACEMENTS, LARGEUR_MAX_CONTENU, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useOuvertureTerminee } from "@/hooks/useOuvertureTerminee";
 import { creerStyles } from "@/hooks/useTheme";
 import { marquerBienvenueVue } from "@/services/premierLancement";
@@ -103,10 +96,7 @@ function Contenu() {
 
         <View>
           <Entree rang={1}>
-            <LinearGradient
-              colors={DEGRADE_ACCENT}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
+            <View
               style={styles.filet}
             />
             <Text
@@ -203,14 +193,15 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   nomMarque: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 18,
+    fontSize: TAILLES_POLICE.titreCarte,
     letterSpacing: -0.3,
     color: COULEURS.blanc,
   },
   filet: {
+    backgroundColor: COULEURS.accent,
     width: 28,
     height: 4,
-    borderRadius: 2,
+    borderRadius: RAYONS.pilule,
     marginBottom: ESPACEMENTS.md,
   },
   titre: {
@@ -222,12 +213,12 @@ const useStyles = creerStyles((COULEURS) => ({
     marginTop: ESPACEMENTS.md,
     fontFamily: TYPOGRAPHIE.interface,
     fontSize: TAILLES_POLICE.sousTitre,
-    lineHeight: 22,
+    lineHeight: 23,
     color: COULEURS.texteSecondaire,
   },
   actions: {
     marginTop: ESPACEMENTS.xl,
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
   },
   lienEmail: {
     minHeight: 44,

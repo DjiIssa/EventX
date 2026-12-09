@@ -6,7 +6,9 @@ import { useReducedMotion } from "react-native-reanimated";
 import { BoutonCarte } from "@/components/decouvrir/BoutonCarte";
 import { MarqueurLieu } from "@/components/decouvrir/MarqueurLieu";
 import { STYLE_CARTE_SOMBRE } from "@/components/decouvrir/styleCarteSombre";
-import { useCouleurs, useNomTheme } from "@/hooks/useTheme";
+import { VoileCarte } from "@/components/ui/VoileCarte";
+import { GLOBE_DECOUVRIR_ACTIF } from "@/constants/fonctionnalites";
+import { useNomTheme } from "@/hooks/useTheme";
 import {
   doitAfficherGlobe,
   ECART_VILLE,
@@ -24,7 +26,8 @@ export const CARTE_DISPONIBLE = true;
 // Le globe n'existe que sur Apple Maps, avec les types de carte « flyover »
 // (react-native-maps n'expose pas le relief réaliste du plan standard).
 // Google Maps (Android) reste plat : la carte s'y incline seulement.
-const GLOBE_POSSIBLE = Platform.OS === "ios";
+// Globe et plongée commandés par GLOBE_DECOUVRIR_ACTIF (coupés en P0, remis le 2026-12-08).
+const GLOBE_POSSIBLE = GLOBE_DECOUVRIR_ACTIF && Platform.OS === "ios";
 // Plongée d'arrivée : la carte s'ouvre sur le monde puis descend sur la ville
 const ALTITUDE_GLOBE = 20_000_000; // mètres (Apple Maps)
 const ZOOM_MONDE = 1.5; // niveau de zoom (Google Maps)
@@ -43,9 +46,11 @@ interface Props {
 /**
  * Carte plein écran de Découvrir (react-native-maps : Apple Maps sur iOS,
  * Google Maps sur Android), d'après la référence Luma (context/design/carte.mp4).
- * - Elle s'ouvre sur le globe et plonge vers la ville choisie (fondu direct
- *   si « réduire les animations »). Sur iOS, dézoomer loin rend le globe
- *   (imagerie satellite) ; en zoomant, le plan revient.
+ * - Avec GLOBE_DECOUVRIR_ACTIF (actif ; coupé en P0 puis remis le
+ *   2026-12-08) : ouverture sur le globe puis
+ *   plongée vers la ville (fondu direct si « réduire les animations »), et
+ *   sur iOS, dézoomer loin rend le globe (imagerie satellite). Sans lui :
+ *   ouverture directe sur la ville, en plan.
  * - Les lieux trop proches à l'écran se réunissent en un marqueur
  *   « +n de plus » ; le toucher zoome pour les séparer. Toucher un lieu seul
  *   ouvre son aperçu.
@@ -62,7 +67,6 @@ export function CarteDecouverte({
   onSelection,
   basCommandes,
 }: Props) {
-  const COULEURS = useCouleurs();
   const sombre = useNomTheme() === "sombre";
   const ecran = useWindowDimensions();
   const reduireAnimations = useReducedMotion();
@@ -79,7 +83,9 @@ export function CarteDecouverte({
   });
 
   // Décidés une fois, à l'ouverture de la carte
-  const [plongee] = useState(!reduireAnimations);
+  const [plongee] = useState(GLOBE_DECOUVRIR_ACTIF && !reduireAnimations);
+  // Faux tant que la carte n'a pas fini de charger (voile par-dessus)
+  const [prete, setPrete] = useState(false);
   const [vue, setVue] = useState<Region>(() =>
     plongee
       ? regionMonde({ latitude: regionCible.latitude, longitude: regionCible.longitude })
@@ -109,6 +115,7 @@ export function CarteDecouverte({
     [],
   );
   function surCartePrete() {
+    setPrete(true);
     if (!plongee || plongeeLancee.current) return;
     plongeeLancee.current = true;
     minuteriePlongee.current = setTimeout(() => {
@@ -205,9 +212,6 @@ export function CarteDecouverte({
         }
         userInterfaceStyle={sombre ? "dark" : "light"}
         customMapStyle={Platform.OS === "android" && sombre ? STYLE_CARTE_SOMBRE : undefined}
-        loadingEnabled
-        loadingBackgroundColor={COULEURS.fondSombre2}
-        loadingIndicatorColor={COULEURS.violetClair}
         rotateEnabled
         pitchEnabled
         toolbarEnabled={false}
@@ -230,6 +234,8 @@ export function CarteDecouverte({
           );
         })}
       </MapView>
+
+      <VoileCarte pret={prete} />
 
       {/* Caché sous l'aperçu d'un lieu, qui occupe le même coin */}
       {selection === null && (

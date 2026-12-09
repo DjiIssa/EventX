@@ -1,7 +1,7 @@
 import { ScrollView, Text, View } from "react-native";
 
 import { PuceAction } from "@/components/recherche/Puces";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import { LONGUEUR_MINIMALE_RECHERCHE, RACCOURCIS } from "@eventx/shared/utils/recherche";
 import type { FiltresRecherche } from "@eventx/shared/types/recherche";
@@ -47,23 +47,23 @@ export function Raccourcis({ saisieCommencee, onChoisir }: Props) {
 const useStyles = creerStyles((COULEURS) => ({
   contenu: {
     gap: ESPACEMENTS.lg,
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
     paddingTop: ESPACEMENTS.lg,
     paddingBottom: ESPACEMENTS.xxl,
   },
   aide: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     lineHeight: 20,
     color: COULEURS.texteSecondaire,
   },
   groupe: {
-    gap: 12,
+    gap: ESPACEMENTS.ms,
   },
   titre: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 10,
-    letterSpacing: 2,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.5,
     color: COULEURS.texteSecondaire,
   },
   puces: {

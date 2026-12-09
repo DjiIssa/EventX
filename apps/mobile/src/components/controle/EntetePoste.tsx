@@ -48,12 +48,12 @@ const styles = StyleSheet.create({
   entete: {
     flexDirection: "row",
     alignItems: "center",
-    gap: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    gap: ESPACEMENTS.ms,
   },
   porte: {
     width: 52,
     height: 52,
-    borderRadius: RAYONS.champ - 4,
+    borderRadius: RAYONS.moyen,
     backgroundColor: COULEURS.blanc,
     alignItems: "center",
     justifyContent: "center",
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   lettre: {
     color: COULEURS_VERDICT.encre,
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 30,
+    fontSize: TAILLES_POLICE.titre,
   },
   textes: {
     flex: 1,
@@ -77,9 +77,9 @@ const styles = StyleSheet.create({
     fontSize: TAILLES_POLICE.label,
   },
   badge: {
-    paddingHorizontal: ESPACEMENTS.sm + 2,
-    paddingVertical: 4,
-    borderRadius: RAYONS.bouton,
+    paddingHorizontal: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.xs,
+    borderRadius: RAYONS.pilule,
   },
   badgeEnLigne: {
     backgroundColor: "rgba(74, 222, 128, 0.22)",
@@ -93,6 +93,6 @@ const styles = StyleSheet.create({
   texteBadge: {
     color: COULEURS.blanc,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 11,
+    fontSize: TAILLES_POLICE.label,
   },
 });

@@ -5,7 +5,7 @@ import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { ChampTexte } from "@/components/ui/ChampTexte";
 import { FeuilleBas } from "@/components/ui/FeuilleBas";
 import { Icone } from "@/components/ui/Icone";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { usePreferencesAcheteur } from "@/hooks/usePreferencesAcheteur";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { lieuxConnus } from "@/services/creationEvenements";
@@ -189,8 +189,8 @@ const useStyles = creerStyles((COULEURS) => ({
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    paddingVertical: 10,
+    gap: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.ms,
   },
   presse: {
     opacity: 0.7,
@@ -198,33 +198,33 @@ const useStyles = creerStyles((COULEURS) => ({
   pastilleIcone: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: COULEURS.fondChamp,
   },
   textes: {
     flex: 1,
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   nomLieu: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   adresse: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   aide: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   lien: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
     textDecorationLine: "underline",
   },

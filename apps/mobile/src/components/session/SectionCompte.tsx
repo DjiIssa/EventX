@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Alert, Platform, Pressable, Text, View } from "react-native";
 
-import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useSession } from "@/hooks/useSession";
 import { creerStyles } from "@/hooks/useTheme";
+import { TitreSection } from "@/components/ui/TitreSection";
 
 /**
  * Section « Compte » des réglages de Profil (2026-12-08) : la déconnexion,
@@ -42,7 +43,7 @@ export function SectionCompte() {
 
   return (
     <View style={styles.section}>
-      <Text style={styles.titreSection}>Compte</Text>
+      <TitreSection>Compte</TitreSection>
       <Pressable
         onPress={confirmer}
         disabled={sortieEnCours}
@@ -62,16 +63,11 @@ const useStyles = creerStyles((COULEURS) => ({
   section: {
     gap: ESPACEMENTS.sm,
   },
-  titreSection: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 18,
-    color: COULEURS.texte,
-  },
   ligne: {
     minHeight: 52,
     justifyContent: "center",
     paddingHorizontal: ESPACEMENTS.md,
-    borderRadius: 16,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondCarte,

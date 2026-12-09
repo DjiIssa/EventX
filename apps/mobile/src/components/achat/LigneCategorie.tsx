@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from "react-native";
 
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import { formaterMontant } from "@eventx/shared/utils/format";
 import type { CategorieBillet } from "@eventx/shared/types/billetterie";
@@ -25,7 +25,8 @@ export function LigneCategorie({ categorie, choisie, onChoisir }: Props) {
   const styles = useStyles();
   const epuisee = categorie.placesRestantes <= 0;
   const rare = !epuisee && categorie.placesRestantes < SEUIL_RARETE;
-  const prix = `${formaterMontant(categorie.prix)} F`;
+  // « FCFA » comme partout ailleurs (barre d'achat, paiement, recherche)
+  const prix = `${formaterMontant(categorie.prix)} FCFA`;
 
   return (
     <Pressable
@@ -69,10 +70,10 @@ const useStyles = creerStyles((COULEURS) => ({
   ligne: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 14,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    borderRadius: 16,
+    gap: ESPACEMENTS.md,
+    paddingHorizontal: ESPACEMENTS.md,
+    paddingVertical: ESPACEMENTS.md,
+    borderRadius: RAYONS.moyen,
     borderWidth: 1.5,
     borderColor: COULEURS.separateur,
   },
@@ -88,7 +89,7 @@ const useStyles = creerStyles((COULEURS) => ({
   rond: {
     width: 22,
     height: 22,
-    borderRadius: 11,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1.5,
     borderColor: COULEURS.bordureChamp,
     alignItems: "center",
@@ -100,31 +101,32 @@ const useStyles = creerStyles((COULEURS) => ({
   point: {
     width: 12,
     height: 12,
-    borderRadius: 6,
-    backgroundColor: COULEURS.violetVif,
+    borderRadius: RAYONS.pilule,
+    backgroundColor: COULEURS.accent,
   },
   textes: {
     flex: 1,
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   nom: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   detail: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   rare: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.ambre,
   },
   prix: {
-    fontFamily: TYPOGRAPHIE.techniqueGras,
-    fontSize: 15,
+    fontFamily: TYPOGRAPHIE.interfaceGras,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
+    fontVariant: ["tabular-nums"],
   },
 }));

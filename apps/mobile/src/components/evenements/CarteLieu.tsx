@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker, type Details, type Region } from "react-native-maps";
 
+import { VoileCarte } from "@/components/ui/VoileCarte";
 import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs, useNomTheme } from "@/hooks/useTheme";
 import type { Coordonnees } from "@eventx/shared/types/evenement";
@@ -26,6 +27,8 @@ export function CarteLieu({ coordonnees, nomLieu }: Props) {
   const nomTheme = useNomTheme();
   const refCarte = useRef<MapView>(null);
   const [deplacee, setDeplacee] = useState(false);
+  // Faux tant que la carte n'a pas fini de charger (voile par-dessus)
+  const [prete, setPrete] = useState(false);
 
   const regionLieu: Region = {
     ...coordonnees,
@@ -50,9 +53,7 @@ export function CarteLieu({ coordonnees, nomLieu }: Props) {
         style={StyleSheet.absoluteFill}
         initialRegion={regionLieu}
         userInterfaceStyle={nomTheme === "clair" ? "light" : "dark"}
-        loadingEnabled
-        loadingBackgroundColor={COULEURS.fondChamp}
-        loadingIndicatorColor={COULEURS.violetClair}
+        onMapReady={() => setPrete(true)}
         rotateEnabled={false}
         pitchEnabled={false}
         toolbarEnabled={false}
@@ -66,6 +67,10 @@ export function CarteLieu({ coordonnees, nomLieu }: Props) {
           accessibilityLabel={nomLieu}
         />
       </MapView>
+
+      {/* Remplace l'indicateur de chargement natif (rectangle blanc en
+          thème sombre sur iOS) */}
+      <VoileCarte pret={prete} />
 
       {deplacee && (
         <Pressable
@@ -91,9 +96,9 @@ const useStyles = creerStyles((COULEURS) => ({
     position: "absolute",
     top: ESPACEMENTS.sm,
     right: ESPACEMENTS.sm,
-    paddingHorizontal: ESPACEMENTS.sm + ESPACEMENTS.xs,
-    paddingVertical: 6,
-    borderRadius: RAYONS.bouton,
+    paddingHorizontal: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.sm,
+    borderRadius: RAYONS.pilule,
     backgroundColor: "rgba(8, 6, 12, 0.8)",
   },
   presse: {

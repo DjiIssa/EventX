@@ -7,12 +7,7 @@ import { BilletPapier } from "@/components/billets/BilletPapier";
 import { BoutonRetour } from "@/components/ui/BoutonRetour";
 import { EcranIntrouvable } from "@/components/ui/EcranIntrouvable";
 import { EtatChargement, EtatErreur } from "@/components/ui/EtatRequete";
-import {
-  ESPACEMENTS,
-  LARGEUR_MAX_CONTENU,
-  TAILLES_POLICE,
-  TYPOGRAPHIE,
-} from "@/constants/theme";
+import { ESPACEMENTS, LARGEUR_MAX_CONTENU, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useGroupeBillets } from "@/hooks/useMesBillets";
 import { useLuminositeMax } from "@/hooks/useLuminositeMax";
 import { creerStyles } from "@/hooks/useTheme";
@@ -148,7 +143,7 @@ const useStyles = creerStyles((COULEURS) => ({
   point: {
     width: 8,
     height: 8,
-    borderRadius: 4,
+    borderRadius: RAYONS.pilule,
     backgroundColor: COULEURS.bordureChamp,
   },
   pointActif: {

@@ -67,7 +67,7 @@ const useStyles = creerStyles((COULEURS) => ({
     alignItems: "center",
     gap: ESPACEMENTS.md,
     paddingHorizontal: ESPACEMENTS.md,
-    paddingVertical: ESPACEMENTS.sm + ESPACEMENTS.xs,
+    paddingVertical: ESPACEMENTS.ms,
   },
   piedSousCarte: {
     borderTopWidth: 1,
@@ -85,7 +85,7 @@ const useStyles = creerStyles((COULEURS) => ({
     fontSize: TAILLES_POLICE.corps,
   },
   indice: {
-    marginTop: 2,
+    marginTop: ESPACEMENTS.xxs,
     color: COULEURS.texteSecondaire,
     fontFamily: TYPOGRAPHIE.interface,
     fontSize: TAILLES_POLICE.label,

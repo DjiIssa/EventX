@@ -1,10 +1,9 @@
-import { router } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
 
 import { LigneEvenement } from "@/components/evenements/LigneEvenement";
 import { Icone } from "@/components/ui/Icone";
-import { LARGEUR_MAX_CONTENU, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, LARGEUR_MAX_CONTENU, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import type { GroupeLieu } from "@eventx/shared/utils/carte";
 import { estComplet, estPresqueComplet } from "@eventx/shared/utils/evenement";
@@ -67,9 +66,6 @@ export function ApercuLieu({ groupe, bas, onFermer }: Props) {
             evenement={evenement}
             signal={signalDe(evenement)}
             quand={`${formaterDateCourte(evenement.dateDebut)} · ${formaterHeure(evenement.dateDebut)}`}
-            onPress={() =>
-              router.push({ pathname: "/evenements/[id]", params: { id: evenement.id } })
-            }
           />
         ))}
       </ScrollView>
@@ -84,9 +80,9 @@ const useStyles = creerStyles((COULEURS) => ({
     right: 16,
     maxWidth: LARGEUR_MAX_CONTENU - 32,
     alignSelf: "center",
-    paddingTop: 14,
-    paddingHorizontal: 16,
-    borderRadius: 26,
+    paddingTop: ESPACEMENTS.md,
+    paddingHorizontal: ESPACEMENTS.md,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: COULEURS.bordureBoutonContour,
     backgroundColor: COULEURS.fondCarte,
@@ -95,27 +91,27 @@ const useStyles = creerStyles((COULEURS) => ({
   enTete: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    marginBottom: 12,
+    gap: ESPACEMENTS.ms,
+    marginBottom: ESPACEMENTS.ms,
   },
   titres: {
     flex: 1,
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   lieu: {
     fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 17,
+    fontSize: TAILLES_POLICE.titreCarte,
     color: COULEURS.texte,
   },
   sousTitre: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   fermer: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: RAYONS.pilule,
     backgroundColor: COULEURS.fondChamp,
     alignItems: "center",
     justifyContent: "center",
@@ -125,7 +121,7 @@ const useStyles = creerStyles((COULEURS) => ({
     maxHeight: 250,
   },
   contenuListe: {
-    gap: 14,
-    paddingBottom: 14,
+    gap: ESPACEMENTS.md,
+    paddingBottom: ESPACEMENTS.md,
   },
 }));

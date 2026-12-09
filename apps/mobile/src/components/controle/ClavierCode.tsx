@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { COULEURS, ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { COULEURS, ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { CHIFFRES_CODE, LETTRES_CODE } from "@eventx/shared/utils/codeBillet";
 
 interface Props {
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     flexBasis: "31%",
     flexGrow: 1,
     height: HAUTEUR_TOUCHE,
-    borderRadius: 14,
+    borderRadius: RAYONS.moyen,
     backgroundColor: "#2B2438",
     alignItems: "center",
     justifyContent: "center",
@@ -97,10 +97,10 @@ const styles = StyleSheet.create({
   texte: {
     color: COULEURS.blanc,
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 22,
+    fontSize: TAILLES_POLICE.titreSection,
   },
   textePetit: {
-    fontSize: 16,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texteSecondaire,
   },
 });

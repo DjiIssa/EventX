@@ -160,7 +160,7 @@ const useStyles = creerStyles((COULEURS) => ({
     color: COULEURS.texteSecondaire,
   },
   numero: {
-    fontFamily: TYPOGRAPHIE.techniqueGras,
+    fontFamily: TYPOGRAPHIE.interfaceGras,
     color: COULEURS.texte,
   },
   cases: {
@@ -192,7 +192,8 @@ const useStyles = creerStyles((COULEURS) => ({
     minHeight: 44,
   },
   decompte: {
-    fontFamily: TYPOGRAPHIE.technique,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
     color: COULEURS.texte,
+    fontVariant: ["tabular-nums"],
   },
 }));

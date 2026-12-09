@@ -11,6 +11,7 @@ import { Icone } from "@/components/ui/Icone";
 import { usePreferencesAcheteur } from "@/hooks/usePreferencesAcheteur";
 import { useCouleurs } from "@/hooks/useTheme";
 import { vibrerLeger } from "@/lib/vibration";
+import { RAYONS } from "@/constants/theme";
 
 interface Props {
   evenementId: string;
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
   bouton: {
     width: 38,
     height: 38,
-    borderRadius: 19,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "rgba(8, 6, 12, 0.6)",

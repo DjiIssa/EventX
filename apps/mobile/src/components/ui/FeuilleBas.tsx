@@ -23,11 +23,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { Icone } from "@/components/ui/Icone";
-import {
-  ESPACEMENTS,
-  LARGEUR_MAX_CONTENU,
-  TYPOGRAPHIE,
-} from "@/constants/theme";
+import { ESPACEMENTS, LARGEUR_MAX_CONTENU, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 
 // Glissé vers le bas au-delà duquel (ou à cette vitesse) la feuille se ferme
@@ -169,26 +165,27 @@ const useStyles = creerStyles((COULEURS) => ({
     width: "100%",
     maxWidth: LARGEUR_MAX_CONTENU,
     alignSelf: "center",
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    borderTopLeftRadius: RAYONS.carte,
+    borderTopRightRadius: RAYONS.carte,
     borderWidth: 1,
     borderBottomWidth: 0,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondCarte,
-    boxShadow: "0px -12px 40px rgba(0, 0, 0, 0.5)",
+    // Ombre du thème : franche en sombre, légère en clair (refonte P1)
+    boxShadow: `0px -12px 40px ${COULEURS.ombreBarre}`,
   },
   rogner: {
     overflow: "hidden",
   },
   zoneGlisse: {
-    paddingTop: 10,
-    paddingHorizontal: 20,
+    paddingTop: ESPACEMENTS.ms,
+    paddingHorizontal: ESPACEMENTS.ml,
   },
   poignee: {
     alignSelf: "center",
     width: 40,
     height: 4,
-    borderRadius: 2,
+    borderRadius: RAYONS.pilule,
     backgroundColor: COULEURS.bordureChamp,
   },
   enTete: {
@@ -201,14 +198,14 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   titre: {
     flex: 1,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 20,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titreSection,
     color: COULEURS.texte,
   },
   fermer: {
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: COULEURS.separateur,
@@ -220,14 +217,14 @@ const useStyles = creerStyles((COULEURS) => ({
     flexGrow: 0,
   },
   contenuCorps: {
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
     paddingBottom: ESPACEMENTS.md,
   },
   pied: {
     flexDirection: "row",
     alignItems: "center",
     gap: ESPACEMENTS.md,
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
     paddingTop: ESPACEMENTS.md,
     borderTopWidth: 1,
     borderTopColor: COULEURS.separateur,

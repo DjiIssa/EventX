@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 
 import { AfficheEvenement } from "@/components/evenements/AfficheEvenement";
 import { Icone } from "@/components/ui/Icone";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import type { Evenement } from "@eventx/shared/types/evenement";
 
@@ -82,20 +82,20 @@ const useStyles = creerStyles((COULEURS) => ({
     alignSelf: "center",
     width: TAILLE,
     height: TAILLE,
-    borderRadius: 24,
+    borderRadius: RAYONS.carte,
     boxShadow: COULEURS.ombreCarte,
   },
   affiche: {
     flex: 1,
-    borderRadius: 24,
+    borderRadius: RAYONS.carte,
   },
   titre: {
     position: "absolute",
     left: 16,
     right: 16,
     bottom: 60,
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 22,
+    fontFamily: TYPOGRAPHIE.titresNoir,
+    fontSize: TAILLES_POLICE.titreSection,
     lineHeight: 24,
     letterSpacing: -0.4,
     color: COULEURS.blanc,
@@ -105,13 +105,13 @@ const useStyles = creerStyles((COULEURS) => ({
     right: 10,
     bottom: 10,
     flexDirection: "row",
-    gap: 8,
+    gap: ESPACEMENTS.sm,
   },
   // Toujours sombre : posé sur l'affiche, quel que soit le thème
   bouton: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "rgba(8, 6, 12, 0.55)",

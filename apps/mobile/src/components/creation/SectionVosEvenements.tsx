@@ -1,9 +1,9 @@
-import { router } from "expo-router";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { LigneEvenement, type SignalLigne } from "@/components/evenements/LigneEvenement";
-import { TYPOGRAPHIE, type Couleurs } from "@/constants/theme";
+import { TitreSection } from "@/components/ui/TitreSection";
+import { ESPACEMENTS, type Couleurs } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { formaterDateCourte, formaterHeure } from "@eventx/shared/utils/format";
 import type { Evenement } from "@eventx/shared/types/evenement";
@@ -36,9 +36,7 @@ export function SectionVosEvenements({ evenements }: Props) {
 
   return (
     <Animated.View entering={FadeInDown.duration(450)} style={styles.section}>
-      <Text style={styles.titre} accessibilityRole="header">
-        Vos événements
-      </Text>
+      <TitreSection>Tes événements</TitreSection>
       <View style={styles.lignes}>
         {evenements.map((evenement) => (
           <LigneEvenement
@@ -47,9 +45,6 @@ export function SectionVosEvenements({ evenements }: Props) {
             etiquette="Organisateur"
             quand={`${formaterDateCourte(evenement.dateDebut)} · ${formaterHeure(evenement.dateDebut)}`}
             signal={signalStatut(evenement, COULEURS)}
-            onPress={() =>
-              router.push({ pathname: "/evenements/[id]", params: { id: evenement.id } })
-            }
           />
         ))}
       </View>
@@ -59,14 +54,9 @@ export function SectionVosEvenements({ evenements }: Props) {
 
 const useStyles = creerStyles((COULEURS) => ({
   section: {
-    gap: 12,
-  },
-  titre: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 18,
-    color: COULEURS.texte,
+    gap: ESPACEMENTS.ms,
   },
   lignes: {
-    gap: 16,
+    gap: ESPACEMENTS.md,
   },
 }));

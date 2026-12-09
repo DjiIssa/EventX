@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { Icone, type NomIcone } from "@/components/ui/Icone";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 
 interface Props {
@@ -83,19 +83,19 @@ const useStyles = creerStyles((COULEURS) => ({
     minHeight: 54,
     flexDirection: "row",
     alignItems: "center",
-    gap: 12,
-    paddingVertical: 10,
+    gap: ESPACEMENTS.ms,
+    paddingVertical: ESPACEMENTS.ms,
   },
   presse: {
     opacity: 0.7,
   },
   textes: {
     flex: 1,
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   libelle: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
   libelleEnAttente: {
@@ -106,13 +106,13 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   sousTexte: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   valeur: {
     flexShrink: 1,
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.texte,
   },
 }));

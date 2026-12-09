@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { Icone } from "@/components/ui/Icone";
-import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useSession } from "@/hooks/useSession";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { masquerNumero } from "@eventx/shared/utils/telephone";
@@ -80,7 +80,7 @@ const useStyles = creerStyles((COULEURS) => ({
   carte: {
     gap: ESPACEMENTS.md,
     padding: ESPACEMENTS.md,
-    borderRadius: 20,
+    borderRadius: RAYONS.carte,
     borderWidth: 1,
     borderColor: COULEURS.separateur,
     backgroundColor: COULEURS.fondCarte,
@@ -94,14 +94,14 @@ const useStyles = creerStyles((COULEURS) => ({
   pastille: {
     width: 48,
     height: 48,
-    borderRadius: 24,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: COULEURS.bulleOnglet,
   },
   remplir: {
     flex: 1,
-    gap: 2,
+    gap: ESPACEMENTS.xxs,
   },
   titre: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
@@ -115,8 +115,9 @@ const useStyles = creerStyles((COULEURS) => ({
     color: COULEURS.texteSecondaire,
   },
   technique: {
-    fontFamily: TYPOGRAPHIE.technique,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
     fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
+    fontVariant: ["tabular-nums"],
   },
 }));

@@ -15,7 +15,7 @@ import Animated, {
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { BoutonSecondaire } from "@/components/ui/BoutonSecondaire";
 import { Icone } from "@/components/ui/Icone";
-import { ESPACEMENTS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { formaterDateLongue, formaterHeure } from "@eventx/shared/utils/format";
 import type { Evenement } from "@eventx/shared/types/evenement";
@@ -59,7 +59,7 @@ export function SuccesCreation({ evenement, modification, onVoir, onInviter }: P
     ? {
         titre: "En attente de vérification",
         texte:
-          "Il apparaîtra dans l'Accueil, Découvrir et la Recherche une fois vérifié par l'équipe EventX. En attendant, tu le retrouves dans « Vos événements ».",
+          "Il apparaîtra dans l'Accueil et Découvrir une fois vérifié par l'équipe EventX. En attendant, tu le retrouves dans « Tes événements ».",
       }
     : creation?.visibilite === "prive"
       ? {
@@ -68,7 +68,8 @@ export function SuccesCreation({ evenement, modification, onVoir, onInviter }: P
         }
       : {
           titre: "En ligne",
-          texte: "Il est visible dans l'Accueil, Découvrir et la Recherche.",
+          // La Recherche ne lit pas les événements créés (services/recherche.ts)
+          texte: "Il est visible dans l'Accueil et Découvrir.",
         };
   const couleursEclats = [COULEURS.violetClair, COULEURS.violetVif, COULEURS.ambre, COULEURS.vert];
 
@@ -188,43 +189,43 @@ const useStyles = creerStyles((COULEURS) => ({
     position: "absolute",
     width: 8,
     height: 8,
-    borderRadius: 4,
+    borderRadius: RAYONS.pilule,
   },
   textes: {
     alignItems: "center",
-    gap: 6,
+    gap: ESPACEMENTS.sm,
   },
   surtitre: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   titre: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 26,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titre,
     textAlign: "center",
     color: COULEURS.texte,
   },
   infos: {
-    marginTop: 6,
-    gap: 6,
+    marginTop: ESPACEMENTS.sm,
+    gap: ESPACEMENTS.sm,
     alignItems: "center",
   },
   info: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    gap: ESPACEMENTS.sm,
   },
   texteInfo: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texteSecondaire,
   },
   statut: {
     alignSelf: "stretch",
-    gap: 4,
-    padding: 16,
-    borderRadius: 18,
+    gap: ESPACEMENTS.xs,
+    padding: ESPACEMENTS.md,
+    borderRadius: RAYONS.carte,
     backgroundColor: COULEURS.fondChamp,
   },
   statutAttente: {
@@ -232,7 +233,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   titreStatut: {
     fontFamily: TYPOGRAPHIE.interfaceGras,
-    fontSize: 15,
+    fontSize: TAILLES_POLICE.sousTitre,
     color: COULEURS.vert,
   },
   titreStatutAttente: {
@@ -240,7 +241,7 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   texteStatut: {
     fontFamily: TYPOGRAPHIE.interface,
-    fontSize: 14,
+    fontSize: TAILLES_POLICE.corps,
     lineHeight: 20,
     color: COULEURS.texte,
   },

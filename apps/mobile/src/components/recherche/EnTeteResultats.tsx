@@ -2,7 +2,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { PuceRetirable } from "@/components/recherche/Puces";
 import { Icone } from "@/components/ui/Icone";
-import { ESPACEMENTS, RAYONS, TYPOGRAPHIE } from "@/constants/theme";
+import { ESPACEMENTS, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles, useCouleurs } from "@/hooks/useTheme";
 import { filtresActifs, libelleNombreEvenements, titreResultats } from "@eventx/shared/utils/recherche";
 import type { CriteresRecherche, FiltresRecherche } from "@eventx/shared/types/recherche";
@@ -80,37 +80,37 @@ const useStyles = creerStyles((COULEURS) => ({
     paddingBottom: ESPACEMENTS.md,
   },
   titres: {
-    gap: 6,
+    gap: ESPACEMENTS.sm,
   },
   titre: {
-    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
-    fontSize: 24,
-    lineHeight: 30,
+    fontFamily: TYPOGRAPHIE.titres,
+    fontSize: TAILLES_POLICE.titre,
+    lineHeight: 35,
     letterSpacing: -0.3,
     color: COULEURS.texte,
   },
   compte: {
-    fontFamily: TYPOGRAPHIE.technique,
-    fontSize: 11,
-    letterSpacing: 1.5,
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    fontSize: TAILLES_POLICE.label,
+    letterSpacing: 0.5,
     color: COULEURS.texteSecondaire,
   },
   // Les pastilles défilent jusqu'aux bords de l'écran
   defilement: {
-    marginHorizontal: -20,
+    marginHorizontal: -ESPACEMENTS.ml,
   },
   puces: {
     gap: ESPACEMENTS.sm,
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
   },
   boutonFiltres: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: ESPACEMENTS.sm,
     minHeight: 38,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
-    borderRadius: RAYONS.bouton,
+    paddingVertical: ESPACEMENTS.sm,
+    paddingHorizontal: ESPACEMENTS.md,
+    borderRadius: RAYONS.pilule,
     borderWidth: 1,
     borderColor: COULEURS.bordureChamp,
     backgroundColor: COULEURS.fondChamp,
@@ -123,21 +123,22 @@ const useStyles = creerStyles((COULEURS) => ({
   },
   libelleFiltres: {
     fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-    fontSize: 13,
+    fontSize: TAILLES_POLICE.corps,
     color: COULEURS.texte,
   },
   badge: {
     minWidth: 20,
     height: 20,
-    paddingHorizontal: 5,
-    borderRadius: 10,
+    paddingHorizontal: ESPACEMENTS.xs,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: COULEURS.violetClair,
+    backgroundColor: COULEURS.accent,
   },
   nombreBadge: {
-    fontFamily: TYPOGRAPHIE.techniqueGras,
-    fontSize: 11,
+    fontFamily: TYPOGRAPHIE.interfaceExtraGras,
+    fontSize: TAILLES_POLICE.label,
     color: COULEURS.texteBoutonPrincipal,
+    fontVariant: ["tabular-nums"],
   },
 }));

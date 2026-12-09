@@ -1,7 +1,6 @@
-import { LinearGradient } from "expo-linear-gradient";
-import { Pressable, Text } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { DEGRADE_ACCENT, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
+import { RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 
 interface Props {
@@ -26,25 +25,23 @@ export function BoutonPrincipal({ libelle, onPress, desactive = false }: Props) 
       ]}
     >
       {/* violetClair à gauche → violetVif à droite, comme sur le PowerPoint */}
-      <LinearGradient
-        colors={DEGRADE_ACCENT}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
+      <View
         style={styles.degrade}
       >
         <Text style={styles.libelle}>{libelle}</Text>
-      </LinearGradient>
+      </View>
     </Pressable>
   );
 }
 
 const useStyles = creerStyles((COULEURS) => ({
   conteneur: {
-    borderRadius: RAYONS.bouton,
+    borderRadius: RAYONS.pilule,
   },
   degrade: {
+    backgroundColor: COULEURS.accent,
     height: 52,
-    borderRadius: RAYONS.bouton,
+    borderRadius: RAYONS.pilule,
     alignItems: "center",
     justifyContent: "center",
   },

@@ -1,9 +1,10 @@
-import { router } from "expo-router";
-import { ScrollView, Text } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { LigneEvenement } from "@/components/evenements/LigneEvenement";
-import { EtatChargement, EtatErreur } from "@/components/ui/EtatRequete";
+import { SqueletteLigneEvenement } from "@/components/evenements/SqueletteLigneEvenement";
+import { EtatErreur } from "@/components/ui/EtatRequete";
+import { EtatVide } from "@/components/ui/EtatVide";
 import { ESPACEMENTS, LARGEUR_MAX_CONTENU, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
 import { formaterDateCourte, formaterHeure } from "@eventx/shared/utils/format";
@@ -21,6 +22,7 @@ interface Props {
   haut: number; // place laissée à la barre du haut de l'écran
   bas: number; // place laissée à la barre d'onglets
   note?: string; // ex. sur le web : la carte n'existe que dans l'app
+  onChangerLieu: () => void; // sortie de l'état vide
 }
 
 /**
@@ -37,6 +39,7 @@ export function ListeDecouverte({
   haut,
   bas,
   note,
+  onChangerLieu,
 }: Props) {
   const styles = useStyles();
   return (
@@ -45,9 +48,24 @@ export function ListeDecouverte({
       showsVerticalScrollIndicator={false}
     >
       {note ? <Text style={styles.note}>{note}</Text> : null}
-      {premierChargement && <EtatChargement />}
+      {/* Squelettes à la forme des lignes (refonte P1) */}
+      {premierChargement && (
+        <View style={styles.squelettes}>
+          {[0, 1, 2, 3].map((index) => (
+            <SqueletteLigneEvenement key={index} />
+          ))}
+        </View>
+      )}
       {erreur && <EtatErreur message={erreur} onReessayer={onReessayer} />}
-      {vide && <Text style={styles.note}>Aucun événement à {ville} pour le moment.</Text>}
+      {vide && (
+        <EtatVide
+          cadre
+          icone="carte"
+          titre={`Aucun événement à ${ville} pour le moment`}
+          message="Essaie une autre ville ou tout un pays."
+          action={{ libelle: "Changer de lieu", onPress: onChangerLieu }}
+        />
+      )}
 
       {evenements.map((evenement, index) => (
         <Animated.View
@@ -57,9 +75,6 @@ export function ListeDecouverte({
           <LigneEvenement
             evenement={evenement}
             quand={`${formaterDateCourte(evenement.dateDebut)} · ${formaterHeure(evenement.dateDebut)}`}
-            onPress={() =>
-              router.push({ pathname: "/evenements/[id]", params: { id: evenement.id } })
-            }
           />
         </Animated.View>
       ))}
@@ -68,12 +83,15 @@ export function ListeDecouverte({
 }
 
 const useStyles = creerStyles((COULEURS) => ({
+  squelettes: {
+    gap: ESPACEMENTS.md,
+  },
   contenu: {
     width: "100%",
     maxWidth: LARGEUR_MAX_CONTENU,
     alignSelf: "center",
     gap: ESPACEMENTS.md,
-    paddingHorizontal: 20,
+    paddingHorizontal: ESPACEMENTS.ml,
   },
   note: {
     fontFamily: TYPOGRAPHIE.interface,

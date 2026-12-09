@@ -5,6 +5,7 @@ import {
   PlusJakartaSans_700Bold,
   PlusJakartaSans_800ExtraBold,
 } from "@expo-google-fonts/plus-jakarta-sans";
+import { Archivo_800ExtraBold, Archivo_900Black } from "@expo-google-fonts/archivo";
 import {
   SpaceMono_400Regular,
   SpaceMono_700Bold,
@@ -20,6 +21,8 @@ export const POLICES_A_CHARGER = {
   [TYPOGRAPHIE.interfaceDemiGras]: PlusJakartaSans_600SemiBold,
   [TYPOGRAPHIE.interfaceGras]: PlusJakartaSans_700Bold,
   [TYPOGRAPHIE.interfaceExtraGras]: PlusJakartaSans_800ExtraBold,
+  [TYPOGRAPHIE.titres]: Archivo_800ExtraBold,
+  [TYPOGRAPHIE.titresNoir]: Archivo_900Black,
   [TYPOGRAPHIE.technique]: SpaceMono_400Regular,
   [TYPOGRAPHIE.techniqueGras]: SpaceMono_700Bold,
 };

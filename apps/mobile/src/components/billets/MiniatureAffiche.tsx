@@ -1,20 +1,28 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { StyleSheet } from "react-native";
+import { StyleSheet, Text } from "react-native";
 
-import { FOND_AFFICHE } from "@/constants/theme";
+import { COULEURS, ESPACEMENTS, FOND_AFFICHE, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 
 /**
- * Vignette carrée d'un événement dans « Billets » : dégradé à sa couleur
- * d'ambiance, en attendant les vraies affiches fournies par les organisateurs.
+ * Vignette carrée d'un événement dans « Billets » : sa couleur d'ambiance et
+ * son nom en capitales, comme la vignette typographique des listes
+ * (`AfficheEvenement vignette`, refonte P1 du 2026-12-08 ; avant : un dégradé
+ * seul, qu'on prenait pour une image pas chargée). La vraie affiche viendra
+ * quand l'API des billets la fournira (`EvenementDeBillet` n'a pas ce champ).
  * Comme une affiche, elle reste sombre dans les deux thèmes.
  */
 export function MiniatureAffiche({
   couleur,
+  titre,
   taille = 60,
 }: {
   couleur: string;
+  titre: string;
   taille?: number;
 }) {
+  // Premier mot seulement, réduit au besoin pour tenir sur une ligne
+  // (adjustsFontSizeToFit : iOS et Android ; sur le web, points de suspension)
+  const mot = titre.split(" ")[0]?.toUpperCase() ?? "";
   return (
     <LinearGradient
       colors={[couleur, FOND_AFFICHE]}
@@ -22,12 +30,23 @@ export function MiniatureAffiche({
       end={{ x: 0, y: 1 }}
       style={[styles.vignette, { width: taille, height: taille }]}
       accessible={false}
-    />
+    >
+      <Text style={styles.nom} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+        {mot}
+      </Text>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   vignette: {
-    borderRadius: 12,
+    borderRadius: RAYONS.moyen,
+    justifyContent: "flex-end",
+    padding: ESPACEMENTS.sm,
+  },
+  nom: {
+    fontFamily: TYPOGRAPHIE.titresNoir,
+    fontSize: TAILLES_POLICE.label,
+    color: COULEURS.blanc,
   },
 });

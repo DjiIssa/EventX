@@ -1,7 +1,7 @@
 import { partiesDe } from "@eventx/shared/utils/creation";
 
 import { appliquerChoix, type ModeMoment } from "@/components/creation/momentLocal";
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useCouleurs, useNomTheme } from "@/hooks/useTheme";
 
 interface Props {
@@ -48,13 +48,13 @@ export function SelecteurMoment({ iso, mode, onChange, minimum, libelle }: Props
       }}
       style={{
         padding: "7px 10px",
-        borderRadius: 10,
+        borderRadius: RAYONS.petit,
         border: "none",
         background: COULEURS.separateur,
         color: COULEURS.texte,
         colorScheme: nomTheme === "sombre" ? "dark" : "light",
         fontFamily: TYPOGRAPHIE.interfaceDemiGras,
-        fontSize: 15,
+        fontSize: TAILLES_POLICE.sousTitre,
       }}
     />
   );
