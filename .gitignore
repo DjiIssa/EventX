@@ -27,3 +27,7 @@ expo-env.d.ts
 # OS Files
 .DS_Store
 Thumbs.db
+
+# Vidéos de référence du design (enregistrements d'autres applications) :
+# gardées en local, jamais publiées (dépôt public)
+context/design/*.mp4
