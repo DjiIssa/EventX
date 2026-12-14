@@ -10,6 +10,8 @@
 import type { OffreBilletterie } from "@eventx/shared/types/billetterie";
 import type { Evenement } from "@eventx/shared/types/evenement";
 
+import { avecCouleurPhoto } from "@/lib/photosLocales";
+
 // Dates relatives au jour du lancement : la démo reste « à venir » quel que
 // soit le jour où on l'ouvre. Heure en UTC (Abidjan est à UTC+0).
 export function dansJours(jours: number, heure: number, minutes = 0): string {
@@ -19,7 +21,7 @@ export function dansJours(jours: number, heure: number, minutes = 0): string {
   return date.toISOString();
 }
 
-export const EVENEMENTS_DEMO: Evenement[] = [
+const EVENEMENTS_BRUTS: Evenement[] = [
   {
     id: "didi-b-mood-tour",
     titre: "Didi B Au Mood Tour Abidjan",
@@ -75,34 +77,6 @@ export const EVENEMENTS_DEMO: Evenement[] = [
     // Affiche réelle d'un autre événement retirée le 2026-12-08 (refonte P0 :
     // droits non acquis, texte contraire à la fiche) : affiche générée à la
     // place. Fichier archivé dans fonc_obsolete/photos/.
-    aLaUne: true,
-  },
-  {
-    id: "asec-africa-sports",
-    titre: "ASEC Mimosas VS Africa Sports",
-    artistes: [],
-    categorie: "sport",
-    genres: ["Football"],
-    dateDebut: dansJours(2, 16),
-    ouverturePortes: dansJours(2, 14),
-    lieu: {
-      nom: "Stade Félix Houphouët-Boigny",
-      quartier: "Plateau",
-      ville: "Abidjan",
-      pays: "CI",
-      capacite: 35000,
-      // Position relevée sur OpenStreetMap (objet du lieu lui-même, octobre 2026)
-      coordonnees: { latitude: 5.3283047, longitude: -4.0185225 },
-    },
-    prixMinimum: 5000,
-    placesTotales: 35000,
-    placesRestantes: 12400,
-    description:
-      "Le derby abidjanais. Places assises numérotées en tribunes, choix du siège sur le plan.",
-    couleurAmbiance: "#15803D",
-    // Affiche réelle d'un autre événement retirée le 2026-12-08 (refonte P0 :
-    // droits non acquis, texte contraire à la fiche) : affiche générée à la
-    // place. Fichier archivé dans fonc_obsolete/photos/.
     aLaUne: false,
   },
   {
@@ -154,7 +128,37 @@ export const EVENEMENTS_DEMO: Evenement[] = [
     couleurAmbiance: "#7C3AED",
     aLaUne: false,
   },
+  {
+    id: "gazo-abidjan",
+    titre: "Gazo en concert",
+    organisateur: "Akwaba Prod",
+    artistes: ["Gazo"],
+    categorie: "concert",
+    genres: ["Drill"],
+    dateDebut: dansJours(8, 21),
+    ouverturePortes: dansJours(8, 19),
+    lieu: {
+      nom: "Hôtel Ivoire",
+      quartier: "Cocody",
+      ville: "Abidjan",
+      pays: "CI",
+      capacite: 3000,
+      // Position relevée sur OpenStreetMap (Sofitel Abidjan Hôtel Ivoire, décembre 2026)
+      coordonnees: { latitude: 5.3264778, longitude: -4.0043241 },
+    },
+    prixMinimum: 15000,
+    placesTotales: 3000,
+    placesRestantes: 1260,
+    description:
+      "Gazo pose ses valises à Abidjan pour une soirée drill sur l'esplanade de l'Hôtel Ivoire. DJ set en ouverture à 20h.",
+    couleurAmbiance: "#52525B",
+    aLaUne: true,
+  },
 ];
+
+// Avec une photo d'affiche locale, la couleur d'ambiance est celle mesurée
+// sur la photo (lib/photosLocales) : le fond s'adapte à l'image
+export const EVENEMENTS_DEMO: Evenement[] = EVENEMENTS_BRUTS.map(avecCouleurPhoto);
 
 export const OFFRES_DEMO: Record<string, OffreBilletterie> = {
   "didi-b-mood-tour": {
@@ -269,40 +273,24 @@ export const OFFRES_DEMO: Record<string, OffreBilletterie> = {
       },
     ],
   },
-  "asec-africa-sports": {
-    evenementId: "asec-africa-sports",
+  "gazo-abidjan": {
+    evenementId: "gazo-abidjan",
     limiteParCommande: 6,
     categories: [
       {
-        id: "tribune-ouest",
-        nom: "Tribune Ouest · Loge",
-        description: "Places assises · accès prioritaire",
-        prix: 25000,
-        placesRestantes: 420,
+        id: "carre-or",
+        nom: "Carré Or",
+        description: "Zone réservée devant la scène · bar dédié",
+        prix: 40000,
+        placesRestantes: 60,
         alerteDisponible: false,
       },
       {
-        id: "tribune-est",
-        nom: "Tribune Est",
-        description: "Places assises · vue latérale",
+        id: "fosse",
+        nom: "Fosse debout",
+        description: "Accès libre, sans place assise",
         prix: 15000,
-        placesRestantes: 2600,
-        alerteDisponible: false,
-      },
-      {
-        id: "tribune-nord-sud",
-        nom: "Tribunes Nord et Sud",
-        description: "Places assises derrière les buts",
-        prix: 10000,
-        placesRestantes: 5400,
-        alerteDisponible: false,
-      },
-      {
-        id: "virage",
-        nom: "Virages",
-        description: "Places debout, ambiance supporters",
-        prix: 5000,
-        placesRestantes: 4400,
+        placesRestantes: 1200,
         alerteDisponible: false,
       },
     ],

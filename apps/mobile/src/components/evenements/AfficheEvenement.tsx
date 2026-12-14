@@ -5,6 +5,7 @@ import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-na
 import { ESPACEMENTS, FOND_AFFICHE, RAYONS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import type { Evenement } from "@eventx/shared/types/evenement";
 import { creerStyles } from "@/hooks/useTheme";
+import { photoLocale } from "@/lib/photosLocales";
 
 interface Props {
   evenement: Evenement;
@@ -25,6 +26,12 @@ interface Props {
  * typographique (façon RA, Shotgun) : la tête d'affiche en capitales sur sa
  * couleur, sans texture, lisible à 84 pt. Elle remplace le pictogramme de
  * catégorie (refonte P0, 2026-12-08), qu'on ne distinguait pas d'un chargement.
+ *
+ * Affiche composée (2026-12-09) : sans vraie affiche mais avec une photo
+ * LOCALE (lib/photosLocales, jamais publiée), la photo remplace le dégradé :
+ * même mise en page, photo dans ses vraies couleurs (aucun voile), fondu
+ * sombre en bas pour que les noms restent lisibles. C'est la page qui prend
+ * la couleur de la photo (couleur mesurée, lib/photosLocales).
  */
 export function AfficheEvenement({
   evenement,
@@ -38,6 +45,7 @@ export function AfficheEvenement({
 }: Props) {
   const styles = useStyles();
   const tete = evenement.artistes.length > 0 ? evenement.artistes : [evenement.titre];
+  const photo = evenement.affiche === undefined ? photoLocale(evenement.id) : undefined;
 
   if (evenement.affiche !== undefined) {
     const source =
@@ -82,23 +90,48 @@ export function AfficheEvenement({
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <LinearGradient
-        colors={[evenement.couleurAmbiance, FOND_AFFICHE]}
-        start={{ x: 1, y: 0 }}
-        end={{ x: 0, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
-      {!vignette && (
-        <Image
-          source={require("@/assets/images/motifs/hachures.svg")}
-          style={[StyleSheet.absoluteFill, styles.texture]}
-          contentFit="cover"
-          accessible={false}
-        />
+      {photo !== undefined ? (
+        <>
+          {/* Cadrée en haut : les visages restent dans le cadre des cartes larges */}
+          <Image
+            source={photo}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            contentPosition="top"
+            transition={200}
+            accessible={false}
+          />
+          {!compacte && (
+            <LinearGradient
+              colors={["transparent", FOND_AFFICHE]}
+              locations={[vignette ? 0.3 : 0.4, 1]}
+              style={StyleSheet.absoluteFill}
+            />
+          )}
+        </>
+      ) : (
+        <>
+          <LinearGradient
+            colors={[evenement.couleurAmbiance, FOND_AFFICHE]}
+            start={{ x: 1, y: 0 }}
+            end={{ x: 0, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+          {!vignette && (
+            <Image
+              source={require("@/assets/images/motifs/hachures.svg")}
+              style={[StyleSheet.absoluteFill, styles.texture]}
+              contentFit="cover"
+              accessible={false}
+            />
+          )}
+          {!compacte && !vignette && <View style={styles.lumiere} />}
+        </>
       )}
-      {!compacte && !vignette && <View style={styles.lumiere} />}
 
-      {vignette && (
+      {/* Vignette photo : l'image suffit, le titre est écrit à côté dans la
+          ligne (un nom de 84 pt se couperait au milieu des mots sur la photo) */}
+      {vignette && photo === undefined && (
         <Text style={styles.nomVignette} numberOfLines={3}>
           {tete[0].toUpperCase()}
         </Text>

@@ -4,6 +4,7 @@ import { Marker } from "react-native-maps";
 
 import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { creerStyles } from "@/hooks/useTheme";
+import { photoLocale } from "@/lib/photosLocales";
 import type { GroupeLieu } from "@eventx/shared/utils/carte";
 import { formaterDateCarte } from "@eventx/shared/utils/format";
 import type { Evenement } from "@eventx/shared/types/evenement";
@@ -12,6 +13,14 @@ import type { Evenement } from "@eventx/shared/types/evenement";
 const VIGNETTE = 42; // affiche, bordure comprise
 const BORDURE = 2;
 const RAYON = 9;
+
+// L'affiche du serveur, sinon la photo d'affiche locale (lib/photosLocales)
+function sourceVignette(evenement: Evenement) {
+  if (evenement.affiche !== undefined) {
+    return typeof evenement.affiche === "string" ? { uri: evenement.affiche } : evenement.affiche;
+  }
+  return photoLocale(evenement.id);
+}
 // Pile : la carte de devant à droite, une derrière à gauche, une au-dessus
 const DECALAGE_GAUCHE = 24;
 const DECALAGE_HAUT = 15;
@@ -64,7 +73,7 @@ export function MarqueurLieu({ groupe, selectionne, onPress }: Props) {
   // Android : suivre la vue tant que les affiches chargent, puis la figer
   // (performances). iOS (Apple Maps) affiche une vraie vue, sans ce réglage.
   const [suivre, setSuivre] = useState(true);
-  const attendues = pile.filter((e) => e.affiche !== undefined).length;
+  const attendues = pile.filter((e) => sourceVignette(e) !== undefined).length;
   const chargees = useRef(0);
   const minuterie = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -142,8 +151,7 @@ function Vignette({
   onLoad: () => void;
 }) {
   const styles = useStyles();
-  const source =
-    typeof evenement.affiche === "string" ? { uri: evenement.affiche } : evenement.affiche;
+  const source = sourceVignette(evenement);
   return (
     <View
       style={[

@@ -6,6 +6,7 @@
  */
 
 import { dansJours } from "@/donnees/demonstration";
+import { avecCouleurPhoto } from "@/lib/photosLocales";
 import type { GroupeBillets } from "@eventx/shared/types/billets";
 
 // Mettre à false pour voir les états « aucun billet » et « visiteur » sans
@@ -15,7 +16,7 @@ export const BILLETS_DEMO_PRESENTS = true;
 export const NUMERO_DEMO = "+225 07 58 42 19 03";
 export const TITULAIRE_DEMO = "Aya Koné";
 
-const DIDI_B = {
+const DIDI_B = avecCouleurPhoto({
   id: "didi-b-mood-tour",
   titre: "Didi B Au Mood Tour Abidjan",
   dateDebut: dansJours(5, 20),
@@ -23,17 +24,17 @@ const DIDI_B = {
   lieuNom: "Palais des Sports",
   lieuQuartier: "Treichville",
   couleurAmbiance: "#B8860B",
-};
+});
 
-const ASEC = {
-  id: "asec-africa-sports",
-  titre: "ASEC Mimosas VS Africa Sports",
-  dateDebut: dansJours(2, 16),
-  ouverturePortes: dansJours(2, 14),
-  lieuNom: "Stade Félix Houphouët-Boigny",
-  lieuQuartier: "Plateau",
-  couleurAmbiance: "#15803D",
-};
+const GAZO = avecCouleurPhoto({
+  id: "gazo-abidjan",
+  titre: "Gazo en concert",
+  dateDebut: dansJours(8, 21),
+  ouverturePortes: dansJours(8, 19),
+  lieuNom: "Hôtel Ivoire",
+  lieuQuartier: "Cocody",
+  couleurAmbiance: "#52525B",
+});
 
 function billet(
   id: string,
@@ -62,11 +63,14 @@ export const GROUPES_DEMO: GroupeBillets[] = [
     billets: [billet("b1", "EVX-8K42-P1-01", "Carré Or", "B")],
   },
   {
-    commande: "CMD-3H8T91PQ",
-    evenement: ASEC,
-    resume: "1 × Tribune Est",
+    commande: "CMD-6G4Z0V27",
+    evenement: GAZO,
+    resume: "2 × Fosse debout",
     statut: "valide",
-    billets: [billet("b3", "EVX-5M20-T3-01", "Tribune Est", "A")],
+    billets: [
+      billet("b8", "EVX-6G4Z-FD-01", "Fosse debout", "C"),
+      billet("b9", "EVX-6G4Z-FD-02", "Fosse debout", "C"),
+    ],
   },
   {
     commande: "CMD-1A2B3C4D",

@@ -31,3 +31,10 @@ Thumbs.db
 # Vidéos de référence du design (enregistrements d'autres applications) :
 # gardées en local, jamais publiées (dépôt public)
 context/design/*.mp4
+
+# Photos d'affiches locales et archive reçue : droits non acquis, jamais publiées
+apps/mobile/assets/images/affiches-locales/*
+!apps/mobile/assets/images/affiches-locales/LISEZMOI.md
+context/design/*.zip
+# Photo d'artiste fournie pour une affiche locale (droits non acquis)
+context/design/Gazo.jpeg

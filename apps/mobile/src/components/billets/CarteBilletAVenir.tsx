@@ -42,7 +42,11 @@ export function CarteBilletAVenir({ groupe, prochain }: Props) {
       </View>
 
       <View style={styles.ligne}>
-        <MiniatureAffiche couleur={evenement.couleurAmbiance} titre={evenement.titre} />
+        <MiniatureAffiche
+          evenementId={evenement.id}
+          couleur={evenement.couleurAmbiance}
+          titre={evenement.titre}
+        />
         <View style={styles.textes}>
           <Text style={styles.titre} numberOfLines={2}>
             {evenement.titre}

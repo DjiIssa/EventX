@@ -112,7 +112,7 @@ function Contenu() {
               le billet arrive à la confirmation, pas « dans la seconde ». */}
           <Entree rang={2}>
             <Text style={styles.texte}>
-              Concerts, matchs, festivals et soirées en Côte d&apos;Ivoire. Explore
+              Decouvre des evennements pres de chez toi. Explore
               librement, crée ton compte au moment d&apos;acheter.
             </Text>
           </Entree>

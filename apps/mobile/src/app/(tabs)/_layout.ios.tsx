@@ -1,6 +1,6 @@
 import { NativeTabs } from "expo-router/native-tabs";
 
-import { TYPOGRAPHIE } from "@/constants/theme";
+import { PALETTES, TYPOGRAPHIE } from "@/constants/theme";
 import { useMesBillets } from "@/hooks/useMesBillets";
 import { useCouleurs, useNomTheme } from "@/hooks/useTheme";
 
@@ -14,6 +14,17 @@ export const unstable_settings = { anchor: "index" };
 const ICONE_EXPLORER = require("@/assets/images/onglets/maison.png");
 const ICONE_BILLETS = require("@/assets/images/onglets/billet.png");
 const ICONE_DECOUVRIR = require("@/assets/images/onglets/boussole.png");
+
+// NE JAMAIS colorer soi-même les libellés ni les icônes inactives (2026-12-14,
+// context/design/NavBar.mp4 et navbar2.mp4 : texte blanc sur verre clair).
+// Sur iOS 26, le verre suit le mode du téléphone et ce qu'il y a derrière
+// lui, pas le thème imposé par l'app (Appearance.setColorScheme). Une couleur
+// fixe ou une DynamicColorIOS se résout d'après le thème de l'app : blanc sur
+// verre clair dès que le défilement réapplique l'apparence. Sans couleur, le
+// verre colore lui-même libellés et icônes, toujours lisibles.
+// Seul l'onglet actif est teinté (tintColor, respecté par la barre) : un
+// violet unique, lisible sur verre clair comme sur verre sombre.
+const VIOLET_ONGLET_ACTIF = PALETTES.sombre.violetVif; // #8B5CF6
 
 /**
  * Barre d'onglets iOS : celle du système (Liquid Glass sur iOS 26, barre
@@ -32,14 +43,13 @@ export default function LayoutOngletsIOS() {
 
   return (
     <NativeTabs
-      tintColor={COULEURS.texte}
-      // Icône de l'onglet actif en violet (2026-12-07), comme sur Android et
-      // le web ; la capsule de sélection reste celle du système
-      iconColor={{ default: COULEURS.texte, selected: COULEURS.violetClair }}
-      // Libellé de la même couleur que son icône, dans la police de l'app
+      // Onglet actif (icône et libellé) en violet ; la capsule de sélection
+      // reste celle du système. Inactifs : couleur choisie par le verre.
+      tintColor={VIOLET_ONGLET_ACTIF}
+      // Police de l'app seulement, sans couleur (voir plus haut)
       labelStyle={{
-        default: { fontFamily: TYPOGRAPHIE.interfaceDemiGras, color: COULEURS.texte },
-        selected: { fontFamily: TYPOGRAPHIE.interfaceDemiGras, color: COULEURS.violetClair },
+        default: { fontFamily: TYPOGRAPHIE.interfaceDemiGras },
+        selected: { fontFamily: TYPOGRAPHIE.interfaceDemiGras },
       }}
       // Pastille de Billets violette comme sur Android (le rouge du système
       // signale une alerte ; avoir des billets n'en est pas une)
@@ -47,7 +57,7 @@ export default function LayoutOngletsIOS() {
       unstable_nativeProps={{ colorScheme: sombre ? "dark" : "light" }}
     >
       <NativeTabs.Trigger name="index" accessibilityLabel="Explorer">
-        <NativeTabs.Trigger.Icon src={ICONE_EXPLORER} />
+        <NativeTabs.Trigger.Icon src={ICONE_EXPLORER} renderingMode="template" />
         <NativeTabs.Trigger.Label>Explorer</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
 
@@ -57,7 +67,7 @@ export default function LayoutOngletsIOS() {
           nombreAVenir > 0 ? `Billets, ${nombreAVenir} à venir` : "Billets"
         }
       >
-        <NativeTabs.Trigger.Icon src={ICONE_BILLETS} />
+        <NativeTabs.Trigger.Icon src={ICONE_BILLETS} renderingMode="template" />
         <NativeTabs.Trigger.Label>Billets</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Badge hidden={nombreAVenir === 0}>
           {nombreAVenir > 9 ? "9+" : String(nombreAVenir)}
@@ -65,7 +75,7 @@ export default function LayoutOngletsIOS() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="decouvrir" accessibilityLabel="Découvrir">
-        <NativeTabs.Trigger.Icon src={ICONE_DECOUVRIR} />
+        <NativeTabs.Trigger.Icon src={ICONE_DECOUVRIR} renderingMode="template" />
         <NativeTabs.Trigger.Label>Découvrir</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
 
