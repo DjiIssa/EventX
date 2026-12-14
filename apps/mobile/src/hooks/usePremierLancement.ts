@@ -1,6 +1,7 @@
 import { router, usePathname, useRootNavigationState } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 
+import { NOUVELLE_ENTREE_ACTIVE } from "@/constants/fonctionnalites";
 import { bienvenueAAfficher } from "@/services/premierLancement";
 
 /**
@@ -36,7 +37,7 @@ export function usePremierLancement(): boolean {
   useEffect(() => {
     if (!afficher || !navigationPrete || redirige.current) return;
     redirige.current = true;
-    if (cheminInitial === "/") router.replace("/bienvenue");
+    if (cheminInitial === "/") router.replace(NOUVELLE_ENTREE_ACTIVE ? "/entree" : "/bienvenue");
   }, [afficher, navigationPrete, cheminInitial]);
 
   return afficher !== null && navigationPrete;

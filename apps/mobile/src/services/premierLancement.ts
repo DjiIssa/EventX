@@ -11,6 +11,7 @@
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 
+import { BIENVENUE_A_CHAQUE_LANCEMENT } from "@/constants/fonctionnalites";
 import { lireJetons } from "@/services/session";
 
 const CLE_BIENVENUE_VUE = "eventx.bienvenue_vue";
@@ -28,7 +29,8 @@ async function lireDrapeau(): Promise<string | null> {
  */
 export async function bienvenueAAfficher(): Promise<boolean> {
   try {
-    if ((await lireDrapeau()) !== null) return false;
+    // Drapeau temporaire : « déjà vue » ignoré, seule la session compte
+    if (!BIENVENUE_A_CHAQUE_LANCEMENT && (await lireDrapeau()) !== null) return false;
     return (await lireJetons()) === null;
   } catch {
     return false;

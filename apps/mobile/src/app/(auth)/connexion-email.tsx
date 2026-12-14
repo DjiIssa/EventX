@@ -1,26 +1,24 @@
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Keyboard, Text } from "react-native";
+import { Keyboard, Pressable, Text } from "react-native";
 
+import { EtapeCodeEmail } from "@/components/auth/EtapeCodeEmail";
 import { GabaritAuth } from "@/components/auth/GabaritAuth";
-import { SaisieCode } from "@/components/auth/SaisieCode";
 import { BoutonPrincipal } from "@/components/ui/BoutonPrincipal";
 import { ChampTexte } from "@/components/ui/ChampTexte";
-import { TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
-import { useDecompte } from "@eventx/shared/hooks/useDecompte";
+import { ESPACEMENTS, TAILLES_POLICE, TYPOGRAPHIE } from "@/constants/theme";
 import { useOperationAuth } from "@/hooks/useOperationAuth";
 import { useSession } from "@/hooks/useSession";
 import { creerStyles } from "@/hooks/useTheme";
 import { messageErreurAuth } from "@eventx/shared/utils/messagesErreurAuth";
 import { terminerAuthentification } from "@/lib/retour";
 import { emailEstValide, normaliserEmail } from "@eventx/shared/utils/validation";
-import { connecter, verifierCodeConnexion } from "@/services/auth";
-import { DUREE_RENVOI_SECONDES, LONGUEUR_CODE_OTP } from "@eventx/shared/types/auth";
+import { connecter } from "@/services/auth";
 
 /**
- * Connexion email + mot de passe, pour les comptes créés avant la connexion
- * par numéro. Si le backend répond 202, il a envoyé un code par email :
- * l'utilisateur n'est PAS connecté tant qu'il ne l'a pas saisi.
+ * Connexion email + mot de passe. Si le backend répond 202, il a envoyé un
+ * code par email : l'utilisateur n'est PAS connecté tant qu'il ne l'a pas
+ * saisi (`EtapeCodeEmail`). Lien vers la création d'un compte par email.
  */
 export default function EcranConnexionEmail() {
   const styles = useStyles();
@@ -29,13 +27,8 @@ export default function EcranConnexionEmail() {
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
   const [etape, setEtape] = useState<"identifiants" | "codeEmail">("identifiants");
-  const [code, setCode] = useState("");
-  const { secondesRestantes, demarrer } = useDecompte();
 
-  const operation = useOperationAuth((erreur) => {
-    // Un code refusé ne sert plus : on repart sur des cases vides
-    if (erreur.code === "codeIncorrect") setCode("");
-  });
+  const operation = useOperationAuth();
 
   const identifiantsValides = emailEstValide(email) && motDePasse.length > 0;
   const emailNormalise = normaliserEmail(email);
@@ -56,83 +49,21 @@ export default function EcranConnexionEmail() {
     );
     if (!resultat) return;
 
-    if (resultat.statut === "connecte") {
-      await terminer();
-    } else {
-      setCode("");
-      setEtape("codeEmail");
-      demarrer(DUREE_RENVOI_SECONDES);
-    }
+    if (resultat.statut === "connecte") await terminer();
+    else setEtape("codeEmail");
   }
-
-  async function verifierCode(codeASoumettre: string) {
-    if (operation.enCours) return;
-
-    Keyboard.dismiss();
-    const reussi = await operation.executer((signal) =>
-      verifierCodeConnexion(emailNormalise, codeASoumettre, signal).then(() => true),
-    );
-    if (reussi) await terminer();
-  }
-
-  function changerCode(valeur: string) {
-    const chiffres = valeur.replace(/\D/g, "").slice(0, LONGUEUR_CODE_OTP);
-    setCode(chiffres);
-    operation.effacerErreur();
-    // Dernier chiffre saisi : on vérifie tout de suite
-    if (chiffres.length === LONGUEUR_CODE_OTP) verifierCode(chiffres);
-  }
-
-  // Renvoyer le code = se reconnecter : le backend génère alors un nouveau code
-  async function renvoyerCode() {
-    const resultat = await operation.executer((signal) =>
-      connecter(emailNormalise, motDePasse, signal),
-    );
-    if (resultat?.statut === "verificationEmailRequise") {
-      setCode("");
-      demarrer(DUREE_RENVOI_SECONDES);
-    } else if (resultat?.statut === "connecte") {
-      await terminer();
-    }
-  }
-
-  function modifierIdentifiants() {
-    setEtape("identifiants");
-    setCode("");
-    operation.effacerErreur();
-  }
-
-  const erreur = operation.erreur && (
-    <Text style={styles.texteErreur} accessibilityRole="alert">
-      {messageErreurAuth(operation.erreur)}
-    </Text>
-  );
 
   if (etape === "codeEmail") {
     return (
       <GabaritAuth
         titre="Vérifie ton email"
         sousTitre={`Pour ta sécurité, nous avons envoyé un code à ${emailNormalise}.`}
-        onRetour={modifierIdentifiants}
+        onRetour={() => setEtape("identifiants")}
       >
-        <SaisieCode
-          etiquette="Code reçu par email"
-          code={code}
-          codeEnvoye
-          envoiEnCours={operation.enCours && code.length === 0}
-          secondesRestantes={secondesRestantes}
-          numeroValide
-          jetonFocus={operation.jetonFocus}
-          onChangerCode={changerCode}
-          onEnvoyer={renvoyerCode}
-        />
-
-        {erreur}
-
-        <BoutonPrincipal
-          libelle={operation.enCours ? "Vérification…" : "Valider le code"}
-          onPress={() => verifierCode(code)}
-          desactive={code.length !== LONGUEUR_CODE_OTP || operation.enCours}
+        <EtapeCodeEmail
+          email={emailNormalise}
+          motDePasse={motDePasse}
+          onConnecte={terminer}
         />
       </GabaritAuth>
     );
@@ -141,12 +72,15 @@ export default function EcranConnexionEmail() {
   return (
     <GabaritAuth
       titre="Connexion par email"
-      sousTitre="Pour les comptes créés avec un mot de passe."
+      sousTitre="Avec l'email et le mot de passe de ton compte EventX."
     >
       <ChampTexte
         etiquette="Email"
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(valeur) => {
+          setEmail(valeur);
+          operation.effacerErreur();
+        }}
         placeholder="aya@exemple.com"
         keyboardType="email-address"
         autoCapitalize="none"
@@ -158,7 +92,10 @@ export default function EcranConnexionEmail() {
       <ChampTexte
         etiquette="Mot de passe"
         value={motDePasse}
-        onChangeText={setMotDePasse}
+        onChangeText={(valeur) => {
+          setMotDePasse(valeur);
+          operation.effacerErreur();
+        }}
         placeholder="Ton mot de passe"
         secureTextEntry
         autoCapitalize="none"
@@ -169,13 +106,28 @@ export default function EcranConnexionEmail() {
         onSubmitEditing={seConnecter}
       />
 
-      {erreur}
+      {operation.erreur && (
+        <Text style={styles.texteErreur} accessibilityRole="alert">
+          {messageErreurAuth(operation.erreur)}
+        </Text>
+      )}
 
       <BoutonPrincipal
         libelle={operation.enCours ? "Connexion…" : "Se connecter"}
         onPress={seConnecter}
         desactive={!identifiantsValides || operation.enCours}
       />
+
+      <Pressable
+        onPress={() => router.push({ pathname: "/inscription-email", params: { retour } })}
+        accessibilityRole="link"
+        hitSlop={8}
+        style={styles.lien}
+      >
+        <Text style={styles.texteLien}>
+          Pas encore de compte ? <Text style={styles.texteLienFort}>Crée-le</Text>
+        </Text>
+      </Pressable>
     </GabaritAuth>
   );
 }
@@ -186,5 +138,20 @@ const useStyles = creerStyles((COULEURS) => ({
     fontFamily: TYPOGRAPHIE.interface,
     fontSize: TAILLES_POLICE.corps,
     lineHeight: 20,
+  },
+  lien: {
+    minHeight: 44,
+    justifyContent: "center",
+    marginTop: ESPACEMENTS.xs,
+  },
+  texteLien: {
+    textAlign: "center",
+    fontFamily: TYPOGRAPHIE.interface,
+    fontSize: TAILLES_POLICE.corps,
+    color: COULEURS.texteSecondaire,
+  },
+  texteLienFort: {
+    fontFamily: TYPOGRAPHIE.interfaceDemiGras,
+    color: COULEURS.violetClair,
   },
 }));

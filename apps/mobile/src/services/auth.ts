@@ -181,3 +181,30 @@ export async function verifierCodeConnexion(
   );
   await enregistrerDepuisReponse(reponse.corps);
 }
+
+/**
+ * Création d'un compte email + mot de passe (201, sans jetons : l'API ne
+ * connecte pas). L'écran enchaîne ensuite sur `connecter`, qui répond 202 et
+ * envoie un code à l'email : le compte n'est utilisable qu'une fois ce code
+ * saisi. Le téléphone est exigé par le serveur (unique), en E.164.
+ * Un 400 donne `donneesInvalides` avec les noms des champs refusés
+ * (`email`, `telephone` déjà utilisés ; mot de passe trop faible : le
+ * serveur le range dans `non_field_errors`).
+ */
+export async function inscrireParEmail(
+  compte: { nom: string; email: string; telephone: string; motDePasse: string },
+  signal?: AbortSignal,
+): Promise<void> {
+  await posterJson(
+    "/auth/inscription/",
+    {
+      nom: compte.nom,
+      email: compte.email,
+      telephone: compte.telephone,
+      password: compte.motDePasse,
+      // Le mobile vérifie déjà la confirmation : on renvoie le même mot de passe
+      confirmation_mot_de_passe: compte.motDePasse,
+    },
+    { signal, erreur400: "donneesInvalides" },
+  );
+}
